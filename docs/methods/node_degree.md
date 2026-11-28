@@ -20,6 +20,10 @@ The degree \(k_i\) of node \(i\) is its number of incident links. Use
 threshold to keep nodes with the desired degree, then inspect their
 connections in the induced graph.
 
+<!-- netbone:filters -->
+
+<!-- netbone:meaning -->
+
 ## Parameters
 
 | Parameter | Default | Meaning |
@@ -48,6 +52,7 @@ pipeline = nb.pipeline().score("node_degree")
 pipeline = pipeline.filter("fraction", fraction=0.5, tie_policy="exact_stable")
 backbone = pipeline.run(graph)
 print(backbone.summary())
+print(backbone.describe())
 ```
 
 ## References

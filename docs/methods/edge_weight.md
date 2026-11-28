@@ -19,6 +19,10 @@ The score of an edge is the value of its weight attribute. Directed arcs
 keep their own weights. On an unweighted graph, or with `weight=None`, every
 edge scores 1.0, so the ranking reduces to tie handling.
 
+<!-- netbone:filters -->
+
+<!-- netbone:meaning -->
+
 ## Parameters
 
 | Parameter | Default | Meaning |
@@ -47,6 +51,7 @@ compatible graph of your own.
 pipeline = nb.pipeline().score("edge_weight", weight="weight")
 backbone = pipeline.filter("threshold", value=5, operator="greater_equal").run(graph)
 print(backbone.summary())
+print(backbone.describe())
 ```
 
 ## References

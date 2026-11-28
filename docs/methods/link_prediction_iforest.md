@@ -26,6 +26,10 @@ features are identical across edges.
     Install the [ml extra](../start/install.md#optional-tools) to use this
     method.
 
+<!-- netbone:filters -->
+
+<!-- netbone:meaning -->
+
 ## Parameters
 
 | Parameter | Default | Meaning |
@@ -69,6 +73,7 @@ pipeline = nb.pipeline().score(
 )
 backbone = pipeline.filter("fraction", fraction=0.5).run(graph)
 print(backbone.summary())
+print(backbone.describe())
 ```
 
 ## References

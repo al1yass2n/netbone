@@ -3,6 +3,7 @@ from __future__ import annotations
 import contextlib
 import io
 import re
+import runpy
 from pathlib import Path
 from typing import Any
 
@@ -128,3 +129,39 @@ def _parse_toml(content: str) -> dict[str, Any]:
 
 def _is_external_link(target: str) -> bool:
     return bool(re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target))
+
+
+@pytest.mark.parametrize("name", nb.list_methods())
+def test_method_page_sections_come_from_the_method_guide(name: str) -> None:
+    hooks = runpy.run_path("docs_hooks/guides.py")
+    page = Path(f"docs/methods/{name}.md").read_text(encoding="utf-8")
+
+    assert page.count("<!-- netbone:filters -->") == 1
+    assert page.count("<!-- netbone:meaning -->") == 1
+    built = hooks["method_sections"](page, name)
+    guide = nb.describe_method(name)["guide"]
+    recommended = next(
+        filter_name
+        for filter_name, entry in guide["filters"].items()
+        if entry["fit"] == "recommended"
+    )
+    label = hooks["FILTER_LABELS"][recommended]
+    assert "<!-- netbone:" not in built
+    assert f"| [{label}](../filters/{recommended}.md) | Recommended |" in built
+    assert "## What the backbone means" in built
+    assert "{" not in built.split("## What the backbone means", 1)[1].split("##")[0]
+
+
+def test_describe_page_examples_run_in_order() -> None:
+    page = Path("docs/python/describe.md").read_text(encoding="utf-8")
+    namespace: dict[str, Any] = {}
+
+    with contextlib.redirect_stdout(io.StringIO()) as output:
+        for block in re.findall(r"```python\n(.*?)```", page, re.S):
+            exec(block, namespace)
+
+    printed = output.getvalue()
+    assert "Kept: 26 of 254 co-appearances (10%), Disparity at p < 0.05." in printed
+    for line in printed.splitlines()[:6]:
+        label, text = line.split(": ", 1)
+        assert f"- **{label}:** {text.split(' ', 1)[0]}" in page

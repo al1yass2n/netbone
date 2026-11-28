@@ -26,6 +26,10 @@ which arcs count: `"total"` adds incoming and outgoing weights, `"in"` gives
 in-strength, and `"out"` gives out-strength. An undirected graph has one
 strength per node, so `"in"` and `"out"` give the total and add a warning.
 
+<!-- netbone:filters -->
+
+<!-- netbone:meaning -->
+
 ## Parameters
 
 | Parameter | Default | Meaning |
@@ -56,6 +60,7 @@ pipeline = nb.pipeline().score("node_strength", weight="weight")
 pipeline = pipeline.filter("fraction", fraction=0.5, tie_policy="exact_stable")
 backbone = pipeline.run(graph)
 print(backbone.summary())
+print(backbone.describe())
 ```
 
 ## References

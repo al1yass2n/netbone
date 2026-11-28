@@ -33,16 +33,20 @@ source's outgoing distribution and \(p_{in}\) from the target's incoming
 distribution. `pvalue_aggregation` turns them into the edge p-value that the
 significance filter compares with `alpha`.
 
-| `pvalue_aggregation` | Edge p-value | Keeps an edge that is |
-| --- | --- | --- |
-| `"min"` (default) | \(\min(p_{out}, p_{in})\) | important for at least one end |
-| `"max"` | \(\max(p_{out}, p_{in})\) | important for both ends |
-| `"average"` | mean of the two | balanced between the two ends |
-| `"out"` (directed only) | \(p_{out}\) | important for the sender |
-| `"in"` (directed only) | \(p_{in}\) | important for the receiver |
+| `pvalue_aggregation` | Edge p-value |
+| --- | --- |
+| `"min"` (default) | \(\min(p_{out}, p_{in})\) |
+| `"max"` | \(\max(p_{out}, p_{in})\) |
+| `"average"` | mean of the two |
+| `"out"` (directed only) | \(p_{out}\) |
+| `"in"` (directed only) | \(p_{in}\) |
 
 `"out"` and `"in"` raise a `ConfigurationError` on an undirected graph, where
 an edge has no source or target end.
+
+<!-- netbone:filters -->
+
+<!-- netbone:meaning -->
 
 ## Parameters
 
@@ -79,6 +83,7 @@ compatible graph of your own.
 pipeline = nb.pipeline().score("disparity", weight="weight", leaf_policy="ignore")
 backbone = pipeline.filter("significance", alpha=0.05, correction="holm").run(graph)
 print(backbone.summary())
+print(backbone.describe())
 ```
 
 ## References

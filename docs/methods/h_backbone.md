@@ -19,6 +19,10 @@ edges have weight at least \(h\). \(h_b\) is the same over the bridging score,
 the unnormalized edge betweenness divided by the number of nodes. An edge is
 kept if it meets at least one positive cutoff.
 
+<!-- netbone:filters -->
+
+<!-- netbone:meaning -->
+
 ## Parameters
 
 | Parameter | Default | Meaning |
@@ -52,6 +56,7 @@ compatible graph of your own.
 pipeline = nb.pipeline().score("h_backbone", weight="weight")
 backbone = pipeline.filter("default").run(graph)
 print(backbone.summary())
+print(backbone.describe())
 ```
 
 ## References

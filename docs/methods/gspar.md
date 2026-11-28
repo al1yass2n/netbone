@@ -25,6 +25,10 @@ $$
 Use a fraction filter to control how much the global ranking keeps, and
 report the realized fraction when scores tie.
 
+<!-- netbone:filters -->
+
+<!-- netbone:meaning -->
+
 ## Parameters
 
 | Parameter | Default | Meaning |
@@ -54,6 +58,7 @@ pipeline = nb.pipeline().score("gspar")
 pipeline = pipeline.filter("fraction", fraction=0.5, tie_policy="exact_stable")
 backbone = pipeline.run(graph)
 print(backbone.summary())
+print(backbone.describe())
 ```
 
 ## References

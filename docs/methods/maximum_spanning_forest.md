@@ -21,6 +21,10 @@ component of the input. Equal weights are ordered by internal `edge_id`. The
 primary statistic is a 1/0 flag, so use the default filter to extract the
 marked edges.
 
+<!-- netbone:filters -->
+
+<!-- netbone:meaning -->
+
 ## Parameters
 
 | Parameter | Default | Meaning |
@@ -51,6 +55,7 @@ compatible graph of your own.
 pipeline = nb.pipeline().score("maximum_spanning_forest", weight="weight")
 backbone = pipeline.filter("default").run(graph)
 print(backbone.summary())
+print(backbone.describe())
 ```
 
 ## References
