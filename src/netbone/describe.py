@@ -29,6 +29,7 @@ DEFAULT_WORDS: Mapping[str, str] = MappingProxyType(
 )
 MAX_NOTES = 2
 MAX_LISTED_GROUPS = 8
+TITLE = "What this backbone means"
 
 _PLACEHOLDER = re.compile(r"\{(\w+)\}")
 _OPERATOR_SYMBOLS = {
@@ -56,18 +57,24 @@ class BackboneDescription:
 
     ``compact`` holds the same rows without the counts that a display already
     shows next to them (kept, total and group counts), as the web app uses.
+
+    ``note_kinds`` names the rule behind each note, in order: ``leaf``,
+    ``h_backbone``, ``unpredicted_leaf``, ``convergence``, ``ties`` or
+    ``correction``.
     """
 
     lines: tuple[tuple[str, str], ...]
     component_sizes: tuple[int, ...] = ()
     words: Mapping[str, str] = field(default_factory=lambda: dict(DEFAULT_WORDS))
     compact: tuple[tuple[str, str], ...] = ()
+    note_kinds: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "lines", tuple(tuple(line) for line in self.lines))
         object.__setattr__(self, "compact", tuple(tuple(line) for line in self.compact))
         object.__setattr__(self, "component_sizes", tuple(self.component_sizes))
         object.__setattr__(self, "words", MappingProxyType(dict(self.words)))
+        object.__setattr__(self, "note_kinds", tuple(self.note_kinds))
 
     def __str__(self) -> str:
         return self.to_text()
@@ -88,10 +95,16 @@ class BackboneDescription:
 
         return "\n".join(f"{label}: {text}" for label, text in self.lines)
 
-    def to_markdown(self) -> str:
-        """Return the description as a Markdown bullet list."""
+    def to_markdown(self, *, title: str | None = None) -> str:
+        """Return the description as a Markdown bullet list.
 
-        return "\n".join(f"- **{label}:** {text}" for label, text in self.lines) + "\n"
+        Args:
+            title: A heading to put above the list, such as ``TITLE``
+                ("What this backbone means").
+        """
+
+        body = "\n".join(f"- **{label}:** {text}" for label, text in self.lines) + "\n"
+        return f"# {title}\n\n{body}" if title else body
 
     def to_dict(self) -> dict[str, object]:
         """Return a JSON-compatible representation."""
@@ -100,6 +113,7 @@ class BackboneDescription:
             "lines": [{"label": label, "text": text} for label, text in self.lines],
             "compact": [{"label": label, "text": text} for label, text in self.compact],
             "component_sizes": list(self.component_sizes),
+            "note_kinds": list(self.note_kinds),
             "words": dict(self.words),
         }
 
@@ -128,7 +142,8 @@ def describe_backbone(
     guide = method_guide(method_name) if has_guide(method_name) else _generic_guide()
     context = _Context(result=result, guide=guide, words=words)
 
-    notes = [("Note", note) for note in _notes(context)]
+    found = _notes(context)
+    notes = [("Note", note) for _, note in found]
     lines: list[tuple[str, str]] = [("Kept", _kept_line(context))]
     compact: list[tuple[str, str]] = []
     edges_meaning = context.fill(context.meaning["edges"])
@@ -156,6 +171,7 @@ def describe_backbone(
         component_sizes=component_sizes(result.graph),
         words=words,
         compact=tuple(compact),
+        note_kinds=tuple(kind for kind, _ in found),
     )
 
 
@@ -506,20 +522,20 @@ def _ranking_end(result: BackboneResult) -> str:
 # order they are tried; the first two that apply are kept.
 
 
-def _notes(context: _Context) -> list[str]:
-    rules: tuple[Callable[[_Context], str], ...] = (
-        _leaf_note,
-        _h_backbone_note,
-        _unpredicted_leaf_note,
-        _convergence_note,
-        _tie_note,
-        _correction_note,
+def _notes(context: _Context) -> list[tuple[str, str]]:
+    rules: tuple[tuple[str, Callable[[_Context], str]], ...] = (
+        ("leaf", _leaf_note),
+        ("h_backbone", _h_backbone_note),
+        ("unpredicted_leaf", _unpredicted_leaf_note),
+        ("convergence", _convergence_note),
+        ("ties", _tie_note),
+        ("correction", _correction_note),
     )
-    notes: list[str] = []
-    for rule in rules:
+    notes: list[tuple[str, str]] = []
+    for kind, rule in rules:
         note = rule(context)
         if note:
-            notes.append(note)
+            notes.append((kind, note))
         if len(notes) == MAX_NOTES:
             break
     return notes

@@ -59,11 +59,52 @@ export interface MethodSpec {
   supports_directed: boolean;
   supports_weighted: boolean;
   approaches: string[];
-  meaning_template?: string;
-  score_meaning_template?: string;
-  filter_reason?: string;
+  /** The method's guide from the library. Its texts take the user's words. */
+  guide?: MethodGuide | null;
   references?: MethodReference[];
   reference_note?: string | null;
+}
+
+/** How well a filter fits a method's score. The app hides not_useful and not_offered filters. */
+export type FilterFit = "recommended" | "works" | "not_useful" | "not_offered";
+
+export interface MethodGuide {
+  label: string;
+  family: string;
+  summary: string;
+  /** How the score is computed, with {nodes}, {edges} and {weight} for the user's words. */
+  score: string;
+  score_name: string;
+  filters: Partial<Record<FilterName, { fit: FilterFit; why: string }>>;
+  meaning: Record<string, string>;
+  options: Record<string, JsonValue>;
+  watch_out: string[];
+}
+
+export interface DescriptionLine {
+  label: string;
+  text: string;
+}
+
+/** A setting the description suggests trying, shown after one of its notes. */
+export interface DescriptionAction {
+  note: number;
+  label: string;
+  control: string;
+  value: ControlValue;
+}
+
+/** What one backbone means, written by the library in the user's words. */
+export interface BackboneDescription {
+  lines: DescriptionLine[];
+  /** The same rows without the counts the screen already shows. */
+  compact: DescriptionLine[];
+  component_sizes: number[];
+  note_kinds: string[];
+  words: Record<string, string>;
+  text: string;
+  markdown: string;
+  actions: DescriptionAction[];
 }
 
 export interface MethodReference {
@@ -209,6 +250,7 @@ export interface ExtractionResponse {
   };
   resolved_config: JsonRecord;
   warnings: string[];
+  description?: BackboneDescription;
 }
 
 export interface FilterPreview {
@@ -229,6 +271,7 @@ export interface FilterPreview {
   node_coverage_fraction: number;
   drop_isolates: boolean;
   warnings?: string[];
+  description?: BackboneDescription;
   graph?: ExtractionResponse["graph"];
   resolved_config?: JsonRecord;
 }

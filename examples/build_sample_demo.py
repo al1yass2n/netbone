@@ -35,6 +35,12 @@ def build_demo(destination: Path) -> None:
         "graphml_text": graphml,
         "weight": "weight",
         "context": "Zachary’s Karate Club. Edge weights count interaction contexts.",
+        # The demo's own words for nodes, edges and weight, as its descriptions use.
+        "words": {
+            "nodes": "club members",
+            "edges": "interactions",
+            "weight": "interaction contexts",
+        },
     }
 
     scores = {}
@@ -54,6 +60,7 @@ def build_demo(destination: Path) -> None:
         for fraction in FRACTIONS:
             request = {
                 "score_id": scores[method]["score_id"],
+                "words": dataset["words"],
                 "guided": {
                     "method": method,
                     "filter": "fraction",
@@ -72,7 +79,9 @@ def build_demo(destination: Path) -> None:
             }
             if fraction == FRACTIONS[0]:
                 baseline.append(result_id)
-            _write_run_downloads(destination / "runs" / result_id, result_id)
+            _write_run_downloads(
+                destination / "runs" / result_id, result_id, dataset["words"]
+            )
 
     comparisons = []
     for count in range(2, len(results) + 1):
@@ -147,8 +156,10 @@ def _demo_schema() -> dict[str, object]:
     }
 
 
-def _write_run_downloads(destination: Path, result_id: str) -> None:
-    archive = result_export_payload({"result_id": result_id, "format": "zip"})
+def _write_run_downloads(destination: Path, result_id: str, words: object) -> None:
+    archive = result_export_payload(
+        {"result_id": result_id, "format": "zip", "words": words}
+    )
     destination.mkdir(parents=True, exist_ok=True)
     (destination / "experiment.zip").write_bytes(archive.content)
     with ZipFile(BytesIO(archive.content)) as bundle:

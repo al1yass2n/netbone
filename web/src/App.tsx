@@ -33,7 +33,8 @@ import { Hint } from "./components/Hint";
 import LauncherBackdrop from "./components/LauncherBackdrop";
 import { NetworkPreview } from "./components/NetworkPreview";
 import { ScoreDistribution } from "./components/ScoreDistribution";
-import { METHOD_FAMILIES, methodFamily, methodGoalDetails, methodSource, methodTags } from "./methodGoals";
+import { METHOD_FAMILIES, methodFamily, methodSource, methodTags } from "./methodCatalog";
+import { BackboneMeaning } from "./components/BackboneMeaning";
 import { SweepWorkspace } from "./components/ConfigurationSweepWorkspace";
 import "./components/NetworkLauncher.css";
 import { defaultContext, emptyDataDraft, guidedExamples } from "./examples";
@@ -43,6 +44,7 @@ import type {
   ControlSpec,
   ControlValue,
   DataDraft,
+  DescriptionAction,
   ExtractionResponse,
   FilterName,
   FilterPreview,
@@ -57,12 +59,14 @@ import type {
 } from "./types";
 import {
   buildPayload,
-  contextualMeaning,
   detectDelimiter,
+  fillGuideText,
+  filterFit,
   filterOptions,
   formatPercent,
   formatValue,
   guessColumn,
+  hiddenFilters,
   initialControlValues,
   methodCompatibilityReason,
   parseHeaders,
@@ -254,7 +258,8 @@ export default function App() {
     let cancelled = false;
     const timer = window.setTimeout(async () => {
       try {
-        const nextPreview = await api.filterPreview({ score_id: score.score_id, guided: currentPayload().guided! });
+        const { guided, words } = currentPayload();
+        const nextPreview = await api.filterPreview({ score_id: score.score_id, guided: guided!, words: words! });
         if (![nextPreview.backbone_edge_count, nextPreview.original_edge_count, nextPreview.backbone_component_count].every(Number.isFinite)
           || nextPreview.graph?.nodes.some((node) => node.retained && node.component == null)) {
           throw new Error("The preview server is out of date. Open the latest local Netbone server and compute scores again.");
@@ -292,6 +297,16 @@ export default function App() {
     setFilterPreview(null);
     setResult(null);
     void scoreMethod(selected, buildPayload(data, context, selected, selected.recommended_filter, { ...controls, ...defaults }), selected.recommended_filter);
+  }
+
+  function trySetting(action: DescriptionAction) {
+    if (!schema || !method || busy || !(schema.controls.methods[method.name] || []).some((control) => control.name === action.control)) return;
+    const controls = { ...methodControls, [action.control]: action.value };
+    setMethodControls(controls);
+    setScore(null);
+    setFilterPreview(null);
+    setResult(null);
+    void scoreMethod(method, buildPayload(data, context, method, filterName, { ...controls, ...filterControls }), filterName);
   }
 
   function chooseFilter(name: FilterName) {
@@ -419,7 +434,8 @@ export default function App() {
     setError("");
     setMessage("Applying the retention rule to the existing scores...");
     try {
-      const extraction = await api.filter({ score_id: score.score_id, guided: currentPayload().guided! });
+      const { guided, words } = currentPayload();
+      const extraction = await api.filter({ score_id: score.score_id, guided: guided!, words: words! });
       setResult(extraction);
       if (save) saveBackbone(extraction);
       else setMessage(BACKBONE_READY_MESSAGE);
@@ -528,6 +544,7 @@ export default function App() {
           onSearch={setMethodSearch}
           onMethod={selectMethod}
           onMethodControl={(name, value) => { setMethodControls((current) => ({ ...current, [name]: value })); setScore(null); setFilterPreview(null); setResult(null); }}
+          onTrySetting={trySetting}
           onFilter={chooseFilter}
           onFilterControl={(name, value) => { setFilterControls((current) => ({ ...current, [name]: value })); setFilterPreview(null); setResult(null); }}
           onScore={computeScores}
@@ -851,6 +868,7 @@ interface AnalysisWorkspaceProps extends Omit<NetworkSettingsProps, "busy"> {
   onSearch: (query: string) => void;
   onMethod: (method: MethodSpec) => void;
   onMethodControl: (name: string, value: ControlValue) => void;
+  onTrySetting: (action: DescriptionAction) => void;
   onFilter: (filter: FilterName) => void;
   onFilterControl: (name: string, value: ControlValue) => void;
   onScore: () => void;
@@ -872,7 +890,7 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
     schema, data, context, preview, previewBusy, mappingReviewPending, onMappingReviewFinished,
     method, methods, methodSearch, methodControls,
     filterName, filterControls, score, filterPreview, filterPreviewError, result, saved, savedCount, busy, message, error,
-    compatibility, onSearch, onMethod, onMethodControl, onFilter,
+    compatibility, onSearch, onMethod, onMethodControl, onTrySetting, onFilter,
     onFilterControl, onScore, onMaterialize, onCompare, onSweep,
   } = props;
   // Notices only restate what the compatibility check already says, so the page shows real settings only.
@@ -890,7 +908,7 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
   const hasMethodFilters = activeMethodFilterCount > 0;
   const compatibleMethods = methods
     .filter((candidate) => {
-      const searchable = `${candidate.label} ${candidate.description} ${contextualMeaning(candidate, context)}`.toLowerCase();
+      const searchable = `${candidate.label} ${candidate.description} ${candidate.guide ? fillGuideText(candidate.guide.score, context) : ""}`.toLowerCase();
       return searchTerms.every((term) => searchable.includes(term));
     })
     .filter((candidate) => targetFilter === "all" || candidate.target === targetFilter)
@@ -951,7 +969,7 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
   ) : (
     <button className="button" onClick={() => methodDialog.current?.showModal()}><Search size={16} aria-hidden="true" /> Choose method</button>
   );
-  const methodGoal = method ? methodGoalDetails(method)?.goal : undefined;
+  const fit = method ? filterFit(method, filterName) : undefined;
   const methodControlFields = (controls: ControlSpec[]) => (
     <div className="control-stack method-controls">
       {controls.map((control) => (
@@ -1047,7 +1065,7 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
                       <button key={candidate.name} className={`${candidate.name === method?.name ? "is-active" : ""}${blocked ? " is-incompatible" : ""}`} disabled={!networkReady || Boolean(blocked)} aria-pressed={candidate.name === method?.name} onClick={() => pickMethod(candidate)}>
                         <span className="method-row-text">
                           <strong>{candidate.label}</strong>
-                          <small>{methodGoalDetails(candidate)?.goal ?? conciseScoreMeaning(candidate, context)}</small>
+                          <small>{candidate.description}</small>
                           <span className="method-row-meta">
                             {methodTags(candidate).map((tag) => <span className="tag" key={tag}>{tag}</span>)}
                             {source && <span className="method-source">{source}</span>}
@@ -1074,10 +1092,16 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
           {!method && <p className="analysis-step-intro">Choose how Netbone scores the nodes or edges in this network.</p>}
           {method && <div className="choice-card">
             <div className="choice-card-head">
-              <div className="label-with-hint"><strong>{method.label}</strong><Hint label={`How ${method.label} scores the network`}>{contextualMeaning(method, context)}</Hint></div>
+              <div className="label-with-hint"><strong>{method.label}</strong></div>
               {methodChoiceButton}
             </div>
-            {methodGoal && <p>{methodGoal}.</p>}
+            <p>{method.description}</p>
+            {method.guide && (
+              <details className="method-how">
+                <summary>How it works <ChevronDown size={15} aria-hidden="true" /></summary>
+                <p>{fillGuideText(method.guide.score, context)}</p>
+              </details>
+            )}
             {method.references?.[0] && <a className="method-paper-link" href={method.references[0].url} target="_blank" rel="noreferrer" title={method.references[0].citation}>Paper<span className="visually-hidden"> for {method.label} (opens in a new tab)</span></a>}
           </div>}
           {selectedBlocked && <div className="compatibility-warning"><CircleAlert size={17} /><span>{selectedBlocked}. Browse methods to choose one for this network.</span></div>}
@@ -1117,11 +1141,12 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
               ))}
             </div>
           )}
-          <p className="filter-description">
-            {demoMode && <strong>{filterLabel(filterName)}. </strong>}
-            {filterDescription(filterName, context, method)}
-            {filterName === method.recommended_filter && !demoMode && <> Recommended{method.filter_reason ? `: ${method.filter_reason}` : " for this method."}</>}
-          </p>
+          {fit && <p className="filter-description">
+            <strong>{demoMode ? `${filterLabel(filterName)}.` : fit.fit === "recommended" ? "Recommended." : "Also works."}</strong> {fillGuideText(fit.why, context)}
+          </p>}
+          {!demoMode && hiddenFilters(method).map(({ name, why }) => (
+            <p className="filter-hidden-note" key={name}>{filterLabel(name)} is not offered here. {fillGuideText(why, context)}</p>
+          ))}
           <Warnings warnings={score.warnings} />
           {basicFilterSpecs.length > 0 && <div className="control-stack filter-controls">{basicFilterSpecs.map((control) => <ControlField key={control.name} control={control} value={filterControls[control.name]} onChange={onFilterControl} />)}</div>}
           <details className="advanced-options"><summary>Score distribution</summary><div className="scoring-settings">
@@ -1143,6 +1168,7 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
             <div className="label-with-hint"><h2 id="live-preview-title" tabIndex={-1} ref={previewHeading}>Network preview</h2><Hint label="How to read the network preview">Thicker teal edges belong to the backbone. Gray edges were left out. The drawing is available for networks with up to 80 nodes and 1,000 edges.</Hint></div>
           </header>
           {filterPreview && <RetentionPreview preview={filterPreview} directed={Boolean(graph?.directed)} />}
+          {filterPreview?.description && <BackboneMeaning description={filterPreview.description} nodeCount={filterPreview.original_node_count} disabled={busy !== ""} onAction={demoMode ? undefined : onTrySetting} />}
           {graph ? <NetworkPreview graph={graph} /> : (
             <div className="analysis-preview-empty">
               <div aria-hidden="true"><BackboneIllustration /></div>
@@ -1377,21 +1403,6 @@ function filterDirection(name: FilterName, controls: Record<string, ControlValue
   if (name === "fraction") return method.preferred_direction;
   if (name === "threshold") return String(controls.operator).startsWith("less") ? "lower" : "higher";
   return method.preferred_direction;
-}
-
-function filterDescription(name: FilterName, context: NetworkContext, method: MethodSpec): string {
-  const items = method.target === "node" ? context.nodes : context.edges;
-  if (name === "fraction") return `Rank ${items} and keep the requested share. Ties can change how many are kept.`;
-  if (name === "significance") return `Keep ${items} with p-values below the significance level.`;
-  if (name === "threshold" && method.name === "noise_corrected") return "Keep ties that exceed their expected strength by the chosen number of standard deviations.";
-  if (name === "threshold") return `Keep ${items} whose scores pass the cutoff using the selected comparison.`;
-  return "Use the method's structural selection rule.";
-}
-
-function conciseScoreMeaning(method: MethodSpec, context: NetworkContext): string {
-  const meaning = contextualMeaning(method, context);
-  const sentence = meaning.match(/^.*?[.!?](?:\s|$)/)?.[0]?.trim();
-  return sentence || meaning;
 }
 
 function rangeStep(minimum: number, maximum: number): number {

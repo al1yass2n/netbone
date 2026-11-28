@@ -98,6 +98,7 @@ def test_disparity_description_reads_in_the_readers_words(les_miserables) -> Non
         ),
     )
     assert description.compact[3:] == description.lines[4:]
+    assert description.note_kinds == ("leaf", "correction")
     assert description.component_sizes == (14, 9, 2, 2, 2, 2)
     assert str(description).startswith("Kept: 26 of 254 co-appearances (10%)")
     assert description.to_markdown().startswith("- **Kept:** 26 of 254")

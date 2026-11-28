@@ -19,6 +19,7 @@ import pandas as pd
 from netbone._json import json_value
 from netbone._version import __version__
 from netbone.compare import Comparison
+from netbone.describe import TITLE as DESCRIPTION_TITLE
 from netbone.exceptions import ConfigurationError, ValidationError
 from netbone.pipeline import Pipeline
 from netbone.report import Report, report
@@ -91,7 +92,7 @@ def save_experiment(
         files.update(_write_backbone_result(destination, subject))
         files["description_markdown"] = "description.md"
         (destination / "description.md").write_text(
-            "# What this backbone means\n\n" + subject.describe(**words).to_markdown(),
+            subject.describe(**words).to_markdown(title=DESCRIPTION_TITLE),
             encoding="utf-8",
             newline="\n",
         )

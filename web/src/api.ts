@@ -47,8 +47,9 @@ export async function downloadGraph(
   return downloadAttachment("/api/export", { result_id: resultId, export: { format, scope } }, `netbone-backbone.${format}`);
 }
 
-export async function downloadExperiment(resultId: string): Promise<void> {
-  return downloadAttachment("/api/export-result", { result_id: resultId, format: "zip" }, "netbone-experiment.zip");
+/** The experiment ZIP for one backbone. Its description and report use the user's words when given. */
+export async function downloadExperiment(resultId: string, words?: Record<string, string>): Promise<void> {
+  return downloadAttachment("/api/export-result", { result_id: resultId, format: "zip", ...(words ? { words } : {}) }, "netbone-experiment.zip");
 }
 
 export function downloadWorkspaceExperiment(experimentId: string): Promise<void> {
@@ -76,6 +77,10 @@ export function downloadJson(value: unknown, filename: string): void {
     new Blob([`${JSON.stringify(value, null, 2)}\n`], { type: "application/json" }),
     filename,
   );
+}
+
+export function downloadText(text: string, filename: string, type = "text/plain"): void {
+  triggerDownload(new Blob([text], { type: `${type};charset=utf-8` }), filename);
 }
 
 export function downloadCsv(

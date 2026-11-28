@@ -2,6 +2,7 @@ import type {
   ControlSpec,
   ControlValue,
   DataDraft,
+  FilterFit,
   FilterName,
   JsonRecord,
   MethodSpec,
@@ -85,14 +86,31 @@ export function contextSummary(
   return parts.join(" ");
 }
 
-export function contextualMeaning(method: MethodSpec, context: NetworkContext): string {
-  const template = method.score_meaning_template || method.meaning_template || method.description;
-  const targets = method.target === "node" ? context.nodes : context.edges;
-  return template
-    .replaceAll("{nodes}", context.nodes)
-    .replaceAll("{edges}", context.edges)
-    .replaceAll("{weight}", context.weight)
-    .replaceAll("{target_items}", targets);
+const DEFAULT_WORDS = { nodes: "nodes", edges: "edges", weight: "weight" };
+
+/** The user's words for nodes, edges and weight, as the library's descriptions use them. */
+export function guideWords(context: NetworkContext): Record<"nodes" | "edges" | "weight", string> {
+  const word = (value: string, fallback: string) => value.replace(/\s+/g, " ").trim() || fallback;
+  return {
+    nodes: word(context.nodes, DEFAULT_WORDS.nodes),
+    edges: word(context.edges, DEFAULT_WORDS.edges),
+    weight: word(context.weight, DEFAULT_WORDS.weight),
+  };
+}
+
+/** Fill a guide text with the user's words. {Nodes}, {Edges} and {Weight} start a sentence. */
+export function fillGuideText(template: string, context: NetworkContext): string {
+  const words: Record<string, string> = guideWords(context);
+  return template.replace(/\{(\w+)\}/g, (match, name: string) => {
+    const value = words[name.toLowerCase()];
+    if (value === undefined) return match;
+    return name[0] === name[0]?.toUpperCase() ? value.charAt(0).toUpperCase() + value.slice(1) : value;
+  });
+}
+
+/** How well a filter fits the method, and why, from the method's guide. */
+export function filterFit(method: MethodSpec, name: FilterName): { fit: FilterFit; why: string } | undefined {
+  return method.guide?.filters[name];
 }
 
 export function initialControlValues(controls: ControlSpec[]): Record<string, ControlValue> {
@@ -126,20 +144,31 @@ export function methodCompatibilityReason(
   return "";
 }
 
+const FILTER_ORDER: FilterName[] = ["significance", "fraction", "threshold", "default"];
+
+/**
+ * The filters the app offers, recommended first. A method default that is not recommended
+ * only repeats another filter's setting, so it is left out, and so are filters that do not fit.
+ */
 export function filterOptions(method: MethodSpec): FilterName[] {
   const options = new Set<FilterName>([method.recommended_filter]);
-  if (method.output_type === "pvalue") {
-    options.add("significance");
-    options.add("fraction");
-    options.add("threshold");
-  } else if (method.recommended_filter === "default") {
-    options.add("fraction");
-    options.add("threshold");
-  } else {
-    options.add("threshold");
-    options.add("fraction");
+  if (!method.guide) {
+    for (const name of method.output_type === "pvalue" ? ["significance", "fraction", "threshold"] as const : ["threshold", "fraction"] as const) options.add(name);
+    return [...options];
+  }
+  for (const name of FILTER_ORDER) {
+    const fit = filterFit(method, name)?.fit;
+    if (fit === "recommended" || (fit === "works" && name !== "default")) options.add(name);
   }
   return [...options];
+}
+
+/** Filters the app hides because they do not fit the score, with the reason. */
+export function hiddenFilters(method: MethodSpec): Array<{ name: FilterName; why: string }> {
+  return FILTER_ORDER.flatMap((name) => {
+    const entry = filterFit(method, name);
+    return entry?.fit === "not_useful" ? [{ name, why: entry.why }] : [];
+  });
 }
 
 export function buildPayload(
@@ -161,6 +190,7 @@ export function buildPayload(
     direction_mode: sourceDirected ? data.directionMode : "preserve",
     reciprocal_merge: data.reciprocalMerge,
     context: contextSummary(data, context, effectiveDirected),
+    words: guideWords(context),
     guided: {
       method: method?.name || null,
       filter,
