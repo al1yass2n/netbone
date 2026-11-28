@@ -49,6 +49,7 @@ def test_pipeline_run_returns_result_with_summary_and_to_dict() -> None:
         "drop_isolates": False,
         "isolated_node_count": 1,
         "connected_component_count": 2,
+        "component_sizes": [2],
     }
     assert result.to_dict()["summary"]["edge_fraction"] == 0.5
 

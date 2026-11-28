@@ -8,6 +8,7 @@ import netbone as nb
 
 def test_public_exports_are_intentional() -> None:
     expected = {
+        "BackboneDescription",
         "BackboneResult",
         "CompatibilityError",
         "Comparison",

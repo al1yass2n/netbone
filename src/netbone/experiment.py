@@ -49,6 +49,9 @@ def save_experiment(
     path: str | Path,
     *,
     overwrite: bool = False,
+    nodes: str | None = None,
+    edges: str | None = None,
+    weight: str | None = None,
 ) -> Path:
     """Save a deterministic experiment bundle and return the bundle directory.
 
@@ -62,6 +65,9 @@ def save_experiment(
         overwrite: Whether an existing destination directory may be replaced.
             Only empty directories and earlier Netbone bundles are replaced;
             any other existing directory is left untouched.
+        nodes: What the nodes are, in the plural, for a backbone's description.
+        edges: What the edges are, in the plural, for a backbone's description.
+        weight: What the weight measures, for a backbone's description.
 
     Raises:
         ConfigurationError: If the subject type is unsupported.
@@ -77,11 +83,18 @@ def save_experiment(
     subject_type = _subject_type(subject)
     files: dict[str, str] = {}
 
-    experiment_report = report(subject)
+    words = {"nodes": nodes, "edges": edges, "weight": weight}
+    experiment_report = report(subject, **words)
     files.update(_write_report_files(destination, experiment_report))
 
     if isinstance(subject, BackboneResult):
         files.update(_write_backbone_result(destination, subject))
+        files["description_markdown"] = "description.md"
+        (destination / "description.md").write_text(
+            "# What this backbone means\n\n" + subject.describe(**words).to_markdown(),
+            encoding="utf-8",
+            newline="\n",
+        )
     elif isinstance(subject, Comparison):
         files.update(_write_comparison(destination, subject))
     else:

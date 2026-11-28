@@ -6,18 +6,23 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from numbers import Integral
 from types import MappingProxyType
+from typing import TYPE_CHECKING
 
 import networkx as nx
 import pandas as pd
 
 from netbone.exceptions import ValidationError
 from netbone.metrics.connectivity import (
+    component_sizes,
     connected_component_count,
     isolated_node_count,
     strongly_connected_component_count,
     weakly_connected_component_count,
 )
 from netbone.metrics.retention import edge_retention_fraction, node_retention_fraction
+
+if TYPE_CHECKING:
+    from netbone.describe import BackboneDescription
 
 VALID_TARGETS = frozenset({"node", "edge"})
 VALID_OUTPUT_TYPES = frozenset({"score", "pvalue", "custom"})
@@ -257,11 +262,40 @@ class BackboneResult:
             )
         else:
             summary["connected_component_count"] = connected_component_count(self.graph)
+        summary["component_sizes"] = list(component_sizes(self.graph))
         if self.selection.target == "edge":
             summary["selected_edge_count"] = len(self.selection.selected_ids)
         if self.selection.target == "node":
             summary["selected_node_count"] = len(self.selection.selected_ids)
         return summary
+
+    def describe(
+        self,
+        nodes: str | None = None,
+        edges: str | None = None,
+        weight: str | None = None,
+    ) -> BackboneDescription:
+        """Describe this backbone in plain words.
+
+        The description says how much was kept, what the kept edges and nodes
+        mean under the method's settings, which groups they form, and up to
+        two notes from the data. Pass your own words, in the plural, so the
+        sentences speak about your data:
+
+        ```python
+        print(backbone.describe(nodes="characters", edges="co-appearances",
+                                weight="shared chapters"))
+        ```
+
+        Args:
+            nodes: What the nodes are, such as ``"characters"``.
+            edges: What the edges are, such as ``"co-appearances"``.
+            weight: What the weight measures, such as ``"shared chapters"``.
+        """
+
+        from netbone.describe import describe_backbone
+
+        return describe_backbone(self, nodes=nodes, edges=edges, weight=weight)
 
     def to_dict(self) -> dict[str, object]:
         """Return a minimal JSON-compatible summary of the backbone result."""

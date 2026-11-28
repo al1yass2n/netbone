@@ -130,19 +130,30 @@ class Report:
         return destination.resolve()
 
 
-def report(subject: ReportSubject, *, title: str | None = None) -> Report:
+def report(
+    subject: ReportSubject,
+    *,
+    title: str | None = None,
+    nodes: str | None = None,
+    edges: str | None = None,
+    weight: str | None = None,
+) -> Report:
     """Create a deterministic report for a result, comparison, or sweep.
 
     Args:
         subject: `BackboneResult`, `Comparison`, or `SweepResult` to report.
         title: Optional report title.
+        nodes: What the nodes are, in the plural, for a backbone's description.
+        edges: What the edges are, in the plural, for a backbone's description.
+        weight: What the weight measures, for a backbone's description.
 
     Raises:
         ConfigurationError: If the subject type is unsupported.
     """
 
     if isinstance(subject, BackboneResult):
-        return _result_report(subject, title=title)
+        words = {"nodes": nodes, "edges": edges, "weight": weight}
+        return _result_report(subject, title=title, words=words)
     if isinstance(subject, Comparison):
         return _comparison_report(subject, title=title)
     if isinstance(subject, SweepResult):
@@ -152,7 +163,12 @@ def report(subject: ReportSubject, *, title: str | None = None) -> Report:
     )
 
 
-def _result_report(result: BackboneResult, *, title: str | None) -> Report:
+def _result_report(
+    result: BackboneResult,
+    *,
+    title: str | None,
+    words: Mapping[str, str | None],
+) -> Report:
     method_result = result.method_result
     filter_name = result.selection.parameters.get("strategy")
     summary = result.summary()
@@ -175,6 +191,9 @@ def _result_report(result: BackboneResult, *, title: str | None) -> Report:
         "parameters": dict(result.selection.parameters),
     }
     sections = {
+        "description": [
+            f"{label}: {text}" for label, text in result.describe(**words).lines
+        ],
         "method": method_section,
         "filter": filter_section,
         "selection": result.selection.summary(),
