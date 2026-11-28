@@ -145,7 +145,13 @@ def _option_rows(key: str, option: Mapping[str, Any], default: object) -> list[s
     label = f"{option['label']} (`{code}`{where})"
     values = option.get("values")
     if not values:
-        value = "Required" if default is None else f"`{default!r}` (default)"
+        if default is None:
+            value = "Required"
+        elif isinstance(default, bool):
+            # The text says what switching it on or off does.
+            value = f"`{not default!r}` (default `{default!r}`)"
+        else:
+            value = f"`{default!r}` (default)"
         return [f"| {label} | {value} | {_fill(option['text'])} |"]
     rows = []
     for index, (value, entry) in enumerate(values.items()):
