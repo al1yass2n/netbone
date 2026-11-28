@@ -203,6 +203,15 @@ def test_default_words_and_word_validation(les_miserables) -> None:
         result.describe(nodes=3)  # type: ignore[arg-type]
 
 
+def test_a_weight_named_as_a_count_reads_as_its_plural(les_miserables) -> None:
+    result = _run(les_miserables, "edge_weight")
+
+    description = result.describe(weight="The number of  shared chapters")
+    assert description.words["weight"] == "shared chapters"
+    assert description.text("Edges") == "Kept edges have the most shared chapters."
+    assert result.describe(weight="number of").words["weight"] == "number of"
+
+
 def test_empty_backbone_has_no_groups_line() -> None:
     graph = nx.Graph()
     graph.add_edge("a", "b", weight=1.0)

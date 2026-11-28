@@ -32,6 +32,9 @@ MAX_LISTED_GROUPS = 8
 TITLE = "What this backbone means"
 
 _PLACEHOLDER = re.compile(r"\{(\w+)\}")
+# A weight given as "number of trips" or "the amount of trade" reads better
+# without its first words, as in "the most trips".
+_COUNT_PREFIX = re.compile(r"^(?:the\s+)?(?:number|amount|count)\s+of\s+(?=\S)", re.I)
 _OPERATOR_SYMBOLS = {
     "greater": ">",
     "greater_equal": "≥",
@@ -181,13 +184,19 @@ def resolve_words(
     edges: str | None = None,
     weight: str | None = None,
 ) -> dict[str, str]:
-    """Return the words a description uses, with defaults for missing ones."""
+    """Return the words a description uses, with defaults for missing ones.
+
+    A weight such as "number of trips" becomes "trips", so that sentences
+    such as "the most trips" read well.
+    """
 
     resolved: dict[str, str] = {}
     for key, value in (("nodes", nodes), ("edges", edges), ("weight", weight)):
         if value is not None and not isinstance(value, str):
             raise ConfigurationError(f"describe() parameter {key!r} must be a string.")
         text = " ".join((value or "").split())
+        if key == "weight":
+            text = _COUNT_PREFIX.sub("", text)
         resolved[key] = text or DEFAULT_WORDS[key]
     return resolved
 

@@ -233,7 +233,7 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
             "nodes": "Kept {nodes} have at least one of these {edges}.",
             "left_alone": (
                 "have no {edges} above what their totals predict, which happens most "
-                "to {nodes} with little {weight}"
+                "to {nodes} low in total {weight}"
             ),
         },
         "options": {},
@@ -427,7 +427,7 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
         "score": (
             "For each of the {nodes}, Netbone sorts its {edges} by {weight} and tries"
             " keeping the top 1, 2, 3 and so on. It compares the real shares of "
-            "{weight} with an ideal where the kept ones share it equally, and picks "
+            "{weight} with an ideal where the kept ones have equal shares, and picks "
             "the best fit (coefficient of determination). {Edges} that either end "
             "picks score 1, the rest 0."
         ),
@@ -747,7 +747,7 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
         "meaning": {
             "nodes": "Kept {nodes} {strength}.",
             "edges": "The backbone keeps all original {edges} among the kept {nodes}.",
-            "left_alone": ("have less {weight} in total"),
+            "left_alone": ("are lower in total {weight}"),
         },
         "options": {
             "direction": {
@@ -779,16 +779,14 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
         "summary": "Keeps the heaviest edges: the plain baseline to compare "
         "other methods with.",
         "score": (
-            "The score is the {weight} itself. Without a weight, every one of the "
-            "{edges} scores 1."
+            "The score of each of the {edges} is its {weight}. Without a weight, "
+            "all of them score 1."
         ),
         "score_name": "{weight}",
         "filters": {
-            "significance": _fit(
-                "not_offered", "The score is the {weight}, not a p-value."
-            ),
+            "significance": _NOT_A_PVALUE,
             "threshold": _fit(
-                "recommended", "A cutoff on the {weight} gives the clearest baseline."
+                "recommended", "A cutoff on {weight} gives the clearest baseline."
             ),
             "fraction": _fit(
                 "works", "Keeps the share of {edges} with the most {weight}."
@@ -801,7 +799,7 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
             "edges": "Kept {edges} have the most {weight}.",
             "nodes": "Kept {nodes} have at least one of these heavy {edges}.",
             "left_alone": (
-                "have only light {edges}; small {nodes} often lose all of theirs"
+                "have only light {edges}, which is common for {nodes} with few of them"
             ),
         },
         "options": {},

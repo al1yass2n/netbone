@@ -88,13 +88,16 @@ export function contextSummary(
 
 const DEFAULT_WORDS = { nodes: "nodes", edges: "edges", weight: "weight" };
 
+const COUNT_PREFIX = /^(?:the\s+)?(?:number|amount|count)\s+of\s+(?=\S)/i;
+
 /** The user's words for nodes, edges and weight, as the library's descriptions use them. */
 export function guideWords(context: NetworkContext): Record<"nodes" | "edges" | "weight", string> {
   const word = (value: string, fallback: string) => value.replace(/\s+/g, " ").trim() || fallback;
   return {
     nodes: word(context.nodes, DEFAULT_WORDS.nodes),
     edges: word(context.edges, DEFAULT_WORDS.edges),
-    weight: word(context.weight, DEFAULT_WORDS.weight),
+    // "number of trips" reads better as "trips", as in "the most trips". The library does the same.
+    weight: word(context.weight, DEFAULT_WORDS.weight).replace(COUNT_PREFIX, ""),
   };
 }
 

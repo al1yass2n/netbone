@@ -32,6 +32,9 @@ test("guide texts take the user's words, capitalized at the start of a sentence"
     "Co-appearances carry shared chapters between characters; Shared chapters is kept. {unknown}",
   );
   assert.deepEqual(guideWords({ ...context, nodes: "  ", edges: " club  ties " }), { nodes: "nodes", edges: "club ties", weight: "shared chapters" });
+  // A count reads as its plural, as in "the most joint publications"; the library does the same.
+  assert.equal(guideWords({ ...context, weight: "The number of  joint publications" }).weight, "joint publications");
+  assert.equal(guideWords({ ...context, weight: "number of" }).weight, "number of");
 });
 
 test("the filter switch offers the filters that fit, recommended first", () => {
