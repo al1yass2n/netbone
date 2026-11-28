@@ -53,14 +53,19 @@ class BackboneDescription:
     ``lines`` holds ``(label, text)`` pairs in reading order: ``Kept``,
     ``Edges`` and ``Nodes`` (``Nodes`` before ``Edges`` for node methods),
     ``Groups`` when edges were kept, and up to two ``Note`` lines.
+
+    ``compact`` holds the same rows without the counts that a display already
+    shows next to them (kept, total and group counts), as the web app uses.
     """
 
     lines: tuple[tuple[str, str], ...]
     component_sizes: tuple[int, ...] = ()
     words: Mapping[str, str] = field(default_factory=lambda: dict(DEFAULT_WORDS))
+    compact: tuple[tuple[str, str], ...] = ()
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "lines", tuple(tuple(line) for line in self.lines))
+        object.__setattr__(self, "compact", tuple(tuple(line) for line in self.compact))
         object.__setattr__(self, "component_sizes", tuple(self.component_sizes))
         object.__setattr__(self, "words", MappingProxyType(dict(self.words)))
 
@@ -93,6 +98,7 @@ class BackboneDescription:
 
         return {
             "lines": [{"label": label, "text": text} for label, text in self.lines],
+            "compact": [{"label": label, "text": text} for label, text in self.compact],
             "component_sizes": list(self.component_sizes),
             "words": dict(self.words),
         }
@@ -122,21 +128,34 @@ def describe_backbone(
     guide = method_guide(method_name) if has_guide(method_name) else _generic_guide()
     context = _Context(result=result, guide=guide, words=words)
 
+    notes = [("Note", note) for note in _notes(context)]
     lines: list[tuple[str, str]] = [("Kept", _kept_line(context))]
+    compact: list[tuple[str, str]] = []
+    edges_meaning = context.fill(context.meaning["edges"])
+    nodes_meaning = context.fill(context.meaning["nodes"])
     if result.selection.target == "node":
-        lines.append(("Nodes", _node_target_nodes_line(context)))
+        lines.append(("Nodes", nodes_meaning))
         lines.append(("Edges", _node_target_edges_line(context)))
+        compact.extend((("Nodes", nodes_meaning), ("Edges", edges_meaning)))
     else:
-        lines.append(("Edges", context.fill(context.meaning["edges"])))
+        lines.append(("Edges", edges_meaning))
         lines.append(("Nodes", _edge_target_nodes_line(context)))
+        left_alone = _left_alone_sentence(context)
+        compact.append(("Edges", edges_meaning))
+        compact.append(
+            ("Nodes", f"{nodes_meaning} {left_alone}" if left_alone else nodes_meaning)
+        )
     groups = _groups_line(context)
     if groups:
         lines.append(("Groups", groups))
-    lines.extend(("Note", note) for note in _notes(context))
+        compact.append(("Groups", _groups_line(context, compact=True)))
+    lines.extend(notes)
+    compact.extend(notes)
     return BackboneDescription(
         lines=tuple(lines),
         component_sizes=component_sizes(result.graph),
         words=words,
+        compact=tuple(compact),
     )
 
 
@@ -273,7 +292,6 @@ def _keeps_marked(parameters: Mapping[str, object]) -> bool:
 def _edge_target_nodes_line(context: _Context) -> str:
     original_count = context.result.original_graph.number_of_nodes()
     touching = sum(1 for _, degree in context.result.graph.degree() if degree > 0)
-    left_alone = original_count - touching
     nodes = context.words["nodes"]
     edges = context.words["edges"]
     if original_count and touching == original_count:
@@ -289,16 +307,22 @@ def _edge_target_nodes_line(context: _Context) -> str:
         if touching == 1
         else f"keep at least one of their {edges}"
     )
-    rest = (
-        "The other one is left alone."
-        if left_alone == 1
-        else f"The other {_count(left_alone)} are left alone."
-    )
+    rest = _left_alone_sentence(context)
     return f"{_count(touching)} of {_count(original_count)} {nodes} {keeps}. {rest}"
 
 
-def _node_target_nodes_line(context: _Context) -> str:
-    return context.fill(context.meaning["nodes"])
+def _left_alone_sentence(context: _Context) -> str:
+    """Say how many nodes kept no edge and why, or nothing when none did."""
+
+    original_count = context.result.original_graph.number_of_nodes()
+    touching = sum(1 for _, degree in context.result.graph.degree() if degree > 0)
+    left_alone = original_count - touching
+    if left_alone <= 0:
+        return ""
+    if left_alone == 1:
+        return "The other one is left alone."
+    reason = context.fill(context.meaning.get("left_alone", "are left alone"))
+    return f"The other {_count(left_alone)} {reason}."
 
 
 def _node_target_edges_line(context: _Context) -> str:
@@ -317,7 +341,7 @@ def _node_target_edges_line(context: _Context) -> str:
     )
 
 
-def _groups_line(context: _Context) -> str:
+def _groups_line(context: _Context, *, compact: bool = False) -> str:
     graph = context.result.graph
     if graph.number_of_edges() == 0:
         return ""
@@ -327,6 +351,8 @@ def _groups_line(context: _Context) -> str:
     edges = context.words["edges"]
     if context.result.selection.target == "node":
         text = _node_groups_text(context, groups)
+    elif compact:
+        text = _compact_groups_text(context, groups)
     elif len(sizes) == 1:
         text = f"The kept {edges} form one group of {_count(sizes[0])} {nodes}"
         center = _center(graph, groups[0])
@@ -351,6 +377,29 @@ def _groups_line(context: _Context) -> str:
     extra = context.meaning.get("groups")
     if extra:
         text += " " + context.fill(str(extra))
+    return text
+
+
+def _compact_groups_text(context: _Context, groups: list[set[object]]) -> str:
+    graph = context.result.graph
+    nodes = context.words["nodes"]
+    sizes = [len(group) for group in groups]
+    if len(sizes) == 1:
+        center = _center(graph, groups[0])
+        return f"One group of {_count(sizes[0])} {nodes}" + (
+            f", centered on {center}." if center else "."
+        )
+    listed = sizes[:MAX_LISTED_GROUPS]
+    text = f"{_series(listed)} {nodes}"
+    if len(sizes) > len(listed):
+        others = len(sizes) - len(listed)
+        text += f", and {_count(others)} smaller {'group' if others == 1 else 'groups'}"
+    text += "."
+    centers = [_center(graph, group) for group in groups[:2]]
+    if centers[0] and centers[1]:
+        text += f" The largest centers on {centers[0]}, the next on {centers[1]}."
+    elif centers[0]:
+        text += f" The largest centers on {centers[0]}."
     return text
 
 
@@ -629,7 +678,7 @@ def _generic_guide() -> dict[str, object]:
         "meaning": {
             "edges": "Kept {edges} passed the method's filter.",
             "nodes": "Kept {nodes} passed the method's filter.",
-            "left_alone": "{Nodes} left alone have no kept {edges}.",
+            "left_alone": "are left alone",
         },
         "options": {},
     }

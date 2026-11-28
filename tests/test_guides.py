@@ -124,10 +124,10 @@ def test_method_words_stay_generic_and_meanings_use_known_placeholders(
     guide = method_guide(name)
     slots = _slots(guide)
 
-    for text in (guide["summary"], guide["score"], *guide["watch_out"]):
+    for text in (guide["summary"], *guide["watch_out"]):
         assert not PLACEHOLDER.search(text), text
     allowed = {"edges", "nodes", "weight", "Edges", "Nodes", "Weight", *slots}
-    texts = [*guide["meaning"].values()]
+    texts = [guide["score"], *guide["meaning"].values()]
     texts += [entry["why"] for entry in guide["filters"].values()]
     for text in texts:
         assert set(PLACEHOLDER.findall(text)) <= allowed, text
@@ -170,10 +170,16 @@ def test_every_meaning_fills_with_each_option_value(name: str) -> None:
         ]
 
     for combination in combinations:
-        for template in guide["meaning"].values():
+        for key, template in guide["meaning"].items():
             text = fill_template(template, WORDS, combination)
             assert "{" not in text and "}" not in text
-            assert text[:1].isupper(), text
+            if key == "left_alone":
+                # It finishes "The other 46 ...", so it starts with a verb.
+                assert text[:1].islower() and not text.endswith("."), text
+            else:
+                assert text[:1].isupper() and text.endswith("."), text
+    score = fill_template(guide["score"], WORDS)
+    assert "{" not in score and score[:1].isupper()
 
 
 def test_guides_stay_out_of_method_results() -> None:

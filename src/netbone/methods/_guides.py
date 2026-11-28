@@ -7,13 +7,17 @@ read these guides, so every explanation is written once.
 
 Writing rules:
 
-- ``summary``, ``score`` and ``watch_out`` describe the method itself, in plain
-  network words (edge, node, weight).
-- ``meaning`` texts and filter reasons describe a backbone of the reader's own
-  data. They name things only through the placeholders ``{edges}``,
-  ``{nodes}`` and ``{weight}`` (or ``{Edges}``, ``{Nodes}`` and ``{Weight}`` at
-  the start of a sentence), always in the plural, so any words a reader gives,
-  such as "co-appearances" or "shared chapters", read naturally.
+- ``summary`` and ``watch_out`` describe the method itself, in plain network
+  words (edge, node, weight).
+- ``score``, the ``meaning`` texts and the filter reasons speak about the
+  reader's own data. They name things only through the placeholders
+  ``{edges}``, ``{nodes}`` and ``{weight}`` (or ``{Edges}``, ``{Nodes}`` and
+  ``{Weight}`` at the start of a sentence), always in the plural, so any words
+  a reader gives, such as "co-appearances" or "shared chapters", read
+  naturally.
+- ``meaning["left_alone"]`` finishes the sentence "The other 46 ..." (or
+  "Nodes left alone ..."), so it starts with a verb and has no final period.
+  For node methods it describes the nodes left out.
 - A meaning text may also hold one named slot, such as ``{ends}``, that an
   option fills in. ``options`` lists only the options that change the meaning.
 """
@@ -152,21 +156,24 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
     "disparity": {
         "summary": "Keeps the edges that carry an unusually large share of the "
         "weight of the nodes they join.",
-        "score": "At each end of an edge, Netbone takes the edge's share of that "
-        "node's total weight. It compares the share with a random split of the "
-        "same total among the node's edges, which gives a p-value. Endpoint "
-        "p-value turns the two end values into one, and lower means stronger "
-        "evidence.",
+        "score": (
+            "For each of the {edges}, Netbone takes its share of the total {weight} "
+            "at each of its two {nodes} and compares it with a random split of that "
+            "total, which gives one p-value per end. Endpoint p-value combines the "
+            "two, and lower means stronger evidence."
+        ),
         "score_name": "p",
         "filters": _PVALUE_FILTERS,
         "meaning": {
             "edges": "Kept {edges} carry an unusually large share of the "
             "{weight} of {ends}.",
-            "nodes": "Kept {nodes} have at least one of these {edges}. Small "
-            "{nodes} can keep their main one too, which a plain cutoff on "
-            "{weight} would drop.",
-            "left_alone": "{Nodes} left alone have no {edges} that stand out, "
-            "usually because their {weight} is spread evenly.",
+            "nodes": (
+                "Kept {nodes} have at least one of these {edges}, small ones included."
+            ),
+            "left_alone": (
+                "have no {edges} that stand out, usually because they split their "
+                "{weight} evenly"
+            ),
         },
         "options": {"pvalue_aggregation": _ENDS_OPTION, "leaf_policy": _LEAF_OPTION},
         "watch_out": [
@@ -179,20 +186,25 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
     "lans": {
         "summary": "Keeps the edges that take one of the largest shares of a "
         "node's weight, compared with that node's own other edges.",
-        "score": "At each end of an edge, Netbone takes the edge's share of that "
-        "node's total weight. The p-value is the fraction of the node's edges "
-        "with a larger share, so the edge is compared only with its neighbors "
-        "at that node, not with a random model. Endpoint p-value combines the "
-        "two ends, and lower means stronger evidence.",
+        "score": (
+            "For each of the {edges}, Netbone takes its share of the total {weight} "
+            "at each of its two {nodes}. The p-value is the fraction of that end's "
+            "{edges} with a larger share, so it is compared only with the other "
+            "{edges} there, not with a random model. Endpoint p-value combines the "
+            "two ends, and lower means stronger evidence."
+        ),
         "score_name": "p",
         "filters": _PVALUE_FILTERS,
         "meaning": {
             "edges": "Kept {edges} take one of the largest shares of the "
             "{weight} of {ends}, compared with the other {edges} there.",
-            "nodes": "Kept {nodes} have at least one of these {edges}. With "
-            "minimum, each keeps its top one, so none is left alone.",
-            "left_alone": "With the defaults, none. With maximum, {nodes} whose "
-            "top {edges} do not also rank high at the other end are left alone.",
+            "nodes": (
+                "Kept {nodes} have at least one of these {edges}; with minimum, each "
+                "keeps its top one."
+            ),
+            "left_alone": (
+                "have no {edges} near the top of their shares at the ends that count"
+            ),
         },
         "options": {"pvalue_aggregation": _ENDS_OPTION, "leaf_policy": _LEAF_OPTION},
         "watch_out": [
@@ -206,19 +218,23 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
     "marginal_likelihood": {
         "summary": "Keeps the edges with more interactions than the totals of "
         "their two nodes would predict.",
-        "score": "Netbone treats the total weight as interactions placed at "
-        "random, each landing on a pair of nodes with odds set by the two "
-        "nodes' totals. The p-value is the chance that an edge gets at least "
-        "its observed weight under this model (a binomial test). Lower means "
-        "stronger evidence.",
+        "score": (
+            "Netbone treats the total {weight} as interactions placed at random, each"
+            " landing on a pair of {nodes} with odds set by the two {nodes}' totals. "
+            "The p-value is the chance that one of the {edges} gets at least its "
+            "observed {weight} this way (a binomial test). Lower means stronger "
+            "evidence."
+        ),
         "score_name": "p",
         "filters": _PVALUE_FILTERS,
         "meaning": {
             "edges": "Kept {edges} carry more {weight} than the totals of their "
             "two {nodes} would predict by chance.",
             "nodes": "Kept {nodes} have at least one of these {edges}.",
-            "left_alone": "{Nodes} left alone have no {edges} above what their "
-            "totals predict. This happens most to {nodes} with little {weight}.",
+            "left_alone": (
+                "have no {edges} above what their totals predict, which happens most "
+                "to {nodes} with little {weight}"
+            ),
         },
         "options": {},
         "watch_out": [
@@ -231,11 +247,13 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
     "noise_corrected": {
         "summary": "Keeps the edges whose weight beats what their nodes' totals "
         "predict, by more than the expected noise.",
-        "score": "Netbone compares an edge's weight with the weight expected "
-        "from the totals of its two nodes, which gives a lift between −1 and 1. "
-        "A Bayesian estimate of the noise in that lift turns it into a z-score: "
-        "how many standard deviations the edge sits above expectation. Higher "
-        "means more surprising.",
+        "score": (
+            "Netbone compares the {weight} of each of the {edges} with what the "
+            "totals of its two {nodes} predict, which gives a lift between −1 and 1. "
+            "A Bayesian estimate of the noise in that lift turns it into a z-score: "
+            "how many standard deviations it sits above expectation. Higher means "
+            "more surprising."
+        ),
         "score_name": "z",
         "filters": {
             "significance": _fit(
@@ -255,8 +273,7 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
             "edges": "Kept {edges} carry clearly more {weight} than the totals "
             "of their two {nodes} predict, beyond the expected noise.",
             "nodes": "Kept {nodes} have at least one of these {edges}.",
-            "left_alone": "{Nodes} left alone have no {edges} clearly above "
-            "expectation.",
+            "left_alone": ("have no {edges} clearly above expectation"),
         },
         "options": {},
         "watch_out": [
@@ -269,12 +286,14 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
     "glanb": {
         "summary": "Keeps the edges that start an unusually large share of the "
         "shortest paths leaving a node, given how many edges that node has.",
-        "score": "From each node, Netbone finds the shortest paths to all the "
-        "others, with distance 1 / weight, and counts the share whose first step "
-        "uses each edge. At each end, that share becomes a p-value through "
-        "(1 − share) to the power (edges − 1)^c, and the edge keeps the smaller "
-        "of its two values. A node with one edge gives no value. Lower means "
-        "stronger evidence.",
+        "score": (
+            "From each of the {nodes}, Netbone finds the shortest routes to all the "
+            "others, with distance 1 / {weight}, and counts the share whose first "
+            "step uses each of its {edges}. At each end, that share becomes a p-value"
+            " through (1 − share) to the power (number of {edges} − 1)^c, and the "
+            "smaller of the two counts. {Nodes} with only one of the {edges} give no "
+            "value. Lower means stronger evidence."
+        ),
         "score_name": "p",
         "filters": _PVALUE_FILTERS,
         "meaning": {
@@ -282,8 +301,7 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
             "share of the shortest routes leaving at least one of their "
             "{nodes}.",
             "nodes": "Kept {nodes} have at least one of these {edges}.",
-            "left_alone": "{Nodes} left alone have no {edges} that carry many "
-            "routes at either end.",
+            "left_alone": ("have no {edges} that carry many routes at either end"),
         },
         "options": {
             "c": {
@@ -305,11 +323,13 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
         "summary": "Keeps the strongest edges once every node's total weight is "
         "balanced to the same value, adding edges until each part of the "
         "network is connected.",
-        "score": "Netbone puts the weights in a matrix, adds a small smoothing "
-        "value to every pair, and rescales rows and columns in turn until every "
-        "node's total is 1 (Sinkhorn balancing). An edge's score is its "
-        "balanced weight. The method default then adds edges from the highest "
-        "score down until each original component is connected.",
+        "score": (
+            "Netbone puts the {weight} in a matrix, adds a small smoothing value to "
+            "every pair of {nodes}, and rescales rows and columns in turn until every"
+            " total is 1 (Sinkhorn balancing). The score of each of the {edges} is "
+            "its balanced {weight}. The method default then adds {edges} from the "
+            "highest score down until each original component is connected."
+        ),
         "score_name": "balanced score",
         "filters": {
             "significance": _NOT_A_PVALUE,
@@ -330,10 +350,14 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
         "meaning": {
             "edges": "Kept {edges} are strong for their {nodes}, not just large: "
             "every total is balanced to the same value before they are compared.",
-            "nodes": "With the method default, all {nodes} stay and every part "
-            "of the network stays connected.",
-            "left_alone": "None with the method default. A score cutoff or a "
-            "fraction can leave {nodes} alone.",
+            "nodes": (
+                "With the method default, all {nodes} stay and every part of the "
+                "network stays connected."
+            ),
+            "left_alone": (
+                "lost all their {edges} to a score cutoff or a fraction; the method "
+                "default leaves none alone"
+            ),
         },
         "options": {},
         "watch_out": [
@@ -346,19 +370,22 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
     "h_backbone": {
         "summary": "Keeps the edges that are either strong or important "
         "bridges, each judged by an h-index cutoff.",
-        "score": "Strong: the edge's weight is at least h, the h-index of all "
-        "weights (h edges weigh h or more). Bridge: the edge's share of "
-        "shortest routes is at least the h-index of those shares. An edge that "
-        "passes either test scores 1, the rest 0.",
+        "score": (
+            "Netbone keeps the {edges} that pass either of two h-index tests, scoring"
+            " them 1 and the rest 0. Strong: at least h in {weight}, where h of the "
+            "{edges} have h or more. Bridge: a share of shortest routes at least as "
+            "high as the h-index of all those shares."
+        ),
         "score_name": "selection",
         "filters": _SELECTION_FILTERS,
         "meaning": {
             "edges": "Kept {edges} are either among the heaviest, by the h-index "
             "of the {weight}, or carry many shortest routes between {nodes}.",
-            "nodes": "Kept {nodes} sit at the ends of these {edges}, usually a "
-            "small core plus a few bridge ends.",
-            "left_alone": "Most {nodes} are left alone, because the h-index "
-            "keeps only a few {edges}.",
+            "nodes": (
+                "Kept {nodes} sit at the ends of these {edges}: usually a small core "
+                "plus a few bridge ends."
+            ),
+            "left_alone": ("have no {edges} heavy enough or busy enough to pass"),
         },
         "options": {"distance_transform": _WEIGHT_MEANS_OPTION},
         "watch_out": [
@@ -372,9 +399,11 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
     "maximum_spanning_forest": {
         "summary": "Keeps the strongest edges that connect each part of the "
         "network without any cycle.",
-        "score": "Netbone sorts the edges from heaviest to lightest and adds "
-        "each one unless it would close a cycle (Kruskal's algorithm). Ties keep "
-        "the input order. Chosen edges score 1, the rest 0.",
+        "score": (
+            "Netbone sorts the {edges} from the most {weight} to the least and adds "
+            "each one unless it would close a cycle (Kruskal's algorithm). Ties keep "
+            "the input order. Chosen {edges} score 1, the rest 0."
+        ),
         "score_name": "selection",
         "filters": _SELECTION_FILTERS,
         "meaning": {
@@ -382,7 +411,7 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
             "every part of the network, with exactly one route between any two "
             "{nodes}.",
             "nodes": "All {nodes} stay, and each part of the network becomes one tree.",
-            "left_alone": "None, except {nodes} that had no {edges} to begin with.",
+            "left_alone": ("had no {edges} to begin with"),
         },
         "options": {},
         "watch_out": [
@@ -395,19 +424,20 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
     "multiple_linkage": {
         "summary": "Keeps each node's few dominant edges, found by fitting how "
         "its weight is spread.",
-        "score": "For each node, Netbone sorts its edges by weight and tries "
-        "keeping the top 1, 2, 3 and so on. It compares the node's real weight "
-        "shares with an ideal where the kept edges share the weight equally, "
-        "and picks the best fit (coefficient of determination). An edge that "
-        "either end picks scores 1, the rest 0.",
+        "score": (
+            "For each of the {nodes}, Netbone sorts its {edges} by {weight} and tries"
+            " keeping the top 1, 2, 3 and so on. It compares the real shares of "
+            "{weight} with an ideal where the kept ones share it equally, and picks "
+            "the best fit (coefficient of determination). {Edges} that either end "
+            "picks score 1, the rest 0."
+        ),
         "score_name": "selection",
         "filters": _SELECTION_FILTERS,
         "meaning": {
             "edges": "Kept {edges} are among the few dominant links of at least "
             "one of their {nodes}.",
-            "nodes": "All {nodes} with positive {weight} keep their dominant "
-            "{edges}, so none is left alone.",
-            "left_alone": "Only {nodes} whose {weight} is all zero.",
+            "nodes": ("All {nodes} with any {weight} keep their dominant {edges}."),
+            "left_alone": ("have only {edges} without {weight}"),
         },
         "options": {},
         "watch_out": [
@@ -420,16 +450,18 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
     "planar_maximally_filtered_graph": {
         "summary": "Keeps the strongest edges that still let the network be "
         "drawn on a flat surface without crossings.",
-        "score": "Netbone sorts the edges from heaviest to lightest and adds "
-        "each one if the result can still be drawn on a plane without crossing "
-        "edges. Ties keep the input order. Chosen edges score 1, the rest 0.",
+        "score": (
+            "Netbone sorts the {edges} from the most {weight} to the least and adds "
+            "each one if the network can still be drawn on a plane without crossings."
+            " Ties keep the input order. Chosen {edges} score 1, the rest 0."
+        ),
         "score_name": "selection",
         "filters": _SELECTION_FILTERS,
         "meaning": {
             "edges": "Kept {edges} are the strongest set that can be drawn "
             "without crossings. Unlike a spanning tree, it keeps triangles.",
             "nodes": "All {nodes} stay, and each part of the network stays connected.",
-            "left_alone": "None, except {nodes} that had no {edges} to begin with.",
+            "left_alone": ("had no {edges} to begin with"),
         },
         "options": {},
         "watch_out": [
@@ -441,16 +473,18 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
     },
     "primary_linkage": {
         "summary": "Keeps each node's strongest edge.",
-        "score": "Every node picks its heaviest edge, with ties broken by input "
-        "order. An edge that at least one end picks scores 1, the rest 0.",
+        "score": (
+            "Each of the {nodes} picks the one of its {edges} with the most {weight},"
+            " with ties broken by input order. {Edges} that at least one end picks "
+            "score 1, the rest 0."
+        ),
         "score_name": "selection",
         "filters": _SELECTION_FILTERS,
         "meaning": {
             "edges": "Kept {edges} are the strongest link of at least one of "
             "their {nodes}.",
-            "nodes": "All {nodes} keep the strongest of their {edges}, so none "
-            "is left alone.",
-            "left_alone": "None.",
+            "nodes": ("All {nodes} keep the strongest of their {edges}."),
+            "left_alone": ("had no {edges} to begin with"),
             "groups": "Each group is a tree that hangs from one pair of {nodes} "
             "that pick each other.",
         },
@@ -465,18 +499,21 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
     "edge_betweenness": {
         "summary": "Keeps the edges that carry the most shortest routes between "
         "pairs of nodes.",
-        "score": "For every pair of nodes, Netbone finds the shortest routes "
-        "between them, by default with distance 1 / weight, and gives each edge "
-        "its share of those routes. The score adds this up over all pairs, so "
-        "edges that many routes squeeze through score highest.",
+        "score": (
+            "For every pair of {nodes}, Netbone finds the shortest routes between "
+            "them, by default with distance 1 / {weight}, and gives each of the "
+            "{edges} on them a share. The score adds this up over all pairs, so "
+            "{edges} that many routes squeeze through score highest."
+        ),
         "score_name": "betweenness",
         "filters": _ranking_filters("{edges}"),
         "meaning": {
             "edges": "Kept {edges} carry the most shortest routes between "
             "{nodes}, often bridges between groups.",
             "nodes": "Kept {nodes} are the ends of these busy {edges}.",
-            "left_alone": "{Nodes} left alone sit off the main routes, inside "
-            "groups or on the fringe of the network.",
+            "left_alone": (
+                "sit off the main routes, inside groups or on the fringe of the network"
+            ),
         },
         "options": {"distance_transform": _WEIGHT_MEANS_OPTION},
         "watch_out": [
@@ -487,17 +524,21 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
     },
     "gspar": {
         "summary": "Keeps the edges whose two nodes share many neighbors.",
-        "score": "Netbone compares the neighbors of an edge's two nodes: the "
-        "score is the number they share divided by the number of distinct "
-        "neighbors (Jaccard similarity). Weights are ignored.",
+        "score": (
+            "Netbone compares the neighbors of the two {nodes} joined by each of the "
+            "{edges}: the score is the number they share divided by the number of "
+            "distinct neighbors (Jaccard similarity). Netbone ignores the {weight}."
+        ),
         "score_name": "Jaccard similarity",
         "filters": _ranking_filters("{edges}"),
         "meaning": {
             "edges": "Kept {edges} join {nodes} with many neighbors in common, "
             "so they sit inside tight groups.",
             "nodes": "Kept {nodes} belong to these tight groups.",
-            "left_alone": "{Nodes} left alone share few neighbors with any "
-            "partner, such as bridges and {nodes} on the fringe of the network.",
+            "left_alone": (
+                "share few neighbors with any partner, such as bridges and {nodes} on"
+                " the fringe of the network"
+            ),
             "groups": "The backbone tends to split into the network's dense groups.",
         },
         "options": {},
@@ -511,11 +552,13 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
     "link_prediction": {
         "summary": "Keeps the edges the rest of the network predicts best (high "
         "similarity) or worst (low similarity).",
-        "score": "Netbone removes each edge in turn and asks how strongly the "
-        "rest of the network predicts it. Preferential attachment multiplies "
-        "the two nodes' weights, shortest path uses 1 / the length of the "
-        "shortest other route, and local path counts weighted 2- and 3-step "
-        "paths. Extraction target picks the high or the low end.",
+        "score": (
+            "Netbone removes each of the {edges} in turn and asks how strongly the "
+            "rest of the network predicts it. Preferential attachment multiplies the "
+            "total {weight} of the two {nodes}, shortest path uses 1 / the length of "
+            "the shortest other route, and local path counts weighted 2- and 3-step "
+            "paths. Extraction target picks the high or the low end."
+        ),
         "score_name": "similarity",
         "filters": {
             **_ranking_filters(
@@ -530,8 +573,9 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
         "meaning": {
             "edges": "Kept {edges} are {mode}.",
             "nodes": "Kept {nodes} are the ends of these {edges}.",
-            "left_alone": "{Nodes} left alone have none of their {edges} at the "
-            "chosen end of the ranking.",
+            "left_alone": (
+                "have none of their {edges} at the chosen end of the ranking"
+            ),
         },
         "options": {
             "mode": {
@@ -579,17 +623,19 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
     "link_prediction_iforest": {
         "summary": "Keeps the edges whose link-prediction scores look the most "
         "unusual.",
-        "score": "Netbone computes the chosen link-prediction similarities for "
-        "every edge and fits an Isolation Forest to them. Edges that random "
-        "splits isolate quickly get a high anomaly score. Unusual can mean "
-        "unusually high, unusually low, or an odd mix.",
+        "score": (
+            "Netbone computes the chosen link-prediction similarities for each of the"
+            " {edges} and fits an Isolation Forest to them. {Edges} that random "
+            "splits isolate quickly get a high anomaly score. Unusual can mean "
+            "unusually high, unusually low, or an odd mix."
+        ),
         "score_name": "anomaly score",
         "filters": _ranking_filters("{edges}"),
         "meaning": {
             "edges": "Kept {edges} have the most unusual similarity profile: "
             "unusually high, low, or an odd mix.",
             "nodes": "Kept {nodes} are the ends of these {edges}.",
-            "left_alone": "{Nodes} left alone have only typical {edges}.",
+            "left_alone": ("have only typical {edges}"),
         },
         "options": {
             "similarities": {
@@ -607,9 +653,11 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
     },
     "link_salience": {
         "summary": "Keeps the edges that the shortest-path trees of many nodes use.",
-        "score": "From each node, Netbone builds its shortest-path tree, by "
-        "default with distance 1 / weight. An edge's salience is the share of "
-        "nodes whose tree uses it, from 0 to 1.",
+        "score": (
+            "From each of the {nodes}, Netbone builds its shortest-path tree, by "
+            "default with distance 1 / {weight}. The salience of each of the {edges} "
+            "is the share of {nodes} whose tree uses it, from 0 to 1."
+        ),
         "score_name": "salience",
         "filters": {
             "significance": _NOT_A_PVALUE,
@@ -628,8 +676,7 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
             "{nodes}: routes that much of the network relies on.",
             "nodes": "Kept {nodes} are the ends of these routes, usually one "
             "connected core.",
-            "left_alone": "Few. Every tree uses the only edge of a node with "
-            "one edge, so such {nodes} always stay.",
+            "left_alone": ("have no {edges} that many shortest-path trees use"),
         },
         "options": {"distance_transform": _WEIGHT_MEANS_OPTION},
         "watch_out": [
@@ -642,16 +689,18 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
     "node_betweenness": {
         "summary": "Keeps the nodes that lie on the most shortest routes between "
         "other nodes.",
-        "score": "For every pair of nodes, Netbone finds the shortest routes, by "
-        "default with distance 1 / weight, and credits each node in between. A "
-        "node's score is its share of the routes that pass through it.",
+        "score": (
+            "For every pair of {nodes}, Netbone finds the shortest routes, by default"
+            " with distance 1 / {weight}, and credits each of the {nodes} in between."
+            " The score is the share of routes that pass through it."
+        ),
         "score_name": "betweenness",
         "filters": _ranking_filters("{nodes}"),
         "meaning": {
             "nodes": "Kept {nodes} are the brokers: many shortest routes between "
             "other {nodes} pass through them.",
             "edges": "The backbone keeps all original {edges} among the kept {nodes}.",
-            "left_alone": "{Nodes} left out are rarely on the routes between others.",
+            "left_alone": ("are rarely on the routes between others"),
         },
         "options": {
             "distance_transform": _WEIGHT_MEANS_OPTION,
@@ -669,13 +718,16 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
     },
     "node_degree": {
         "summary": "Keeps the nodes with the most edges.",
-        "score": "A node's score is its number of edges. Weights are ignored.",
+        "score": (
+            "The score of each of the {nodes} is its number of {edges}. Netbone "
+            "ignores the {weight}."
+        ),
         "score_name": "degree",
         "filters": _ranking_filters("{nodes}"),
         "meaning": {
             "nodes": "Kept {nodes} have the most {edges}: the hubs.",
             "edges": "The backbone keeps all original {edges} among the kept {nodes}.",
-            "left_alone": "{Nodes} left out have fewer {edges}.",
+            "left_alone": ("have fewer {edges}"),
         },
         "options": {},
         "watch_out": [
@@ -686,15 +738,16 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
     },
     "node_strength": {
         "summary": "Keeps the nodes with the largest total weight.",
-        "score": "A node's score is the sum of the weights of its edges. On "
-        "directed networks, Strength direction counts incoming, outgoing or "
-        "all weight.",
+        "score": (
+            "The score of each of the {nodes} is its total {weight}. On directed "
+            "networks, Strength direction counts incoming, outgoing or both."
+        ),
         "score_name": "strength",
         "filters": _ranking_filters("{nodes}"),
         "meaning": {
             "nodes": "Kept {nodes} {strength}.",
             "edges": "The backbone keeps all original {edges} among the kept {nodes}.",
-            "left_alone": "{Nodes} left out have less {weight} in total.",
+            "left_alone": ("have less {weight} in total"),
         },
         "options": {
             "direction": {
@@ -725,15 +778,17 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
     "edge_weight": {
         "summary": "Keeps the heaviest edges: the plain baseline to compare "
         "other methods with.",
-        "score": "The score is the edge's weight itself. Without weights, every "
-        "edge scores 1.",
+        "score": (
+            "The score is the {weight} itself. Without a weight, every one of the "
+            "{edges} scores 1."
+        ),
         "score_name": "{weight}",
         "filters": {
             "significance": _fit(
                 "not_offered", "The score is the {weight}, not a p-value."
             ),
             "threshold": _fit(
-                "recommended", "A cutoff on the {weight} is the clearest baseline."
+                "recommended", "A cutoff on the {weight} gives the clearest baseline."
             ),
             "fraction": _fit(
                 "works", "Keeps the share of {edges} with the most {weight}."
@@ -745,8 +800,9 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
         "meaning": {
             "edges": "Kept {edges} have the most {weight}.",
             "nodes": "Kept {nodes} have at least one of these heavy {edges}.",
-            "left_alone": "{Nodes} left alone have only light {edges}; small "
-            "{nodes} often lose all of theirs.",
+            "left_alone": (
+                "have only light {edges}; small {nodes} often lose all of theirs"
+            ),
         },
         "options": {},
         "watch_out": [

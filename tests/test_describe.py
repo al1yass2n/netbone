@@ -64,7 +64,8 @@ def test_disparity_description_reads_in_the_readers_words(les_miserables) -> Non
         (
             "Nodes",
             "31 of 77 characters keep at least one of their co-appearances. "
-            "The other 46 are left alone.",
+            "The other 46 have no co-appearances that stand out, usually because "
+            "they split their shared chapters evenly.",
         ),
         (
             "Groups",
@@ -78,6 +79,25 @@ def test_disparity_description_reads_in_the_readers_words(les_miserables) -> Non
         ),
         ("Note", "No correction was used. With Holm, 17 co-appearances remain."),
     )
+    assert description.compact[:3] == (
+        (
+            "Edges",
+            "Kept co-appearances carry an unusually large share of the shared "
+            "chapters of at least one of their two characters.",
+        ),
+        (
+            "Nodes",
+            "Kept characters have at least one of these co-appearances, small "
+            "ones included. The other 46 have no co-appearances that stand out, "
+            "usually because they split their shared chapters evenly.",
+        ),
+        (
+            "Groups",
+            "14, 9, 2, 2, 2 and 2 characters. The largest centers on Valjean, the "
+            "next on Myriel.",
+        ),
+    )
+    assert description.compact[3:] == description.lines[4:]
     assert description.component_sizes == (14, 9, 2, 2, 2, 2)
     assert str(description).startswith("Kept: 26 of 254 co-appearances (10%)")
     assert description.to_markdown().startswith("- **Kept:** 26 of 254")
