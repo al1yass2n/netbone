@@ -1,3 +1,6 @@
+# Adapted from GraphPruning by Navid Dianati
+# (https://github.com/naviddianati/GraphPruning), which is distributed under
+# the GNU General Public License v3.0. Copyright (c) Navid Dianati.
 """Marginal likelihood statistical backbone scoring method."""
 
 from __future__ import annotations

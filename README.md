@@ -46,6 +46,20 @@ ported. The 0.2.x releases came from the
 [earlier GitLab project](https://gitlab.liris.cnrs.fr/coregraphie/netbone),
 and you can still install them with `python -m pip install "netbone<0.3"`.
 
+## Credits
+
+Two methods are adapted from their authors' original code:
+
+- Doubly Stochastic, from Michele Coscia's
+  [backboning code](https://www.michelecoscia.com/?page_id=287).
+- Marginal Likelihood, from Navid Dianati's
+  [GraphPruning](https://github.com/naviddianati/GraphPruning), which is
+  distributed under the GNU GPL v3.0.
+
+The web app bundles React, React DOM, Scheduler, and Lucide icons. Their
+license texts ship with the package in
+[`THIRD_PARTY_LICENSES.txt`](https://github.com/al1yass2n/netbone/blob/main/web/public/THIRD_PARTY_LICENSES.txt).
+
 ## Citation and license
 
 If you use Netbone in published work, cite Yassin, A., Haidar, A.,

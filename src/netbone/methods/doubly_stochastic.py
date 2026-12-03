@@ -1,3 +1,6 @@
+# Adapted from Michele Coscia's backboning code
+# (https://www.michelecoscia.com/?page_id=287). Copyright (c) Michele Coscia.
+# No license is stated for the original code.
 """Doubly stochastic edge scoring method."""
 
 from __future__ import annotations
