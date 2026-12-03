@@ -67,7 +67,7 @@ netbone-web = "netbone.webapp.server:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-"netbone.webapp" = ["static/*.html", "static/*.css", "static/*.js"]
+"netbone.webapp" = ["static/*.html", "static/*.css", "static/*.js", "static/*.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

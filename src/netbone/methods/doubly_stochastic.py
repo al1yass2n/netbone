@@ -1,3 +1,6 @@
+# Implements the doubly stochastic backbone of Slater (2009), PNAS 106(26), E66.
+# Michele Coscia's backboning code
+# (https://www.michelecoscia.com/?page_id=287) is a widely used implementation.
 """Doubly stochastic edge scoring method."""
 
 from __future__ import annotations
