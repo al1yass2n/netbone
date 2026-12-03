@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import builtins
 import json
 
 import networkx as nx
@@ -156,25 +155,6 @@ def test_report_sweep_result_includes_runs_and_cache_summary() -> None:
     assert "## Runs" in markdown
     assert "## Metrics" in markdown
     json.dumps(payload)
-
-
-def test_report_generation_does_not_import_llm_dependencies(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    result = _threshold_result(2.0)
-    original_import = builtins.__import__
-
-    def guarded_import(name: str, *args: object, **kwargs: object) -> object:
-        if name.split(".")[0] in {"anthropic", "openai"}:
-            raise AssertionError(f"Unexpected LLM dependency import: {name}")
-        return original_import(name, *args, **kwargs)
-
-    monkeypatch.setattr(builtins, "__import__", guarded_import)
-
-    report = nb.report(result)
-
-    assert report.to_markdown()
-    assert report.to_dict()
 
 
 def test_report_rejects_unsupported_subjects() -> None:

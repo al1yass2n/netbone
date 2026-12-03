@@ -1,4 +1,4 @@
-"""Regression tests for issues found during exploratory testing."""
+"""Regression tests for fixed issues."""
 
 from __future__ import annotations
 
