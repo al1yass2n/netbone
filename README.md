@@ -1,8 +1,8 @@
 # Netbone
 
-[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)](docs/start/install.md)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)](https://al1yass2n.github.io/netbone/start/install/)
 [![Total PyPI downloads](https://api.pepy.tech/personalized-badge/netbone?period=TOTAL&units=NONE&left_text=Total%20PyPI%20downloads&left_color=grey&right_color=blue)](https://pepy.tech/projects/netbone)
-[![MIT license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![MIT license](https://img.shields.io/badge/license-MIT-green)](https://github.com/al1yass2n/netbone/blob/main/LICENSE)
 
 Extract, compare, and export network backbones with Python or a local web app.
 
@@ -10,12 +10,10 @@ Extract, compare, and export network backbones with Python or a local web app.
 
 ## Use the web app
 
-Install from the current repository and launch the app.
+Install Netbone from PyPI and launch the app.
 
 ```bash
-git clone https://github.com/al1yass2n/netbone.git
-cd netbone
-python -m pip install .
+python -m pip install netbone
 python -m netbone.webapp
 ```
 
@@ -25,7 +23,7 @@ See the [browser guide](https://al1yass2n.github.io/netbone/browser/first-sessio
 
 ## Use Python
 
-With the same installation, extract the strongest 25% of links in the
+With the same install, extract the strongest 25% of links in the
 Karate Club network and print a summary.
 
 ```python
@@ -41,6 +39,13 @@ backbone = (
 print(backbone.summary())
 ```
 
+## Earlier versions
+
+Netbone 0.3.0 is a new codebase, and code written for 0.2.x needs to be
+ported. The 0.2.x releases came from the
+[earlier GitLab project](https://gitlab.liris.cnrs.fr/coregraphie/netbone),
+and you can still install them with `python -m pip install "netbone<0.3"`.
+
 ## Citation and license
 
 If you use Netbone in published work, cite Yassin, A., Haidar, A.,
@@ -48,4 +53,4 @@ Cherifi, H., Seba, H., & Togni, O. (2023), *An evaluation tool for
 backbone extraction techniques in weighted complex networks*.
 [Journal article](https://doi.org/10.1038/s41598-023-42076-3)
 
-Netbone is distributed under the [MIT License](LICENSE).
+Netbone is distributed under the [MIT License](https://github.com/al1yass2n/netbone/blob/main/LICENSE).

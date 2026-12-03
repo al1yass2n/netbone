@@ -1,99 +1,122 @@
 # Release notes
 
-## 0.3.0 (unreleased)
+## 0.3.0 (2026-12-03)
 
-Netbone 0.3.0 is a new codebase. It replaces the
+Netbone 0.3.0 is a rewrite. It replaces the
 [0.2.3 PyPI release](https://pypi.org/project/netbone/0.2.3/), which came
-from the earlier GitLab project, so code written for 0.2.3 needs to be
-ported. It adds:
+from the earlier
+[GitLab project](https://gitlab.liris.cnrs.fr/coregraphie/netbone). The
+package name and import are still `netbone`, but the API is new, so code
+written for 0.2.3 needs to be ported. To keep using 0.2.3, install
+`python -m pip install "netbone<0.3"`.
+
+### What's new compared with 0.2.3
 
 - A pipeline API that scores a network, filters the scores, and returns a
-  backbone with its tables. See [Extract your first backbone](start/first-backbone.md).
-- 20 scoring methods, each with a page that names its source papers. See the
+  backbone with its tables and a summary. See
+  [Extract your first backbone](start/first-backbone.md).
+- 20 scoring methods, each with a page that explains how it works and names
+  its source papers. Many support directed graphs, and every method that can
+  read weights picks weighted or unweighted scoring from the graph. See the
   [method catalog](reference/methods.md).
 - Threshold, fraction, significance, and method-default
-  [filters](filters/threshold.md), with explicit tie policies.
+  [filters](filters/threshold.md), with explicit tie policies. The
+  significance filter offers Bonferroni, Holm, and Benjamini-Hochberg
+  corrections.
 - [Comparison](python/compare.md) metrics, [parameter sweeps](python/sweep.md),
   and [saved experiments and reports](python/reproduce.md).
 - [Temporal aggregation](python/temporal.md) of time-stamped interactions.
+- Readers for edge lists, GraphML files, and temporal event lists, with
+  checks that name the row of any bad input.
 - A [local web app](browser/launch.md) that ships with the package and runs
-  the same analysis engine.
+  the same analysis engine. Start it with `python -m netbone.webapp` or
+  `netbone-web`.
 
-### Changes since the 0.3.0 source tree was first published
+### Requirements
 
-!!! warning "Results can change"
-    If you installed Netbone from the repository before this release, these
-    changes can alter your results.
+- Python 3.11 or later. 0.2.3 supported Python 3.10.
+- The only required dependencies are NetworkX 3.0 or later and pandas 2.0 or
+  later. 0.2.3 pinned exact versions of 20 packages, including igraph, JAX,
+  SciPy, statsmodels, Matplotlib, and seaborn.
+- Plotting is optional: install `netbone[viz]` for Matplotlib. Link
+  Prediction Isolation Forest needs `netbone[ml]` for scikit-learn.
 
-**Scores that change**
+### Porting from 0.2.3
 
-- Every method that can read weights defaults to `weight="auto"`. A graph
-  whose edges all carry `weight` is scored as weighted, and a graph without
-  weights is scored as unweighted. Edge Weight, Edge Betweenness, Node
-  Betweenness, GLANB, Link Prediction, and Link Prediction Isolation Forest
-  used to ignore weights by default, so their scores on weighted graphs
-  change. Pass `weight=None` for the old behaviour. See
-  [How weights are chosen](reference/methods.md#how-weights-are-chosen).
-- Directed LANS compares each arc with the source's outgoing and the target's
-  incoming distribution, as Disparity does.
-- Disparity defaults to `leaf_policy="zero"`, the same as LANS. Pass
-  `leaf_policy="ignore"` for the old behaviour.
-- The fraction filter no longer keeps an extra item because of
-  floating-point rounding. A fraction of 0.07 of 100 rows keeps 7.
-- Multiple Linkage breaks ties the same way at every weight scale.
+In 0.2.3, each method was a function that you passed to a filter function:
 
-**New options**
+```python
+import networkx as nx
+import netbone as nb
+from netbone.filters import boolean_filter, threshold_filter, fraction_filter
 
-- Disparity and LANS accept `pvalue_aggregation="out"` or `"in"` on directed
-  graphs. See [Combining the two ends](methods/disparity.md#combining-the-two-ends).
-- Node Strength and Edge Weight support directed graphs. Node Strength takes
-  `direction="total"`, `"in"`, or `"out"`.
-- `to_undirected` defaults to `weight="auto"` and sums reciprocal weights.
-- `describe_method()` and `describe_temporal_weighting()` return a `references`
-  list, and reports copy the method references.
-- The web app offers the Holm correction, the seeded random tie policy, and a
-  link to the paper behind each method and temporal weighting.
-  `--max-upload-mb` sets the largest accepted upload.
-- Edge lists and event lists can be separated by spaces. Pass
-  `delimiter=" "` in Python, or pick **Space** in the web app, which also
-  detects such files. Any run of spaces or tabs counts as one separator.
-- The web app has a new look and fewer steps. The filter is a switch on the
-  analysis page, with the method's recommended filter selected. Compare and
-  Sweep open from the bar at the bottom of the analysis, and **Back to
-  analysis** returns. A comparison runs as soon as two backbones are ticked,
-  and a sweep starts with a ready range of values and runs in one step. The
-  method picker groups methods by family and shows each one's goal, tags and
-  source. The network preview uses a force layout. Tables hide id columns,
-  page through long results and mark rows as Kept or Dropped. Retained
-  fractions read as percentages, run settings are listed in plain words,
-  charts use round axis ticks, and each screen has one **Download** menu.
-- The web app follows the system's light or dark setting. The theme button
-  switches to the other theme and remembers the choice; switching back to the
-  system's theme follows the system again. Colors are calmer gray with one
-  teal accent, and small text is one step larger. Charts follow the dark
-  theme on screen, while downloaded figures keep light colors. The app has a
-  new logo, an N drawn from four nodes, which is also the browser tab icon.
-  The documentation site uses the same colors and logo.
+g = nx.les_miserables_graph()
+b = nb.high_salience_skeleton(g)
+backbone1 = boolean_filter(b)
+backbone2 = threshold_filter(b, 0.7)
+backbone3 = fraction_filter(b, 0.15)
+```
 
-**Stricter input checks**
+In 0.3.0, you name the method and the filter in a pipeline:
 
-- Edge lists must be UTF-8, must have at least one edge row, and may not have
-  rows with more values than the header. A trailing delimiter on every row is
-  accepted.
-- `true`/`false` weights, `inf` weights, and repeated edges are rejected with
-  the row numbers involved. Node ids stay as written, so `007` and `7` are two
-  nodes.
-- A temporal time column must hold only numbers or only dates.
+```python
+import networkx as nx
+import netbone as nb
 
-**Fixes**
+g = nx.les_miserables_graph()
+backbone1 = nb.pipeline().score("link_salience").filter("default").run(g)
+backbone2 = (
+    nb.pipeline()
+    .score("link_salience")
+    .filter("threshold", value=0.7, operator="greater_equal")
+    .run(g)
+)
+backbone3 = (
+    nb.pipeline().score("link_salience").filter("fraction", fraction=0.15).run(g)
+)
+```
 
-- Marginal Likelihood and GLANB no longer overflow on very large counts or
-  exponents.
-- Saving the same sweep twice gives identical bundles, and
-  `save_experiment(overwrite=True)` only replaces empty folders or earlier
-  Netbone bundles.
-- The local web server rejects cross-origin requests, rebound host names, and
-  oversized uploads.
+**Methods**
 
-See [Troubleshooting](help.md) for the new error messages and what to do
-about each.
+| 0.2.3 function | 0.3.0 method name |
+| --- | --- |
+| `disparity` | `disparity` |
+| `doubly_stochastic` | `doubly_stochastic` |
+| `glanb` | `glanb` |
+| `gspar` | `gspar` |
+| `h_backbone` | `h_backbone` |
+| `lans` | `lans` |
+| `marginal_likelihood` | `marginal_likelihood` |
+| `noise_corrected` | `noise_corrected` |
+| `high_salience_skeleton` | `link_salience` |
+| `global_threshold` | `edge_weight` |
+| `maximum_spanning_tree` | `maximum_spanning_forest` |
+| `pmfg` | `planar_maximally_filtered_graph` |
+| `plam` | `primary_linkage` |
+| `mlam` | `multiple_linkage` |
+| `degree` | `node_degree`, or `node_strength` for `weighted=True` |
+| `betweenness` | `edge_betweenness` |
+
+New in 0.3.0: `link_prediction`, `link_prediction_iforest`, and
+`node_betweenness`.
+
+Not carried over: `ecm`, `metric_distance_backbone`,
+`ultrametric_distance_backbone`, and `modularity_backbone`. Use 0.2.3 if you
+need them.
+
+Every method was reimplemented, and defaults such as weight handling and tie
+policies are now explicit. Check your results against 0.2.3 when you port,
+even for methods that kept their name.
+
+**Filters and other modules**
+
+| 0.2.3 | 0.3.0 |
+| --- | --- |
+| `boolean_filter(b)` | `.filter("default")` |
+| `threshold_filter(b, value)` | `.filter("threshold", value=..., operator=...)` |
+| `fraction_filter(b, value)` | `.filter("fraction", fraction=...)` |
+| `netbone.compare.Compare` | [`nb.compare`](python/compare.md) and [`nb.sweep`](python/sweep.md) |
+| `netbone.measures` | Comparison metrics, listed by `nb.list_metrics()` |
+| `netbone.visualize` | `netbone.viz`, which plots comparison and sweep results |
+
+See [Troubleshooting](help.md) for error messages and what to do about each.
