@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/browser/launch/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/browser/launch/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
         <title>Run the local web app - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -249,7 +249,7 @@
     <li>
       <a href="../import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../../methods/lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../../methods/planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../../methods/glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="../../methods/node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="../../reference/registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -644,21 +668,26 @@
         
 
 <h1 id="run-the-local-web-app">Run the local web app<a class="headerlink" href="#run-the-local-web-app" title="Permanent link">&para;</a></h1>
-<p>Install Netbone in your <a href="../../start/install/">Python environment</a>, then run
-either of these commands.</p>
-<div class="codehilite"><pre><span></span><code>netbone-web
+<p>Install Netbone in your <a href="../../start/install/">Python environment</a>, then start
+the app with the same Python.</p>
+<div class="language-bash codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>netbone.webapp
 </code></pre></div>
-
-<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>netbone.webapp
-</code></pre></div>
-
+<p>This command works on every system, because it runs the app through the
+Python that has Netbone installed. The install also adds a shorter
+<code>netbone-web</code> command. It works only when Python's scripts folder is on your
+<code>PATH</code>, as it is in an activated virtual environment. If your shell reports
+that <code>netbone-web</code> is not found, keep using <code>python -m netbone.webapp</code>.</p>
 <p>Open <a href="http://127.0.0.1:8765/">127.0.0.1:8765</a> in a browser on the same machine.
 Keep the terminal open while you work. Press Ctrl+C there to stop the server.
 The installed distribution includes the browser assets. A separate frontend
 build is only needed when developing the UI.</p>
+<figure class="docs-screenshot">
+<p><a class="docs-shot-link" href="../../assets/screens/app-start.png" title="Open the full-size screenshot"><img alt="The Netbone start screen with the Open a network and Try an example buttons" loading="lazy" src="../../assets/screens/app-start.png" /></a></p>
+<figcaption>The start screen. Open your own file or try one of the built-in examples.</figcaption>
+</figure>
 <h2 id="startup-options">Startup options<a class="headerlink" href="#startup-options" title="Permanent link">&para;</a></h2>
-<p><code>netbone-web --help</code> lists both startup settings.</p>
-<table>
+<p><code>python -m netbone.webapp --help</code> lists the startup settings.</p>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Option</th>
@@ -677,13 +706,19 @@ build is only needed when developing the UI.</p>
 <td><code>8765</code></td>
 <td>TCP port</td>
 </tr>
+<tr>
+<td><code>--max-upload-mb</code></td>
+<td><code>100</code></td>
+<td>Largest file the app accepts, in megabytes</td>
+</tr>
 </tbody>
-</table>
+</table></div>
 <p>If the default port is occupied, choose another local port.</p>
-<div class="codehilite"><pre><span></span><code>netbone-web<span class="w"> </span>--port<span class="w"> </span><span class="m">8766</span>
+<div class="language-bash codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>netbone.webapp<span class="w"> </span>--port<span class="w"> </span><span class="m">8766</span>
 </code></pre></div>
-
 <p>Then open <a href="http://127.0.0.1:8766/">127.0.0.1:8766</a>.</p>
+<p>A larger upload is refused with a message naming the limit. Raise it with, for
+example, <code>python -m netbone.webapp --max-upload-mb 500</code>.</p>
 <h2 id="where-data-is-processed">Where data is processed<a class="headerlink" href="#where-data-is-processed" title="Permanent link">&para;</a></h2>
 <p>The browser sends the network to the local Python process for analysis. The
 server keeps recent scores, results and export handles in memory. Download
@@ -730,8 +765,16 @@ formats and cached IDs belong to the browser implementation. Use the
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

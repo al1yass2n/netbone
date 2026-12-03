@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/browser/evaluate/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
-        <title>Compare and sweep - Netbone</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/browser/evaluate/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
+        <title>Compare, sweep, and export in the browser - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
         <link href="../../css/brands.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -249,7 +249,7 @@
     <li>
       <a href="../import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="./" aria-current="page">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../../methods/lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../../methods/planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../../methods/glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="../../methods/node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="../../reference/registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -655,30 +679,42 @@
    backbone</strong>.</li>
 <li>Change the method or filter settings and save a second result. To follow
    the <a href="../first-session/">browser tutorial</a>, use two distinct retained
-   fractions, such as 0.25 and 0.75.</li>
-<li>Open <strong>Compare</strong>, select the results, and run the comparison.</li>
+   fractions, such as 25% and 75%.</li>
+<li>Select <strong>Compare</strong> in the bar at the bottom of the analysis. The
+   comparison runs as soon as the page opens. Tick or untick saved backbones
+   to change it.</li>
 <li>Inspect single-result measures, pairwise overlap or score alignment.
    When values are unavailable, read the explanation in the result view.</li>
-<li>Download an individual table or chart, or use <strong>Export full experiment</strong>
-   to save the comparison bundle.</li>
+<li>Open <strong>Download</strong> to save the current data as CSV, the chart as SVG or
+   PNG, or the comparison as a full experiment ZIP.</li>
 </ol>
+<figure class="docs-screenshot">
+<p><a class="docs-shot-link" href="../../assets/screens/app-compare.png" title="Open the full-size screenshot"><img alt="The Compare backbones view showing a shared edges matrix for two saved backbones" loading="lazy" src="../../assets/screens/app-compare.png" /></a></p>
+<figcaption>Edge Weight and Edge Betweenness backbones of Zachary’s Karate Club, both at a retained fraction of 25%, share 6 links.</figcaption>
+</figure>
 <p>Overlap and ranking answer different questions. Two runs with identical
 scores and different cutoffs can agree on the ranks and still choose
 different edges. See <a href="../../python/compare/">reading comparison tables</a>.</p>
 <h2 id="explore-settings-with-a-sweep">Explore settings with a sweep<a class="headerlink" href="#explore-settings-with-a-sweep" title="Permanent link">&para;</a></h2>
-<p>Open <strong>Sweep</strong> from the analysis workspace. A sweep configuration names one
-method and one filter. You can add more configurations with independent method
-and filter choices. Mark the settings to vary and enter the candidate values
-for each setting. For example, with <strong>Keep a fraction</strong>, vary <strong>Retained
-fraction</strong> over <code>25%, 75%</code>.</p>
-<p>Choose <strong>Review runs</strong> to inspect the combinations and select the run button
-to execute them. Each setup expands all combinations of its own varying
-settings. The browser allows at most 100 runs in a sweep. In <strong>Sweep results</strong>,
-choose a measurement, review the chart or table, and read the explanations
-for failed or unavailable values. Download run and metric CSV files,
-settings JSON, or the full experiment ZIP.</p>
+<p>Select <strong>Sweep</strong> in the bar at the bottom of the analysis. A new sweep uses
+the current method and filter and already varies the main filter setting. With
+<strong>Keep a fraction</strong>, for example, it varies <strong>Retained fraction</strong> from 10% to
+90% in steps of 20%. Change the range under <strong>What to vary?</strong>, or switch to
+<strong>List</strong> and type the values, such as <code>25%, 75%</code>.</p>
+<p><strong>Add another setting</strong> varies a second setting, and the sweep runs every
+combination. <strong>Add another setup</strong> adds a different method or filter to the
+same sweep. The browser allows at most 100 runs in a sweep.</p>
+<p>Choose <strong>Run sweep</strong>. In <strong>Sweep results</strong>, choose a measurement, switch
+between the chart and the table, and read the explanations for failed or
+unavailable values. <strong>Run settings</strong> lists the settings of every run.
+<strong>Download</strong> saves the measurements and runs as CSV, the settings as JSON,
+the chart, or the full experiment ZIP.</p>
+<figure class="docs-screenshot">
+<p><a class="docs-shot-link" href="../../assets/screens/app-sweep.png" title="Open the full-size screenshot"><img alt="A sweep chart of connected components against retained fraction from 10% to 90%" loading="lazy" src="../../assets/screens/app-sweep.png" /></a></p>
+<figcaption>A sweep of the retained fraction for Edge Betweenness. The number of connected components rises quickly below 30%.</figcaption>
+</figure>
 <h2 id="choose-what-to-download">Choose what to download<a class="headerlink" href="#choose-what-to-download" title="Permanent link">&para;</a></h2>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Need</th>
@@ -688,7 +724,7 @@ settings JSON, or the full experiment ZIP.</p>
 <tbody>
 <tr>
 <td>Inspect an extracted graph</td>
-<td>GraphML or GEXF for the backbone or annotated original graph</td>
+<td>GraphML or GEXF for the backbone, or for the full network with scores</td>
 </tr>
 <tr>
 <td>Rerun scoring and filtering</td>
@@ -703,7 +739,7 @@ settings JSON, or the full experiment ZIP.</p>
 <td>The full experiment ZIP, containing a manifest, deterministic Markdown and JSON reports, settings and tables, with graph exports for an extraction</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The preview and on-screen statistics may show a subset for larger networks.
 Use the exported tables and graphs when you need all rows. The
 <a href="../../python/reproduce/">reproducibility guide</a> describes the bundle structure.</p>
@@ -716,7 +752,7 @@ Use the exported tables and graphs when you need all rows. The
       <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
       <span>
         <small>Previous</small>
-        <strong>Import a network</strong>
+        <strong>Import a network in the browser</strong>
       </span>
     </a>
   
@@ -741,8 +777,16 @@ Use the exported tables and graphs when you need all rows. The
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

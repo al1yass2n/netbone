@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        
-        <link rel="shortcut icon" href="/netbone/img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  
+  <link rel="icon" type="image/svg+xml" href="/netbone/assets/netbone-logo.svg">
+
         <title>Netbone</title>
         <link href="/netbone/css/bootstrap.min.css" rel="stylesheet">
         <link href="/netbone/css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="/netbone/.">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="/netbone/assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -247,7 +247,7 @@
     <li>
       <a href="/netbone/browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -256,7 +256,7 @@
     <li>
       <a href="/netbone/browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -316,7 +316,7 @@
     <li>
       <a href="/netbone/methods/lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -388,7 +388,7 @@
     <li>
       <a href="/netbone/methods/planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -433,7 +433,7 @@
     <li>
       <a href="/netbone/methods/glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -461,6 +461,57 @@
       <a href="/netbone/methods/node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="/netbone/filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="/netbone/filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="/netbone/filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="/netbone/filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -520,43 +571,7 @@
     <li>
       <a href="/netbone/reference/registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="/netbone/filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="/netbone/filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="/netbone/filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="/netbone/filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -576,6 +591,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="/netbone/changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="/netbone/help/">
@@ -619,8 +643,16 @@
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="/netbone/.#cite-netbone">Cite Netbone</a></li>
+      <li><a href="/netbone/changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="/netbone/js/bootstrap.bundle.min.js"></script>
         <script>

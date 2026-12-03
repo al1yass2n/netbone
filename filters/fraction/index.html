@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/filters/fraction/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/filters/fraction/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
         <title>Fraction - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -249,7 +249,7 @@
     <li>
       <a href="../../browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../../browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../../methods/lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../../methods/planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../../methods/glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -475,6 +475,57 @@
   
     <li>
       <details class="docs-section" open>
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="./" aria-current="page">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../default/">
+        
+        <span>Method default</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
         <summary>
           <i class="fa-solid fa-book-open" aria-hidden="true"></i>
           <span>API reference</span>
@@ -522,43 +573,7 @@
     <li>
       <a href="../../reference/registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="./" aria-current="page">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -612,7 +636,7 @@
         <div class="docs-breadcrumb">
           <a href="../..">Documentation</a>
           <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-          API reference
+          Filters
         </div>
       
       
@@ -621,14 +645,15 @@
 <h1 id="fraction">Fraction<a class="headerlink" href="#fraction" title="Permanent link">&para;</a></h1>
 <p>Use <code>fraction</code> for a retention budget on score, p-value, or numeric custom
 statistics. Give a number from 0 to 1. The requested count is
-<code>ceil(fraction * number_of_rows)</code>. A fraction of zero keeps zero items and a
+<code>ceil(fraction * number_of_rows)</code>, computed after rounding away floating-point
+noise so that <code>0.07</code> of 100 rows keeps 7. A fraction of zero keeps zero items and a
 fraction of one keeps all items.</p>
 <p>The filter defaults to the primary statistic and the method's preferred
 direction. Override them with <code>statistic</code> and <code>direction="higher"</code> or
 <code>direction="lower"</code>. <a href="../../methods/link_prediction/">Link Prediction</a>
 requires an explicit direction.</p>
 <h2 id="ties-at-the-cutoff">Ties at the cutoff<a class="headerlink" href="#ties-at-the-cutoff" title="Permanent link">&para;</a></h2>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th><code>tie_policy</code></th>
@@ -653,15 +678,17 @@ requires an explicit direction.</p>
 <td>Choose the remaining items from the tied group using the required integer <code>random_seed</code>.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
+<p>In the web app, these rules are under <strong>Advanced filter options</strong> as <strong>Tie
+policy</strong>. Choosing <strong>random, seeded</strong> shows a <strong>Random seed</strong> box, and the same
+seed always keeps the same tied items.</p>
 <p>Inspect the requested and actual counts in <code>result.selection.parameters</code>.
 Missing, non-numeric, or non-finite values cause a validation error. Use
 <code>drop_isolates=True</code> if you want an edge-target result without isolates.</p>
-<div class="codehilite"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">filter_scores</span><span class="p">(</span>
-    <span class="n">graph</span><span class="p">,</span> <span class="n">scores</span><span class="p">,</span> <span class="s2">&quot;fraction&quot;</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">tie_policy</span><span class="o">=</span><span class="s2">&quot;exact_stable&quot;</span>
+<div class="language-python codehilite"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">filter_scores</span><span class="p">(</span>
+    <span class="n">graph</span><span class="p">,</span> <span class="n">scores</span><span class="p">,</span> <span class="s2">"fraction"</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">tie_policy</span><span class="o">=</span><span class="s2">"exact_stable"</span>
 <span class="p">)</span>
 </code></pre></div>
-
 <p>Use <code>graph</code> and <code>scores</code> from <a href="../../python/select/#reuse-an-existing-score-table">the score reuse example</a>.</p>
       
       
@@ -697,8 +724,16 @@ Missing, non-numeric, or non-finite values cause a validation error. Use
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

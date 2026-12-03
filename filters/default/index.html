@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/filters/default/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/filters/default/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
         <title>Method default - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -249,7 +249,7 @@
     <li>
       <a href="../../browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../../browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../../methods/lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../../methods/planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../../methods/glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -475,6 +475,57 @@
   
     <li>
       <details class="docs-section" open>
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="./" aria-current="page">
+        
+        <span>Method default</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
         <summary>
           <i class="fa-solid fa-book-open" aria-hidden="true"></i>
           <span>API reference</span>
@@ -522,43 +573,7 @@
     <li>
       <a href="../../reference/registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="./" aria-current="page">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -612,7 +636,7 @@
         <div class="docs-breadcrumb">
           <a href="../..">Documentation</a>
           <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-          API reference
+          Filters
         </div>
       
       
@@ -631,9 +655,8 @@ cutoff or fraction. Inspect <code>nb.describe_method(name)</code> and the
 A method without a registered default, such as Edge Weight, requires an
 explicit filter. Link Prediction requires <code>direction</code> even when using
 the default.</p>
-<div class="codehilite"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">pipeline</span><span class="p">()</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">&quot;maximum_spanning_forest&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">&quot;default&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
+<div class="language-python codehilite"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">pipeline</span><span class="p">()</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">"maximum_spanning_forest"</span><span class="p">)</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
 </code></pre></div>
-
 <p>Use the <a href="../../reference/methods/#try-a-method">sample graph</a> for this example.</p>
       
       
@@ -651,11 +674,11 @@ the default.</p>
 
           
   
-    <a rel="next" class="docs-page-link" href="../../help/">
+    <a rel="next" class="docs-page-link" href="../../reference/pipelines/">
       <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
       <span>
         <small>Next</small>
-        <strong>Troubleshooting</strong>
+        <strong>Pipelines and results</strong>
       </span>
     </a>
   
@@ -669,8 +692,16 @@ the default.</p>
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

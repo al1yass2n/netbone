@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/reference/measurement/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/reference/measurement/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
         <title>Comparison, sweeps, and exports - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -249,7 +249,7 @@
     <li>
       <a href="../../browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../../browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../../methods/lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../../methods/planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../../methods/glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="../../methods/node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="../registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -925,7 +949,7 @@
 
 
 <h3 id="netbone.Comparison.plot_data" class="doc doc-heading">
-            <code class=" language-python"><span class="n">plot_data</span></code>
+            <code class="codehilite language-python"><span class="n">plot_data</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-property"><code>property</code></small>
@@ -949,7 +973,7 @@
 
 
 <h3 id="netbone.Comparison.metric" class="doc doc-heading">
-            <code class=" language-python"><span class="n">metric</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">metric</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></code>
 
 <a href="#netbone.Comparison.metric" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -967,7 +991,7 @@
 
 
 <h3 id="netbone.Comparison.pairwise" class="doc doc-heading">
-            <code class=" language-python"><span class="n">pairwise</span><span class="p">(</span><span class="n">metrics</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">pairwise</span><span class="p">(</span><span class="n">metrics</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 <a href="#netbone.Comparison.pairwise" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -985,7 +1009,7 @@
 
 
 <h3 id="netbone.Comparison.score_alignment" class="doc doc-heading">
-            <code class=" language-python"><span class="n">score_alignment</span><span class="p">(</span><span class="n">result_a</span><span class="p">,</span> <span class="n">result_b</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">score_alignment</span><span class="p">(</span><span class="n">result_a</span><span class="p">,</span> <span class="n">result_b</span><span class="p">)</span></code>
 
 <a href="#netbone.Comparison.score_alignment" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1003,7 +1027,7 @@
 
 
 <h3 id="netbone.Comparison.spearman" class="doc doc-heading">
-            <code class=" language-python"><span class="n">spearman</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">spearman</span><span class="p">()</span></code>
 
 <a href="#netbone.Comparison.spearman" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1021,7 +1045,7 @@
 
 
 <h3 id="netbone.Comparison.table" class="doc doc-heading">
-            <code class=" language-python"><span class="n">table</span><span class="p">(</span><span class="n">metrics</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">table</span><span class="p">(</span><span class="n">metrics</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 <a href="#netbone.Comparison.table" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1120,7 +1144,7 @@
 
 
 <h4 id="netbone.compare.Comparison.plot_data" class="doc doc-heading">
-            <code class=" language-python"><span class="n">plot_data</span></code>
+            <code class="codehilite language-python"><span class="n">plot_data</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-property"><code>property</code></small>
@@ -1144,7 +1168,7 @@
 
 
 <h4 id="netbone.compare.Comparison.metric" class="doc doc-heading">
-            <code class=" language-python"><span class="n">metric</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">metric</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></code>
 
 <a href="#netbone.compare.Comparison.metric" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -1162,7 +1186,7 @@
 
 
 <h4 id="netbone.compare.Comparison.pairwise" class="doc doc-heading">
-            <code class=" language-python"><span class="n">pairwise</span><span class="p">(</span><span class="n">metrics</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">pairwise</span><span class="p">(</span><span class="n">metrics</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 <a href="#netbone.compare.Comparison.pairwise" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -1180,7 +1204,7 @@
 
 
 <h4 id="netbone.compare.Comparison.score_alignment" class="doc doc-heading">
-            <code class=" language-python"><span class="n">score_alignment</span><span class="p">(</span><span class="n">result_a</span><span class="p">,</span> <span class="n">result_b</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">score_alignment</span><span class="p">(</span><span class="n">result_a</span><span class="p">,</span> <span class="n">result_b</span><span class="p">)</span></code>
 
 <a href="#netbone.compare.Comparison.score_alignment" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -1198,7 +1222,7 @@
 
 
 <h4 id="netbone.compare.Comparison.spearman" class="doc doc-heading">
-            <code class=" language-python"><span class="n">spearman</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">spearman</span><span class="p">()</span></code>
 
 <a href="#netbone.compare.Comparison.spearman" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -1216,7 +1240,7 @@
 
 
 <h4 id="netbone.compare.Comparison.table" class="doc doc-heading">
-            <code class=" language-python"><span class="n">table</span><span class="p">(</span><span class="n">metrics</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">table</span><span class="p">(</span><span class="n">metrics</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 <a href="#netbone.compare.Comparison.table" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -1243,7 +1267,7 @@
 
 
 <h3 id="netbone.compare.compare" class="doc doc-heading">
-            <code class=" language-python"><span class="n">compare</span><span class="p">(</span><span class="n">results</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">compare</span><span class="p">(</span><span class="n">results</span><span class="p">)</span></code>
 
 <a href="#netbone.compare.compare" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1311,7 +1335,7 @@
 
 
 <h3 id="netbone.Sweep.describe" class="doc doc-heading">
-            <code class=" language-python"><span class="n">describe</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">describe</span><span class="p">()</span></code>
 
 <a href="#netbone.Sweep.describe" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1329,7 +1353,7 @@
 
 
 <h3 id="netbone.Sweep.filter" class="doc doc-heading">
-            <code class=" language-python"><span class="nb">filter</span><span class="p">(</span><span class="n">strategy</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="nb">filter</span><span class="p">(</span><span class="n">strategy</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
 
 <a href="#netbone.Sweep.filter" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1347,7 +1371,7 @@
 
 
 <h3 id="netbone.Sweep.grid" class="doc doc-heading">
-            <code class=" language-python"><span class="n">grid</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">methods</span><span class="p">,</span> <span class="n">filters</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">grid</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">methods</span><span class="p">,</span> <span class="n">filters</span><span class="p">)</span></code>
 
 <a href="#netbone.Sweep.grid" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1367,7 +1391,7 @@ values and finite sequences expand into grid values.</p>
 
 
 <h3 id="netbone.Sweep.measure" class="doc doc-heading">
-            <code class=" language-python"><span class="n">measure</span><span class="p">(</span><span class="n">metrics</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">measure</span><span class="p">(</span><span class="n">metrics</span><span class="p">)</span></code>
 
 <a href="#netbone.Sweep.measure" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1385,7 +1409,7 @@ values and finite sequences expand into grid values.</p>
 
 
 <h3 id="netbone.Sweep.run" class="doc doc-heading">
-            <code class=" language-python"><span class="n">run</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">run</span><span class="p">()</span></code>
 
 <a href="#netbone.Sweep.run" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1403,7 +1427,7 @@ values and finite sequences expand into grid values.</p>
 
 
 <h3 id="netbone.Sweep.score" class="doc doc-heading">
-            <code class=" language-python"><span class="n">score</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">score</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
 
 <a href="#netbone.Sweep.score" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1421,7 +1445,7 @@ values and finite sequences expand into grid values.</p>
 
 
 <h3 id="netbone.Sweep.vary_filter" class="doc doc-heading">
-            <code class=" language-python"><span class="n">vary_filter</span><span class="p">(</span><span class="n">strategy</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">parameter_grid</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">vary_filter</span><span class="p">(</span><span class="n">strategy</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">parameter_grid</span><span class="p">)</span></code>
 
 <a href="#netbone.Sweep.vary_filter" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1441,7 +1465,7 @@ parameters reuses cached method scores during <code>run()</code>.</p>
 
 
 <h3 id="netbone.Sweep.vary_method" class="doc doc-heading">
-            <code class=" language-python"><span class="n">vary_method</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">parameter_grid</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">vary_method</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">parameter_grid</span><span class="p">)</span></code>
 
 <a href="#netbone.Sweep.vary_method" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1512,7 +1536,7 @@ instead of aborting the whole sweep.</p>
 
 
 <h3 id="netbone.SweepResult.failures" class="doc doc-heading">
-            <code class=" language-python"><span class="n">failures</span></code>
+            <code class="codehilite language-python"><span class="n">failures</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-property"><code>property</code></small>
@@ -1534,7 +1558,7 @@ instead of aborting the whole sweep.</p>
 
 
 <h3 id="netbone.SweepResult.plot_data" class="doc doc-heading">
-            <code class=" language-python"><span class="n">plot_data</span></code>
+            <code class="codehilite language-python"><span class="n">plot_data</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-property"><code>property</code></small>
@@ -1556,7 +1580,7 @@ instead of aborting the whole sweep.</p>
 
 
 <h3 id="netbone.SweepResult.runs" class="doc doc-heading">
-            <code class=" language-python"><span class="n">runs</span></code>
+            <code class="codehilite language-python"><span class="n">runs</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-property"><code>property</code></small>
@@ -1580,7 +1604,7 @@ instead of aborting the whole sweep.</p>
 
 
 <h3 id="netbone.SweepResult.table" class="doc doc-heading">
-            <code class=" language-python"><span class="n">table</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">table</span><span class="p">()</span></code>
 
 <a href="#netbone.SweepResult.table" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1598,7 +1622,7 @@ instead of aborting the whole sweep.</p>
 
 
 <h3 id="netbone.SweepResult.to_dict" class="doc doc-heading">
-            <code class=" language-python"><span class="n">to_dict</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">to_dict</span><span class="p">()</span></code>
 
 <a href="#netbone.SweepResult.to_dict" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1699,7 +1723,7 @@ instead of aborting the whole sweep.</p>
 
 
 <h4 id="netbone.sweep.Sweep.describe" class="doc doc-heading">
-            <code class=" language-python"><span class="n">describe</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">describe</span><span class="p">()</span></code>
 
 <a href="#netbone.sweep.Sweep.describe" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -1717,7 +1741,7 @@ instead of aborting the whole sweep.</p>
 
 
 <h4 id="netbone.sweep.Sweep.filter" class="doc doc-heading">
-            <code class=" language-python"><span class="nb">filter</span><span class="p">(</span><span class="n">strategy</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="nb">filter</span><span class="p">(</span><span class="n">strategy</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
 
 <a href="#netbone.sweep.Sweep.filter" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -1735,7 +1759,7 @@ instead of aborting the whole sweep.</p>
 
 
 <h4 id="netbone.sweep.Sweep.grid" class="doc doc-heading">
-            <code class=" language-python"><span class="n">grid</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">methods</span><span class="p">,</span> <span class="n">filters</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">grid</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">methods</span><span class="p">,</span> <span class="n">filters</span><span class="p">)</span></code>
 
 <a href="#netbone.sweep.Sweep.grid" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -1755,7 +1779,7 @@ values and finite sequences expand into grid values.</p>
 
 
 <h4 id="netbone.sweep.Sweep.measure" class="doc doc-heading">
-            <code class=" language-python"><span class="n">measure</span><span class="p">(</span><span class="n">metrics</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">measure</span><span class="p">(</span><span class="n">metrics</span><span class="p">)</span></code>
 
 <a href="#netbone.sweep.Sweep.measure" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -1773,7 +1797,7 @@ values and finite sequences expand into grid values.</p>
 
 
 <h4 id="netbone.sweep.Sweep.run" class="doc doc-heading">
-            <code class=" language-python"><span class="n">run</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">run</span><span class="p">()</span></code>
 
 <a href="#netbone.sweep.Sweep.run" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -1791,7 +1815,7 @@ values and finite sequences expand into grid values.</p>
 
 
 <h4 id="netbone.sweep.Sweep.score" class="doc doc-heading">
-            <code class=" language-python"><span class="n">score</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">score</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
 
 <a href="#netbone.sweep.Sweep.score" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -1809,7 +1833,7 @@ values and finite sequences expand into grid values.</p>
 
 
 <h4 id="netbone.sweep.Sweep.vary_filter" class="doc doc-heading">
-            <code class=" language-python"><span class="n">vary_filter</span><span class="p">(</span><span class="n">strategy</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">parameter_grid</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">vary_filter</span><span class="p">(</span><span class="n">strategy</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">parameter_grid</span><span class="p">)</span></code>
 
 <a href="#netbone.sweep.Sweep.vary_filter" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -1829,7 +1853,7 @@ parameters reuses cached method scores during <code>run()</code>.</p>
 
 
 <h4 id="netbone.sweep.Sweep.vary_method" class="doc doc-heading">
-            <code class=" language-python"><span class="n">vary_method</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">parameter_grid</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">vary_method</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">parameter_grid</span><span class="p">)</span></code>
 
 <a href="#netbone.sweep.Sweep.vary_method" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -1900,7 +1924,7 @@ instead of aborting the whole sweep.</p>
 
 
 <h4 id="netbone.sweep.SweepResult.failures" class="doc doc-heading">
-            <code class=" language-python"><span class="n">failures</span></code>
+            <code class="codehilite language-python"><span class="n">failures</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-property"><code>property</code></small>
@@ -1922,7 +1946,7 @@ instead of aborting the whole sweep.</p>
 
 
 <h4 id="netbone.sweep.SweepResult.plot_data" class="doc doc-heading">
-            <code class=" language-python"><span class="n">plot_data</span></code>
+            <code class="codehilite language-python"><span class="n">plot_data</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-property"><code>property</code></small>
@@ -1944,7 +1968,7 @@ instead of aborting the whole sweep.</p>
 
 
 <h4 id="netbone.sweep.SweepResult.runs" class="doc doc-heading">
-            <code class=" language-python"><span class="n">runs</span></code>
+            <code class="codehilite language-python"><span class="n">runs</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-property"><code>property</code></small>
@@ -1968,7 +1992,7 @@ instead of aborting the whole sweep.</p>
 
 
 <h4 id="netbone.sweep.SweepResult.table" class="doc doc-heading">
-            <code class=" language-python"><span class="n">table</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">table</span><span class="p">()</span></code>
 
 <a href="#netbone.sweep.SweepResult.table" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -1986,7 +2010,7 @@ instead of aborting the whole sweep.</p>
 
 
 <h4 id="netbone.sweep.SweepResult.to_dict" class="doc doc-heading">
-            <code class=" language-python"><span class="n">to_dict</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">to_dict</span><span class="p">()</span></code>
 
 <a href="#netbone.sweep.SweepResult.to_dict" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -2013,7 +2037,7 @@ instead of aborting the whole sweep.</p>
 
 
 <h3 id="netbone.sweep.sweep" class="doc doc-heading">
-            <code class=" language-python"><span class="n">sweep</span><span class="p">(</span><span class="n">graph_or_network</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">sweep</span><span class="p">(</span><span class="n">graph_or_network</span><span class="p">)</span></code>
 
 <a href="#netbone.sweep.sweep" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -2084,7 +2108,7 @@ require or call an LLM provider.</p>
 
 
 <h3 id="netbone.Report.to_dict" class="doc doc-heading">
-            <code class=" language-python"><span class="n">to_dict</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">to_dict</span><span class="p">()</span></code>
 
 <a href="#netbone.Report.to_dict" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -2102,7 +2126,7 @@ require or call an LLM provider.</p>
 
 
 <h3 id="netbone.Report.to_markdown" class="doc doc-heading">
-            <code class=" language-python"><span class="n">to_markdown</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">to_markdown</span><span class="p">()</span></code>
 
 <a href="#netbone.Report.to_markdown" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -2120,7 +2144,7 @@ require or call an LLM provider.</p>
 
 
 <h3 id="netbone.Report.write_markdown" class="doc doc-heading">
-            <code class=" language-python"><span class="n">write_markdown</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">overwrite</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">write_markdown</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">overwrite</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></code>
 
 <a href="#netbone.Report.write_markdown" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -2131,7 +2155,7 @@ require or call an LLM provider.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -2174,11 +2198,11 @@ require or call an LLM provider.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -2198,7 +2222,7 @@ while <code>overwrite=False</code>, or cannot be written.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -2295,7 +2319,7 @@ require or call an LLM provider.</p>
 
 
 <h4 id="netbone.report.Report.to_dict" class="doc doc-heading">
-            <code class=" language-python"><span class="n">to_dict</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">to_dict</span><span class="p">()</span></code>
 
 <a href="#netbone.report.Report.to_dict" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -2313,7 +2337,7 @@ require or call an LLM provider.</p>
 
 
 <h4 id="netbone.report.Report.to_markdown" class="doc doc-heading">
-            <code class=" language-python"><span class="n">to_markdown</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">to_markdown</span><span class="p">()</span></code>
 
 <a href="#netbone.report.Report.to_markdown" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -2331,7 +2355,7 @@ require or call an LLM provider.</p>
 
 
 <h4 id="netbone.report.Report.write_markdown" class="doc doc-heading">
-            <code class=" language-python"><span class="n">write_markdown</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">overwrite</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">write_markdown</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">overwrite</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></code>
 
 <a href="#netbone.report.Report.write_markdown" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -2342,7 +2366,7 @@ require or call an LLM provider.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -2385,11 +2409,11 @@ require or call an LLM provider.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -2409,7 +2433,7 @@ while <code>overwrite=False</code>, or cannot be written.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -2429,7 +2453,7 @@ while <code>overwrite=False</code>, or cannot be written.</p>
 
 
 <h3 id="netbone.report.report" class="doc doc-heading">
-            <code class=" language-python"><span class="n">report</span><span class="p">(</span><span class="n">subject</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">report</span><span class="p">(</span><span class="n">subject</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 <a href="#netbone.report.report" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -2440,7 +2464,7 @@ while <code>overwrite=False</code>, or cannot be written.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -2483,11 +2507,11 @@ while <code>overwrite=False</code>, or cannot be written.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -2506,7 +2530,7 @@ while <code>overwrite=False</code>, or cannot be written.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -2525,7 +2549,7 @@ while <code>overwrite=False</code>, or cannot be written.</p>
 
 
 <h2 id="netbone.save_experiment" class="doc doc-heading">
-            <code class=" language-python"><span class="n">save_experiment</span><span class="p">(</span><span class="n">subject</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">overwrite</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">save_experiment</span><span class="p">(</span><span class="n">subject</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">overwrite</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
 
 <a href="#netbone.save_experiment" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -2539,7 +2563,7 @@ pipelines.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -2590,7 +2614,9 @@ pipelines.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Whether an existing destination directory may be replaced.</p>
+                <p>Whether an existing destination directory may be replaced.
+Only empty directories and earlier Netbone bundles are replaced;
+any other existing directory is left untouched.</p>
               </div>
             </td>
             <td>
@@ -2598,11 +2624,11 @@ pipelines.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -2631,7 +2657,7 @@ pipelines.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -2642,7 +2668,7 @@ pipelines.</p>
 
 
 <h2 id="netbone.list_metrics" class="doc doc-heading">
-            <code class=" language-python"><span class="n">list_metrics</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">list_metrics</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 <a href="#netbone.list_metrics" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -2660,7 +2686,7 @@ pipelines.</p>
 
 
 <h2 id="netbone.describe_metric" class="doc doc-heading">
-            <code class=" language-python"><span class="n">describe_metric</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">describe_metric</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></code>
 
 <a href="#netbone.describe_metric" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -2679,7 +2705,7 @@ pipelines.</p>
 
 
 <h2 id="netbone.viz.plot_comparison_metric" class="doc doc-heading">
-            <code class=" language-python"><span class="n">plot_comparison_metric</span><span class="p">(</span><span class="n">comparison</span><span class="p">,</span> <span class="n">metric</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">plot_comparison_metric</span><span class="p">(</span><span class="n">comparison</span><span class="p">,</span> <span class="n">metric</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 <a href="#netbone.viz.plot_comparison_metric" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -2697,7 +2723,7 @@ pipelines.</p>
 
 
 <h2 id="netbone.viz.plot_pairwise_metric" class="doc doc-heading">
-            <code class=" language-python"><span class="n">plot_pairwise_metric</span><span class="p">(</span><span class="n">comparison</span><span class="p">,</span> <span class="n">metric</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">plot_pairwise_metric</span><span class="p">(</span><span class="n">comparison</span><span class="p">,</span> <span class="n">metric</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 <a href="#netbone.viz.plot_pairwise_metric" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -2715,7 +2741,7 @@ pipelines.</p>
 
 
 <h2 id="netbone.viz.plot_sweep_metric" class="doc doc-heading">
-            <code class=" language-python"><span class="n">plot_sweep_metric</span><span class="p">(</span><span class="n">sweep_result</span><span class="p">,</span> <span class="n">metric</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;parameter_value&#39;</span><span class="p">,</span> <span class="n">group_by</span><span class="o">=</span><span class="s1">&#39;method&#39;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">plot_sweep_metric</span><span class="p">(</span><span class="n">sweep_result</span><span class="p">,</span> <span class="n">metric</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">'parameter_value'</span><span class="p">,</span> <span class="n">group_by</span><span class="o">=</span><span class="s1">'method'</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 <a href="#netbone.viz.plot_sweep_metric" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -2762,8 +2788,16 @@ pipelines.</p>
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

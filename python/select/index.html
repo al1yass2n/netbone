@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/python/select/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/python/select/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
         <title>Choose what to keep - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -249,7 +249,7 @@
     <li>
       <a href="../../browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../../browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../../methods/lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../../methods/planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../../methods/glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="../../methods/node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="../../reference/registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -657,7 +681,7 @@ components, start with a <a href="../../methods/maximum_spanning_forest/">maximu
 The <a href="../../reference/methods/">method catalog</a> compares the input requirements
 and selection defaults.</p>
 <h2 id="match-the-filter-to-the-statistic">Match the filter to the statistic<a class="headerlink" href="#match-the-filter-to-the-statistic" title="Permanent link">&para;</a></h2>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Analysis goal</th>
@@ -687,7 +711,7 @@ and selection defaults.</p>
 <td>Any overrides required for that method</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>A method reports <code>target</code>, <code>output_type</code>, <code>primary_statistic</code>, and
 <code>preferred_direction</code>. Small p-values are preferred. For a similarity score,
 the useful end of the scale depends on whether you want well-supported
@@ -702,19 +726,18 @@ different edge retention rates on different graphs.</p>
 <p>Score once when a method is expensive and you only need to change the filter.
 This example keeps the strongest two links and then keeps links above a cutoff
 from the same scores.</p>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+<div class="language-python codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">netbone</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nb</span>
 
 <span class="n">graph</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">Graph</span><span class="p">()</span>
-<span class="n">graph</span><span class="o">.</span><span class="n">add_weighted_edges_from</span><span class="p">([(</span><span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="s2">&quot;B&quot;</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;B&quot;</span><span class="p">,</span> <span class="s2">&quot;C&quot;</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;C&quot;</span><span class="p">,</span> <span class="s2">&quot;D&quot;</span><span class="p">,</span> <span class="mi">2</span><span class="p">)])</span>
-<span class="n">scores</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="s2">&quot;edge_weight&quot;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">&quot;weight&quot;</span><span class="p">)</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">add_weighted_edges_from</span><span class="p">([(</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="s2">"C"</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)])</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="s2">"edge_weight"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">)</span>
 
-<span class="n">top</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">filter_scores</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">scores</span><span class="p">,</span> <span class="s2">&quot;fraction&quot;</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
-<span class="n">cutoff</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">filter_scores</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">scores</span><span class="p">,</span> <span class="s2">&quot;threshold&quot;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">operator</span><span class="o">=</span><span class="s2">&quot;greater_equal&quot;</span><span class="p">)</span>
+<span class="n">top</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">filter_scores</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">scores</span><span class="p">,</span> <span class="s2">"fraction"</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">cutoff</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">filter_scores</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">scores</span><span class="p">,</span> <span class="s2">"threshold"</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">operator</span><span class="o">=</span><span class="s2">"greater_equal"</span><span class="p">)</span>
 <span class="k">assert</span> <span class="n">top</span><span class="o">.</span><span class="n">graph</span><span class="o">.</span><span class="n">number_of_edges</span><span class="p">()</span> <span class="o">==</span> <span class="mi">2</span>
 <span class="k">assert</span> <span class="n">cutoff</span><span class="o">.</span><span class="n">graph</span><span class="o">.</span><span class="n">number_of_edges</span><span class="p">()</span> <span class="o">==</span> <span class="mi">1</span>
 </code></pre></div>
-
 <p>Pass the same input graph or normalized network to both calls. Statistics
 contain internal IDs that identify rows in that input. Read <code>result.warnings</code>
 alongside the selection, particularly when ties or an uncorrected significance
@@ -725,7 +748,7 @@ labels, and your keyword arguments. It must return a <code>Selection</code> for 
 target, with IDs from the score table. The mask follows the table's row order.
 This filter computes its cutoff from the scores and delegates selection to a
 built-in helper. It uses <code>graph</code> from the previous example.</p>
-<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">netbone.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">apply_threshold</span>
+<div class="language-python codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">netbone.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">apply_threshold</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">above_median</span><span class="p">(</span><span class="n">method_result</span><span class="p">,</span> <span class="n">original_graph</span><span class="p">):</span>
@@ -733,16 +756,15 @@ built-in helper. It uses <code>graph</code> from the previous example.</p>
     <span class="k">return</span> <span class="n">apply_threshold</span><span class="p">(</span>
         <span class="n">method_result</span><span class="p">,</span>
         <span class="n">value</span><span class="o">=</span><span class="n">method_result</span><span class="o">.</span><span class="n">statistics</span><span class="p">[</span><span class="n">column</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">(),</span>
-        <span class="n">operator</span><span class="o">=</span><span class="s2">&quot;greater&quot;</span><span class="p">,</span>
+        <span class="n">operator</span><span class="o">=</span><span class="s2">"greater"</span><span class="p">,</span>
     <span class="p">)</span>
 
 
 <span class="n">result</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="n">nb</span><span class="o">.</span><span class="n">pipeline</span><span class="p">()</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">&quot;edge_weight&quot;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">&quot;weight&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">above_median</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
+    <span class="n">nb</span><span class="o">.</span><span class="n">pipeline</span><span class="p">()</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">"edge_weight"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">)</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">above_median</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
 <span class="p">)</span>
 <span class="k">assert</span> <span class="n">result</span><span class="o">.</span><span class="n">graph</span><span class="o">.</span><span class="n">number_of_edges</span><span class="p">()</span> <span class="o">==</span> <span class="mi">1</span>
 </code></pre></div>
-
 <p>Keep the callable in your Python source when sharing the workflow. The
 <a href="../reproduce/">pipeline JSON format</a> supports registered method and filter names.</p>
       
@@ -779,8 +801,16 @@ built-in helper. It uses <code>graph</code> from the previous example.</p>
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

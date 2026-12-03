@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/methods/lans/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
-        <title>Locally Adaptive Network Sparsification - Netbone</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/methods/lans/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
+        <title>LANS - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
         <link href="../../css/brands.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -88,7 +88,7 @@
     
   
   
-  <div class="docs-layout">
+  <div class="docs-layout docs-layout--outline">
     <aside class="docs-sidebar" data-docs-disclosure>
       <button class="docs-disclosure-button" type="button" aria-expanded="false"
               aria-controls="docs-menu" hidden>
@@ -249,7 +249,7 @@
     <li>
       <a href="../../browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../../browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="./" aria-current="page">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="../node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="../../reference/registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -606,6 +630,56 @@
     </aside>
 
     
+      <aside class="docs-outline" data-docs-disclosure>
+        <div class="docs-outline-title">On this page</div>
+        <button class="docs-disclosure-button" type="button" aria-expanded="false"
+                aria-controls="docs-outline" hidden>
+          <i class="fa-solid fa-list" aria-hidden="true"></i> <span>On this page</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <nav id="docs-outline" aria-label="On this page">
+          
+  <ul>
+    
+      <li>
+        <a href="#how-it-works">How it works</a>
+        
+      </li>
+    
+      <li>
+        <a href="#combining-the-two-ends">Combining the two ends</a>
+        
+      </li>
+    
+      <li>
+        <a href="#parameters">Parameters</a>
+        
+      </li>
+    
+      <li>
+        <a href="#output-columns">Output columns</a>
+        
+      </li>
+    
+      <li>
+        <a href="#cost">Cost</a>
+        
+      </li>
+    
+      <li>
+        <a href="#run-the-method">Run the method</a>
+        
+      </li>
+    
+      <li>
+        <a href="#references">References</a>
+        
+      </li>
+    
+  </ul>
+
+        </nav>
+      </aside>
+    
 
     <main id="docs-content" class="docs-article" tabindex="-1">
       
@@ -619,45 +693,162 @@
         
 
 <h1 id="locally-adaptive-network-sparsification">Locally Adaptive Network Sparsification<a class="headerlink" href="#locally-adaptive-network-sparsification" title="Permanent link">&para;</a></h1>
-<p>Registered name <code>lans</code></p>
-<p>Compares the fraction of an endpoint's strength carried by a link to the
-empirical distribution of fractions at that endpoint. This empirical tail
-differs from the uniform model used by <a href="../disparity/">Disparity</a>. Directed arcs
-are evaluated against the source's outgoing distribution alone.</p>
-<p>Use <code>weight="weight"</code> (default) or name your strength attribute. In an
-undirected graph, <code>pvalue_aggregation</code> combines endpoint values using <code>"min"</code>
-(default), <code>"max"</code>, or <code>"average"</code>. The default <code>leaf_policy="zero"</code> assigns
-p-value zero at degree one. Choose <code>"ignore"</code> to omit that endpoint. If no
-endpoint value is available, the primary p-value is 1.</p>
-<table>
+<p class="lede">Compares an edge's share of an endpoint's strength with the other shares at
+that endpoint, without assuming a null model.</p>
+<dl class="method-facts">
+<div><dt>Registered name</dt><dd><code>lans</code></dd></div>
+<div><dt>Scores</dt><dd>Edges</dd></div>
+<div><dt>Statistic</dt><dd><code>lans_pvalue</code>, lower is stronger</dd></div>
+<div><dt>Directed graphs</dt><dd>Supported</dd></div>
+<div><dt>Weights</dt><dd>Required, positive</dd></div>
+<div><dt>Suggested filter</dt><dd>Significance</dd></div>
+</dl>
+
+<h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
+<p>At an endpoint <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math>, each incident edge carries the share <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo>&#x0003D;</mo><mi>w</mi><mo>&#x0002F;</mo><msub><mi>s</mi><mi>i</mi></msub></mrow></math> of
+the strength <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>i</mi></msub></mrow></math>. The p-value of an edge is the fraction of the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>k</mi><mi>i</mi></msub></mrow></math>
+incident edges whose share is larger than its own:</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mover accent="true"><mrow><mi>F</mi></mrow><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>f</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007C;</mo><mo stretchy="false">&#x0007B;</mo><mspace width="0.167em" /><msup><mi>e</mi><mi>&#x02032;</mi></msup><mo>&#x0220B;</mo><mi>i</mi><mi>:</mi><msub><mi>f</mi><mrow><msup><mi>e</mi><mi>&#x02032;</mi></msup></mrow></msub><mo>&#x0003E;</mo><mi>f</mi><mspace width="0.167em" /><mo stretchy="false">&#x0007D;</mo><mo stretchy="true" fence="true" form="postfix">&#x0007C;</mo></mrow></mrow><mrow><msub><mi>k</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
+<p>This empirical tail replaces the uniform model used by
+<a href="../disparity/">Disparity</a>. A directed arc is compared with the source's
+outgoing and the target's incoming distribution.</p>
+<h2 id="combining-the-two-ends">Combining the two ends<a class="headerlink" href="#combining-the-two-ends" title="Permanent link">&para;</a></h2>
+<p>Each edge gets one p-value per end: on a directed graph, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub></mrow></math> from the
+source's outgoing distribution and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow></math> from the target's incoming
+distribution. <code>pvalue_aggregation</code> turns them into the edge p-value that the
+significance filter compares with <code>alpha</code>.</p>
+<div class="table-scroll"><table>
 <thead>
 <tr>
-<th>Target</th>
-<th>Primary statistic</th>
-<th>Preferred direction</th>
-<th>Directed input</th>
-<th>Weight requirement</th>
+<th><code>pvalue_aggregation</code></th>
+<th>Edge p-value</th>
+<th>Keeps an edge that is</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>edge</td>
-<td><code>lans_pvalue</code></td>
-<td>lower</td>
-<td>Supported</td>
-<td>Positive</td>
+<td><code>"min"</code> (default)</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>min</mo><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>&#x0002C;</mo><msub><mi>p</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></td>
+<td>important for at least one end</td>
+</tr>
+<tr>
+<td><code>"max"</code></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>&#x0002C;</mo><msub><mi>p</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></td>
+<td>important for both ends</td>
+</tr>
+<tr>
+<td><code>"average"</code></td>
+<td>mean of the two</td>
+<td>balanced between the two ends</td>
+</tr>
+<tr>
+<td><code>"out"</code> (directed only)</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub></mrow></math></td>
+<td>important for the sender</td>
+</tr>
+<tr>
+<td><code>"in"</code> (directed only)</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow></math></td>
+<td>important for the receiver</td>
 </tr>
 </tbody>
-</table>
+</table></div>
+<p><code>"out"</code> and <code>"in"</code> raise a <code>ConfigurationError</code> on an undirected graph, where
+an edge has no source or target end.</p>
+<h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>weight</code></td>
+<td><code>"auto"</code></td>
+<td>Edge attribute to read. <code>"auto"</code> uses <code>weight</code> when every edge has it; see <a href="../../reference/methods/#how-weights-are-chosen">how weights are chosen</a>.</td>
+</tr>
+<tr>
+<td><code>pvalue_aggregation</code></td>
+<td><code>"min"</code></td>
+<td>How the two endpoint p-values become the edge p-value: <code>"min"</code>, <code>"max"</code>, <code>"average"</code>, or, on directed graphs, <code>"out"</code> or <code>"in"</code>. See <a href="#combining-the-two-ends">Combining the two ends</a>.</td>
+</tr>
+<tr>
+<td><code>leaf_policy</code></td>
+<td><code>"zero"</code></td>
+<td><code>"zero"</code> gives an endpoint of degree one the p-value 0. <code>"ignore"</code> leaves that endpoint out, and an edge with no remaining endpoint gets p-value 1.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="output-columns">Output columns<a class="headerlink" href="#output-columns" title="Permanent link">&para;</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lans_weight</code></td>
+<td>The weight read from the graph.</td>
+</tr>
+<tr>
+<td><code>lans_source_fraction</code></td>
+<td>The edge's share of the source's strength.</td>
+</tr>
+<tr>
+<td><code>lans_target_fraction</code></td>
+<td>The edge's share of the target's strength.</td>
+</tr>
+<tr>
+<td><code>lans_source_pvalue</code></td>
+<td>The p-value at the source.</td>
+</tr>
+<tr>
+<td><code>lans_target_pvalue</code></td>
+<td>The p-value at the target.</td>
+</tr>
+<tr>
+<td><code>lans_pvalue</code></td>
+<td>The combined p-value.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every row also has <code>edge_id</code>, <code>source</code>, and <code>target</code>, plus Netbone's internal
+<code>source_id</code> and <code>target_id</code>.</p>
+<h2 id="cost">Cost<a class="headerlink" href="#cost" title="Permanent link">&para;</a></h2>
+<p>Sorting each node's incident weights: about <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>m</mi><mi>log</mi><mi>d</mi><mo stretchy="false">&#x00029;</mo></mrow></math> for <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math> edges
+and largest degree <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math>.</p>
 <h2 id="run-the-method">Run the method<a class="headerlink" href="#run-the-method" title="Permanent link">&para;</a></h2>
 <p>Use the <a href="../../reference/methods/#try-a-method">sample graph</a> or substitute a
 compatible graph of your own.</p>
-<div class="codehilite"><pre><span></span><code><span class="n">candidate</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">pipeline</span><span class="p">()</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">&quot;lans&quot;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">&quot;weight&quot;</span><span class="p">,</span> <span class="n">leaf_policy</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">)</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">candidate</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">&quot;default&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+<div class="language-python codehilite"><pre><span></span><code><span class="n">pipeline</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">pipeline</span><span class="p">()</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">"lans"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">,</span> <span class="n">leaf_policy</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">)</span>
+<span class="n">backbone</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">backbone</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
 </code></pre></div>
-
-<p><a href="https://doi.org/10.1371/journal.pone.0016431">Algorithm reference</a></p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<div class="method-references">
+<ul>
+<li>Foti, N. J., Hughes, J. M., &amp; Rockmore, D. N. (2011). Nonparametric sparsification of complex multiscale networks. PLoS ONE, 6(2), e16431. <a href="https://doi.org/10.1371/journal.pone.0016431">doi:10.1371/journal.pone.0016431</a></li>
+</ul>
+<details class="bibtex">
+<summary>BibTeX</summary>
+<div class="language-bibtex codehilite"><pre><span></span><code><span class="nc">@article</span><span class="p">{</span><span class="nl">foti2011nonparametric</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Foti, N. J. and Hughes, J. M. and Rockmore, D. N.}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Nonparametric sparsification of complex multiscale networks}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">journal</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{PLoS ONE}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{2011}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">volume</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{6}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">number</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{2}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">pages</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{e16431}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">doi</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{10.1371/journal.pone.0016431}</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
+</div>
       
       
         <nav class="docs-pagination" aria-label="Page navigation">
@@ -692,8 +883,16 @@ compatible graph of your own.</p>
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/reference/temporal/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/reference/temporal/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
         <title>Temporal input and aggregation - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -249,7 +249,7 @@
     <li>
       <a href="../../browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../../browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../../methods/lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../../methods/planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../../methods/glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="../../methods/node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="../registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -726,7 +750,7 @@ choosing time units and saving the aggregation settings.</p>
 
 
 <h2 id="netbone.from_temporal_edgelist" class="doc doc-heading">
-            <code class=" language-python"><span class="n">from_temporal_edgelist</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s1">&#39;source&#39;</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s1">&#39;target&#39;</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="s1">&#39;time&#39;</span><span class="p">,</span> <span class="n">event_weight</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">&#39;,&#39;</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">from_temporal_edgelist</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s1">'source'</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s1">'target'</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="s1">'time'</span><span class="p">,</span> <span class="n">event_weight</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">','</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
 
 <a href="#netbone.from_temporal_edgelist" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -742,7 +766,7 @@ node labels remain part of the temporal network.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -842,7 +866,9 @@ Omit it to give every event magnitude <code>1.0</code>.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Field delimiter, defaulting to comma.</p>
+                <p>Field delimiter, defaulting to comma. Pass <code>" "</code> for files
+whose columns are separated by spaces or tabs; any run of them
+counts as one separator, and quoted values may contain spaces.</p>
               </div>
             </td>
             <td>
@@ -882,11 +908,11 @@ Omit it to give every event magnitude <code>1.0</code>.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -905,7 +931,7 @@ Omit it to give every event magnitude <code>1.0</code>.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -956,7 +982,7 @@ Omit it to give every event magnitude <code>1.0</code>.</p>
 
 
 <h3 id="netbone.TemporalNetwork.event_count" class="doc doc-heading">
-            <code class=" language-python"><span class="n">event_count</span></code>
+            <code class="codehilite language-python"><span class="n">event_count</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-property"><code>property</code></small>
@@ -978,7 +1004,7 @@ Omit it to give every event magnitude <code>1.0</code>.</p>
 
 
 <h3 id="netbone.TemporalNetwork.node_count" class="doc doc-heading">
-            <code class=" language-python"><span class="n">node_count</span></code>
+            <code class="codehilite language-python"><span class="n">node_count</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-property"><code>property</code></small>
@@ -1002,7 +1028,7 @@ Omit it to give every event magnitude <code>1.0</code>.</p>
 
 
 <h3 id="netbone.TemporalNetwork.aggregate" class="doc doc-heading">
-            <code class=" language-python"><span class="n">aggregate</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">weighting</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">evaluation_time</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">time_unit</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">snapshot_size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">snapshot_origin</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">zero_weight_policy</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">aggregate</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">weighting</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">evaluation_time</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">time_unit</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">snapshot_size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">snapshot_origin</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">zero_weight_policy</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
 
 <a href="#netbone.TemporalNetwork.aggregate" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1020,7 +1046,7 @@ Omit it to give every event magnitude <code>1.0</code>.</p>
 
 
 <h3 id="netbone.TemporalNetwork.summary" class="doc doc-heading">
-            <code class=" language-python"><span class="n">summary</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">summary</span><span class="p">()</span></code>
 
 <a href="#netbone.TemporalNetwork.summary" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1038,7 +1064,7 @@ Omit it to give every event magnitude <code>1.0</code>.</p>
 
 
 <h3 id="netbone.TemporalNetwork.to_dict" class="doc doc-heading">
-            <code class=" language-python"><span class="n">to_dict</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">to_dict</span><span class="p">()</span></code>
 
 <a href="#netbone.TemporalNetwork.to_dict" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1106,7 +1132,7 @@ Omit it to give every event magnitude <code>1.0</code>.</p>
 
 
 <h3 id="netbone.TemporalAggregationConfig.from_dict" class="doc doc-heading">
-            <code class=" language-python"><span class="n">from_dict</span><span class="p">(</span><span class="n">config</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">from_dict</span><span class="p">(</span><span class="n">config</span><span class="p">)</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
@@ -1128,7 +1154,7 @@ Omit it to give every event magnitude <code>1.0</code>.</p>
 
 
 <h3 id="netbone.TemporalAggregationConfig.from_json" class="doc doc-heading">
-            <code class=" language-python"><span class="n">from_json</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">from_json</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
@@ -1150,7 +1176,7 @@ Omit it to give every event magnitude <code>1.0</code>.</p>
 
 
 <h3 id="netbone.TemporalAggregationConfig.to_dict" class="doc doc-heading">
-            <code class=" language-python"><span class="n">to_dict</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">to_dict</span><span class="p">()</span></code>
 
 <a href="#netbone.TemporalAggregationConfig.to_dict" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1168,7 +1194,7 @@ Omit it to give every event magnitude <code>1.0</code>.</p>
 
 
 <h3 id="netbone.TemporalAggregationConfig.to_json" class="doc doc-heading">
-            <code class=" language-python"><span class="n">to_json</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">to_json</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span></code>
 
 <a href="#netbone.TemporalAggregationConfig.to_json" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1194,7 +1220,7 @@ Omit it to give every event magnitude <code>1.0</code>.</p>
 
 
 <h2 id="netbone.aggregate_temporal" class="doc doc-heading">
-            <code class=" language-python"><span class="n">aggregate_temporal</span><span class="p">(</span><span class="n">temporal_network</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">weighting</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">evaluation_time</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">time_unit</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">snapshot_size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">snapshot_origin</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">zero_weight_policy</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">aggregate_temporal</span><span class="p">(</span><span class="n">temporal_network</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">weighting</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">evaluation_time</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">time_unit</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">snapshot_size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">snapshot_origin</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">zero_weight_policy</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
 
 <a href="#netbone.aggregate_temporal" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -1208,7 +1234,7 @@ normalization is applied.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -1377,11 +1403,11 @@ the earliest observed event time when binning raw timestamps.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     <p><span class="doc-section-title">Returns:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1405,11 +1431,11 @@ the earliest observed event time when binning raw timestamps.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1439,7 +1465,7 @@ invalid.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -1450,7 +1476,7 @@ invalid.</p>
 
 
 <h2 id="netbone.list_temporal_weightings" class="doc doc-heading">
-            <code class=" language-python"><span class="n">list_temporal_weightings</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">list_temporal_weightings</span><span class="p">()</span></code>
 
 <a href="#netbone.list_temporal_weightings" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -1468,7 +1494,7 @@ invalid.</p>
 
 
 <h2 id="netbone.describe_temporal_weighting" class="doc doc-heading">
-            <code class=" language-python"><span class="n">describe_temporal_weighting</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">describe_temporal_weighting</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></code>
 
 <a href="#netbone.describe_temporal_weighting" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -1476,6 +1502,8 @@ invalid.</p>
     <div class="doc doc-contents first">
 
         <p>Return JSON-compatible metadata for a temporal weighting.</p>
+<p>The metadata names the formula, the parameters, and the source paper in
+<code>reference</code>, <code>doi</code>, and <code>references</code>, as method metadata does.</p>
 
 
     </div>
@@ -1501,7 +1529,7 @@ invalid.</p>
       <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
       <span>
         <small>Next</small>
-        <strong>Registry discovery</strong>
+        <strong>Registry and helpers</strong>
       </span>
     </a>
   
@@ -1515,8 +1543,16 @@ invalid.</p>
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

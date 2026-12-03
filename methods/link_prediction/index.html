@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/methods/link_prediction/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/methods/link_prediction/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
         <title>Link Prediction - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -88,7 +88,7 @@
     
   
   
-  <div class="docs-layout">
+  <div class="docs-layout docs-layout--outline">
     <aside class="docs-sidebar" data-docs-disclosure>
       <button class="docs-disclosure-button" type="button" aria-expanded="false"
               aria-controls="docs-menu" hidden>
@@ -249,7 +249,7 @@
     <li>
       <a href="../../browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../../browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="../node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="../../reference/registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -606,6 +630,51 @@
     </aside>
 
     
+      <aside class="docs-outline" data-docs-disclosure>
+        <div class="docs-outline-title">On this page</div>
+        <button class="docs-disclosure-button" type="button" aria-expanded="false"
+                aria-controls="docs-outline" hidden>
+          <i class="fa-solid fa-list" aria-hidden="true"></i> <span>On this page</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <nav id="docs-outline" aria-label="On this page">
+          
+  <ul>
+    
+      <li>
+        <a href="#how-it-works">How it works</a>
+        
+      </li>
+    
+      <li>
+        <a href="#parameters">Parameters</a>
+        
+      </li>
+    
+      <li>
+        <a href="#output-columns">Output columns</a>
+        
+      </li>
+    
+      <li>
+        <a href="#cost">Cost</a>
+        
+      </li>
+    
+      <li>
+        <a href="#run-the-method">Run the method</a>
+        
+      </li>
+    
+      <li>
+        <a href="#references">References</a>
+        
+      </li>
+    
+  </ul>
+
+        </nav>
+      </aside>
+    
 
     <main id="docs-content" class="docs-article" tabindex="-1">
       
@@ -619,48 +688,163 @@
         
 
 <h1 id="link-prediction">Link Prediction<a class="headerlink" href="#link-prediction" title="Permanent link">&para;</a></h1>
-<p>Registered name <code>link_prediction</code></p>
-<p>Scores each observed link after temporarily removing it from the working graph.
-Choose <code>similarity="preferential_attachment"</code> for the endpoint degree or
-strength product, <code>"shortest_path"</code> for inverse replacement-path distance, or
-<code>"local_path"</code> for support from paths of length two and three. <code>epsilon=1.0</code>
-sets the contribution of length-three paths in Local Path. Directed support
-uses the source's outgoing and target's incoming topology. Path-based
-similarities follow the arc direction.</p>
-<p>Weights are optional. With <code>weight</code> set, positive weights are required.
-<code>weight_alpha=1.0</code> is the weight exponent. <code>distance_transform="inverse"</code>
-treats weights as strengths and <code>"identity"</code> as distances. For fraction or
-default filtering, explicitly choose <code>direction="higher"</code> for well-supported
-links or <code>"lower"</code> for links with weaker structural support.</p>
-<table>
+<p class="lede">Scores each observed link by how well a link-prediction similarity would have
+predicted it after removing it from the graph.</p>
+<dl class="method-facts">
+<div><dt>Registered name</dt><dd><code>link_prediction</code></dd></div>
+<div><dt>Scores</dt><dd>Edges</dd></div>
+<div><dt>Statistic</dt><dd><code>link_prediction_similarity</code>, higher is stronger</dd></div>
+<div><dt>Directed graphs</dt><dd>Supported</dd></div>
+<div><dt>Weights</dt><dd>Optional, positive</dd></div>
+<div><dt>Suggested filter</dt><dd>10% fraction with explicit direction</dd></div>
+</dl>
+
+<h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
+<p>Each edge <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo>&#x0002C;</mo><mi>v</mi><mo stretchy="false">&#x00029;</mo></mrow></math> is removed from a working copy of the graph and scored
+with one similarity. With weights, each edge uses <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>w</mi><mrow><mi>&#x003B1;</mi></mrow></msup></mrow></math>, where
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math> is <code>weight_alpha</code>; without weights every edge counts 1.</p>
+<div class="table-scroll"><table>
 <thead>
 <tr>
-<th>Target</th>
-<th>Primary statistic</th>
-<th>Preferred direction</th>
-<th>Directed input</th>
-<th>Weight requirement</th>
+<th><code>similarity</code></th>
+<th>Score</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>edge</td>
-<td><code>link_prediction_similarity</code></td>
-<td>higher</td>
-<td>Supported</td>
-<td>Positive when weighted</td>
+<td><code>"preferential_attachment"</code></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>u</mi></msub><mspace width="0.167em" /><msub><mi>s</mi><mi>v</mi></msub></mrow></math>, the product of the endpoint strengths (degrees when unweighted)</td>
+</tr>
+<tr>
+<td><code>"shortest_path"</code></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>d</mi><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo>&#x0002C;</mo><mi>v</mi><mo stretchy="false">&#x00029;</mo></mrow></math>, the inverse length of the best remaining path, or 0 when none is left</td>
+</tr>
+<tr>
+<td><code>"local_path"</code></td>
+<td>the weighted count of two-step paths plus <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003F5;</mi></mrow></math> times the weighted count of three-step paths</td>
 </tr>
 </tbody>
-</table>
+</table></div>
+<p>On a directed graph, preferential attachment uses the source's out-strength
+and the target's in-strength, and path similarities follow the arc direction.
+For fraction or default filtering, choose <code>direction="higher"</code> to keep
+well-supported links or <code>"lower"</code> to keep links with weak structural support.</p>
+<h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>similarity</code></td>
+<td>required</td>
+<td><code>"preferential_attachment"</code>, <code>"shortest_path"</code>, or <code>"local_path"</code>.</td>
+</tr>
+<tr>
+<td><code>epsilon</code></td>
+<td><code>1.0</code></td>
+<td>Weight of three-step paths in <code>"local_path"</code>.</td>
+</tr>
+<tr>
+<td><code>weight</code></td>
+<td><code>"auto"</code></td>
+<td>Edge attribute to read. <code>"auto"</code> uses <code>weight</code> when every edge has it and runs unweighted otherwise; <code>None</code> always runs unweighted. See <a href="../../reference/methods/#how-weights-are-chosen">how weights are chosen</a>.</td>
+</tr>
+<tr>
+<td><code>weight_alpha</code></td>
+<td><code>1.0</code></td>
+<td>Exponent applied to each weight before scoring.</td>
+</tr>
+<tr>
+<td><code>distance_transform</code></td>
+<td><code>"inverse"</code></td>
+<td><code>"inverse"</code> reads larger weights as stronger, closer ties and uses <code>1 / weight</code> as path length. <code>"identity"</code> reads the weight as a length.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="output-columns">Output columns<a class="headerlink" href="#output-columns" title="Permanent link">&para;</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>link_prediction_similarity</code></td>
+<td>The similarity score.</td>
+</tr>
+<tr>
+<td><code>link_prediction_similarity_method</code></td>
+<td>The similarity that produced it.</td>
+</tr>
+<tr>
+<td><code>link_prediction_edge_weight</code></td>
+<td>The weight read from the graph.</td>
+</tr>
+<tr>
+<td><code>link_prediction_edge_effective_weight</code></td>
+<td>The weight after <code>weight_alpha</code>.</td>
+</tr>
+<tr>
+<td><code>link_prediction_source_degree</code>, <code>…_target_degree</code></td>
+<td>Endpoint degrees, for preferential attachment.</td>
+</tr>
+<tr>
+<td><code>link_prediction_source_strength</code>, <code>…_target_strength</code></td>
+<td>Endpoint strengths, for preferential attachment.</td>
+</tr>
+<tr>
+<td><code>link_prediction_shortest_path_length</code></td>
+<td>The remaining path length, for shortest path.</td>
+</tr>
+<tr>
+<td><code>link_prediction_disconnected</code></td>
+<td>Whether no path remained, for shortest path.</td>
+</tr>
+<tr>
+<td><code>link_prediction_paths_length_2</code>, <code>…_3</code></td>
+<td>Path counts, for local path; the <code>weighted_</code> columns hold the weighted sums.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every row also has <code>edge_id</code>, <code>source</code>, and <code>target</code>, plus Netbone's internal
+<code>source_id</code> and <code>target_id</code>.</p>
+<h2 id="cost">Cost<a class="headerlink" href="#cost" title="Permanent link">&para;</a></h2>
+<p>Preferential attachment is linear in the number of edges. Local path grows
+with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mi>u</mi></msub><msub><mi>d</mi><mi>v</mi></msub></mrow></math> per edge, so hubs dominate. Shortest path runs one path
+search per edge, about <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo>&#x0002B;</mo><mi>n</mi><mi>log</mi><mi>n</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math>, and is the slowest choice.</p>
 <h2 id="run-the-method">Run the method<a class="headerlink" href="#run-the-method" title="Permanent link">&para;</a></h2>
 <p>Use the <a href="../../reference/methods/#try-a-method">sample graph</a> or substitute a
 compatible graph of your own.</p>
-<div class="codehilite"><pre><span></span><code><span class="n">candidate</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">pipeline</span><span class="p">()</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">&quot;link_prediction&quot;</span><span class="p">,</span> <span class="n">similarity</span><span class="o">=</span><span class="s2">&quot;local_path&quot;</span><span class="p">)</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">candidate</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">&quot;fraction&quot;</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">&quot;lower&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+<div class="language-python codehilite"><pre><span></span><code><span class="n">pipeline</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">pipeline</span><span class="p">()</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">"link_prediction"</span><span class="p">,</span> <span class="n">similarity</span><span class="o">=</span><span class="s2">"local_path"</span><span class="p">)</span>
+<span class="n">backbone</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">"fraction"</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">backbone</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
 </code></pre></div>
-
-<p><a href="https://doi.org/10.1007/s41109-025-00705-y">Algorithm reference</a></p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<div class="method-references">
+<ul>
+<li>Yassin, A., Cherifi, H., Seba, H., &amp; Togni, O. (2025). High and low similarity backbone extraction using similarity-based link prediction. Applied Network Science, 10(1). <a href="https://doi.org/10.1007/s41109-025-00705-y">doi:10.1007/s41109-025-00705-y</a></li>
+</ul>
+<details class="bibtex">
+<summary>BibTeX</summary>
+<div class="language-bibtex codehilite"><pre><span></span><code><span class="nc">@article</span><span class="p">{</span><span class="nl">yassin2025high</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Yassin, A. and Cherifi, H. and Seba, H. and Togni, O.}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{High and low similarity backbone extraction using similarity-based link prediction}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">journal</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Applied Network Science}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{2025}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">volume</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{10}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">number</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{1}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">doi</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{10.1007/s41109-025-00705-y}</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
+</div>
       
       
         <nav class="docs-pagination" aria-label="Page navigation">
@@ -695,8 +879,16 @@ compatible graph of your own.</p>
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

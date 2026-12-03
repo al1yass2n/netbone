@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/develop/">
-        <link rel="shortcut icon" href="../img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/develop/">
+  <link rel="icon" type="image/svg+xml" href="../assets/netbone-logo.svg">
+
         <title>Develop and publish the documentation - Netbone</title>
         <link href="../css/bootstrap.min.css" rel="stylesheet">
         <link href="../css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -249,7 +249,7 @@
     <li>
       <a href="../browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../methods/lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../methods/planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../methods/glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="../methods/node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="../reference/registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../help/">
@@ -622,6 +646,11 @@
       </li>
     
       <li>
+        <a href="#refresh-the-web-app-screenshots">Refresh the web app screenshots</a>
+        
+      </li>
+    
+      <li>
         <a href="#run-project-checks">Run project checks</a>
         
       </li>
@@ -651,27 +680,23 @@
 <h1 id="develop-and-publish-the-documentation">Develop and publish the documentation<a class="headerlink" href="#develop-and-publish-the-documentation" title="Permanent link">&para;</a></h1>
 <p>Use a checkout of the source repository from its root. Install the extras
 in an active <a href="../start/install/">virtual environment</a>.</p>
-<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev,docs]&quot;</span>
+<div class="language-bash codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev,docs]"</span>
 </code></pre></div>
-
 <h2 id="preview-and-build">Preview and build<a class="headerlink" href="#preview-and-build" title="Permanent link">&para;</a></h2>
 <p>The documentation includes a static build of the <a href="../browser/sample-demo/">web demo</a>.
 From the repository root, build the frontend and generate its fixtures first.
 Use the Python environment above and Node.js 24, which is also used in CI.</p>
-<div class="codehilite"><pre><span></span><code>npm<span class="w"> </span>ci<span class="w"> </span>--prefix<span class="w"> </span>web
+<div class="language-bash codehilite"><pre><span></span><code>npm<span class="w"> </span>ci<span class="w"> </span>--prefix<span class="w"> </span>web
 npm<span class="w"> </span>run<span class="w"> </span>build:demo<span class="w"> </span>--prefix<span class="w"> </span>web
 python<span class="w"> </span>examples/build_sample_demo.py<span class="w"> </span>docs/demo/data
 </code></pre></div>
-
-<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>mkdocs<span class="w"> </span>serve<span class="w"> </span>--strict
+<div class="language-bash codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>mkdocs<span class="w"> </span>serve<span class="w"> </span>--strict
 </code></pre></div>
-
 <p>Open <a href="http://127.0.0.1:8000/">127.0.0.1:8000</a>. MkDocs reloads changes to the
 Markdown and navigation while the server runs. For the same strict build
 used in GitHub Actions, run this command.</p>
-<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>mkdocs<span class="w"> </span>build<span class="w"> </span>--strict
+<div class="language-bash codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>mkdocs<span class="w"> </span>build<span class="w"> </span>--strict
 </code></pre></div>
-
 <p>The build writes to <code>site/</code>. Add pages through <code>mkdocs.yml</code> and link to
 relative Markdown paths in the source. The Python reference uses
 mkdocstrings directives that read signatures and docstrings from <code>src/</code>.
@@ -679,24 +704,38 @@ Update docstrings when the corresponding public contract changes and run
 new examples from an installed environment.</p>
 <p>Open the demo from the homepage. Regenerate its files after changing the
 dataset, supported settings, web interface, or Python result format.</p>
+<h2 id="refresh-the-web-app-screenshots">Refresh the web app screenshots<a class="headerlink" href="#refresh-the-web-app-screenshots" title="Permanent link">&para;</a></h2>
+<p>The browser guides show screenshots of the web app. A script regenerates
+them from the local app and the built demo, so they match the current
+interface. Run it after a visible UI change, once the demo is built.</p>
+<div class="language-bash codehilite"><pre><span></span><code>npm<span class="w"> </span>run<span class="w"> </span>screenshots<span class="w"> </span>--prefix<span class="w"> </span>web
+</code></pre></div>
+<p>It writes PNG files to <code>docs/assets/screens</code>. Set <code>NETBONE_PYTHON</code> to choose
+the Python interpreter, and <code>NETBONE_BROWSER_EXECUTABLE</code> or
+<code>NETBONE_BROWSER_CHANNEL</code> to choose the browser Playwright starts. Review the
+images before committing them.</p>
 <h2 id="run-project-checks">Run project checks<a class="headerlink" href="#run-project-checks" title="Permanent link">&para;</a></h2>
-<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pytest
+<div class="language-bash codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pytest
 python<span class="w"> </span>-m<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>.
 python<span class="w"> </span>-m<span class="w"> </span>ruff<span class="w"> </span>format<span class="w"> </span>--check<span class="w"> </span>.
 python<span class="w"> </span>-m<span class="w"> </span>mypy<span class="w"> </span>src
 python<span class="w"> </span>-m<span class="w"> </span>build
 </code></pre></div>
-
 <p>The <a href="https://github.com/al1yass2n/netbone/tree/HEAD/examples">examples directory</a>
 contains runnable workflows for extraction, comparison, sweeps, temporal
 aggregation, reporting, experiment bundles, and plotting. From the checkout,
 run individual examples with Python, for instance
 <code>python examples/parameter_sweep.py</code>.</p>
 <p>If working on the frontend, CI uses Node.js 24. Use <code>npm ci --prefix web</code> to
-install frontend dependencies and <code>npm run build --prefix web</code> to build the
-packaged assets. Build assets only if working on the UI or preparing a
-package release.</p>
+install frontend dependencies, <code>npm test --prefix web</code> to run the frontend unit
+tests, and <code>npm run build --prefix web</code> to build the packaged assets. Commit the
+rebuilt <code>src/netbone/webapp/static</code> files with any UI change; CI fails when they
+differ from a fresh build.</p>
 <h2 id="publish-the-static-site">Publish the static site<a class="headerlink" href="#publish-the-static-site" title="Permanent link">&para;</a></h2>
+<p>Every push to <code>main</code> publishes the site to GitHub Pages automatically. The
+Documentation workflow builds the demo and the site, and once that build
+passes, it runs <code>mkdocs gh-deploy</code> to update the <code>gh-pages</code> branch. Use the
+manual steps below to publish from a fork or to another host.</p>
 <p>From a clean checkout of the revision to publish, follow the demo and site
 build steps above and review the generated site.
 Deploy the contents of <code>site/</code> to a static host or use GitHub Pages. Set
@@ -707,18 +746,17 @@ building for publication. This sets the canonical URL and the links on the
 repository. Run these commands with credentials that can push to its
 <code>gh-pages</code> branch. Substitute your site's URL when publishing from a fork
 or to a custom domain.</p>
-<div class="codehilite"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NETBONE_DOCS_SITE_URL</span><span class="o">=</span>https://al1yass2n.github.io/netbone/
+<div class="language-bash codehilite"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NETBONE_DOCS_SITE_URL</span><span class="o">=</span>https://al1yass2n.github.io/netbone/
 python<span class="w"> </span>-m<span class="w"> </span>mkdocs<span class="w"> </span>gh-deploy<span class="w"> </span>--strict
 </code></pre></div>
-
 <p>In PowerShell, set the variable with
 <code>$env:NETBONE_DOCS_SITE_URL = "https://al1yass2n.github.io/netbone/"</code>, then
 run the same MkDocs command.</p>
 <p>The command builds the site and pushes the generated files to <code>gh-pages</code>.
 For the first deployment, open <strong>Settings → Pages</strong> in the GitHub repository
 after the branch has been pushed. Select <strong>Deploy from a branch</strong> and set
-the source to <code>gh-pages</code> and <code>/(root)</code>. The CI documentation job verifies
-a build on pushes and pull requests.
+the source to <code>gh-pages</code> and <code>/(root)</code>. The Documentation workflow builds
+the site on every push and pull request.
 <a href="https://www.mkdocs.org/user-guide/deploying-your-docs/#project-pages">GitHub Pages deployment in MkDocs</a></p>
       
       
@@ -746,8 +784,16 @@ a build on pushes and pull requests.
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../js/bootstrap.bundle.min.js"></script>
         <script>

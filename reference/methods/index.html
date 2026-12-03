@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/reference/methods/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/reference/methods/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
         <title>Method catalog - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -249,7 +249,7 @@
     <li>
       <a href="../../browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../../browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../../methods/lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../../methods/planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../../methods/glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="../../methods/node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="../registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -642,6 +666,11 @@
       </li>
     
       <li>
+        <a href="#how-weights-are-chosen">How weights are chosen</a>
+        
+      </li>
+    
+      <li>
         <a href="#try-a-method">Try a method</a>
         
       </li>
@@ -669,32 +698,35 @@ All entries support simple undirected graphs subject to their attribute
 requirements. Directed support is shown below. A node method produces an
 induced subgraph after filtering. The other methods select edges.</p>
 <h2 id="baselines">Baselines<a class="headerlink" href="#baselines" title="Permanent link">&para;</a></h2>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Method</th>
 <th>Weights</th>
 <th>Directed</th>
 <th>Suggested selection</th>
+<th>Source</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="../../methods/edge_weight/">Edge Weight</a></td>
 <td>Finite numeric or unit weights</td>
-<td>No</td>
+<td>Yes</td>
 <td>Threshold or fraction</td>
+<td>Baseline</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="paths-and-neighborhoods">Paths and neighborhoods<a class="headerlink" href="#paths-and-neighborhoods" title="Permanent link">&para;</a></h2>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Method</th>
 <th>Weights</th>
 <th>Directed</th>
 <th>Suggested selection</th>
+<th>Source</th>
 </tr>
 </thead>
 <tbody>
@@ -703,41 +735,47 @@ induced subgraph after filtering. The other methods select edges.</p>
 <td>Positive when weighted</td>
 <td>No</td>
 <td>10% fraction</td>
+<td><a href="https://doi.org/10.1073/pnas.122653799">Girvan &amp; Newman 2002</a></td>
 </tr>
 <tr>
 <td><a href="../../methods/link_salience/">Link Salience</a></td>
 <td>Positive or unit weights</td>
 <td>Yes</td>
 <td>Score ≥ 0.5</td>
+<td><a href="https://doi.org/10.1038/ncomms1847">Grady et al. 2012</a></td>
 </tr>
 <tr>
 <td><a href="../../methods/link_prediction/">Link Prediction</a></td>
 <td>Positive when weighted</td>
 <td>Yes</td>
 <td>10% fraction with explicit direction</td>
+<td><a href="https://doi.org/10.1007/s41109-025-00705-y">Yassin et al. 2025</a></td>
 </tr>
 <tr>
 <td><a href="../../methods/link_prediction_iforest/">Link Prediction Isolation Forest</a></td>
 <td>Positive when weighted</td>
 <td>Yes</td>
 <td>10% fraction</td>
+<td><a href="https://doi.org/10.1007/978-3-031-92898-7_13">Yassin et al. 2025</a></td>
 </tr>
 <tr>
 <td><a href="../../methods/gspar/">GSPAR</a></td>
 <td>Weights ignored</td>
 <td>No</td>
 <td>10% fraction</td>
+<td><a href="https://doi.org/10.1145/1989323.1989399">Satuluri et al. 2011</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="statistical-methods">Statistical methods<a class="headerlink" href="#statistical-methods" title="Permanent link">&para;</a></h2>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Method</th>
 <th>Weights</th>
 <th>Directed</th>
 <th>Suggested selection</th>
+<th>Source</th>
 </tr>
 </thead>
 <tbody>
@@ -746,41 +784,47 @@ induced subgraph after filtering. The other methods select edges.</p>
 <td>Positive</td>
 <td>Yes</td>
 <td>Significance</td>
+<td><a href="https://doi.org/10.1073/pnas.0808904106">Serrano et al. 2009</a></td>
 </tr>
 <tr>
 <td><a href="../../methods/lans/">Locally Adaptive Network Sparsification</a></td>
 <td>Positive</td>
 <td>Yes</td>
 <td>Significance</td>
+<td><a href="https://doi.org/10.1371/journal.pone.0016431">Foti et al. 2011</a></td>
 </tr>
 <tr>
 <td><a href="../../methods/marginal_likelihood/">Marginal Likelihood</a></td>
 <td>Positive integer counts</td>
 <td>No</td>
 <td>Significance</td>
+<td><a href="https://doi.org/10.1103/PhysRevE.93.012304">Dianati 2016</a></td>
 </tr>
 <tr>
 <td><a href="../../methods/noise_corrected/">Noise Corrected</a></td>
 <td>Positive integer counts</td>
 <td>Yes</td>
 <td>Score &gt; 1.64</td>
+<td><a href="https://doi.org/10.1109/ICDE.2017.100">Coscia &amp; Neffke 2017</a></td>
 </tr>
 <tr>
 <td><a href="../../methods/glanb/">Globally and Locally Adaptive Network Backbone</a></td>
 <td>Positive when weighted</td>
 <td>No</td>
 <td>Significance</td>
+<td><a href="https://doi.org/10.1371/journal.pone.0100428">Zhang et al. 2014</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="structural-selections">Structural selections<a class="headerlink" href="#structural-selections" title="Permanent link">&para;</a></h2>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Method</th>
 <th>Weights</th>
 <th>Directed</th>
 <th>Suggested selection</th>
+<th>Source</th>
 </tr>
 </thead>
 <tbody>
@@ -789,47 +833,54 @@ induced subgraph after filtering. The other methods select edges.</p>
 <td>Finite numeric or unit weights</td>
 <td>No</td>
 <td>Selection flag = 1</td>
+<td><a href="https://doi.org/10.1090/S0002-9939-1956-0078686-7">Kruskal 1956</a></td>
 </tr>
 <tr>
 <td><a href="../../methods/primary_linkage/">Primary Linkage</a></td>
 <td>Finite numeric</td>
 <td>No</td>
 <td>Selection flag = 1</td>
+<td><a href="https://doi.org/10.1111/j.1435-5597.1961.tb01769.x">Nystuen &amp; Dacey 1961</a></td>
 </tr>
 <tr>
 <td><a href="../../methods/multiple_linkage/">Multiple Linkage</a></td>
 <td>Non-negative</td>
 <td>No</td>
 <td>Selection flag = 1</td>
+<td><a href="https://doi.org/10.1080/00343400701281808">Van Nuffel 2007</a></td>
 </tr>
 <tr>
 <td><a href="../../methods/planar_maximally_filtered_graph/">Planar Maximally Filtered Graph</a></td>
 <td>Finite numeric or unit weights</td>
 <td>No</td>
 <td>Selection flag = 1</td>
+<td><a href="https://doi.org/10.1073/pnas.0500298102">Tumminello et al. 2005</a></td>
 </tr>
 <tr>
 <td><a href="../../methods/h_backbone/">H-Backbone</a></td>
 <td>Positive</td>
 <td>No</td>
 <td>Selection flag = 1</td>
+<td><a href="https://doi.org/10.1038/s41598-018-32430-1">Zhang et al. 2018</a></td>
 </tr>
 <tr>
 <td><a href="../../methods/doubly_stochastic/">Doubly Stochastic</a></td>
 <td>Positive</td>
 <td>No</td>
 <td>Connected-selection flag = 1</td>
+<td><a href="https://doi.org/10.1073/pnas.0904725106">Slater 2009</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="node-measures">Node measures<a class="headerlink" href="#node-measures" title="Permanent link">&para;</a></h2>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Method</th>
 <th>Weights</th>
 <th>Directed</th>
 <th>Suggested selection</th>
+<th>Source</th>
 </tr>
 </thead>
 <tbody>
@@ -838,21 +889,44 @@ induced subgraph after filtering. The other methods select edges.</p>
 <td>Weights ignored</td>
 <td>No</td>
 <td>10% fraction</td>
+<td><a href="https://doi.org/10.1016/0378-8733(78)90021-7">Freeman 1978</a></td>
 </tr>
 <tr>
 <td><a href="../../methods/node_strength/">Node Strength</a></td>
 <td>Finite numeric</td>
-<td>No</td>
+<td>Yes</td>
 <td>10% fraction</td>
+<td><a href="https://doi.org/10.1073/pnas.0400087101">Barrat et al. 2004</a></td>
 </tr>
 <tr>
 <td><a href="../../methods/node_betweenness/">Node Betweenness</a></td>
 <td>Positive when weighted</td>
 <td>No</td>
 <td>10% fraction</td>
+<td><a href="https://doi.org/10.2307/3033543">Freeman 1977</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
+<h2 id="how-weights-are-chosen">How weights are chosen<a class="headerlink" href="#how-weights-are-chosen" title="Permanent link">&para;</a></h2>
+<p>Every method that can read weights defaults to <code>weight="auto"</code>:</p>
+<ul>
+<li>If every edge has a <code>weight</code> attribute, the method uses it.</li>
+<li>If no edge has one, methods that can run unweighted use hop counts or equal
+  weights, and methods that need weights raise an error that says so.</li>
+<li>If only some edges have it, the method raises an error instead of guessing.
+  Fill in the missing values, pass <code>weight=None</code>, or name an attribute.</li>
+</ul>
+<p>Pass <code>weight=None</code> to ignore weights, or <code>weight="duration"</code> to use another
+attribute. The resolved value is recorded in <code>result.parameters["weight"]</code>, so
+saved results show what was used. When auto picks weights for a shortest-path
+method, a warning reminds you that <code>distance_transform="inverse"</code> reads larger
+weights as stronger, closer ties. Pass <code>distance_transform="identity"</code> if
+larger weights mean longer or costlier links. <code>nb.describe_method(name)</code> reports
+<code>weight_mode</code> as <code>"required"</code>, <code>"optional"</code>, or <code>"ignored"</code>. Methods that
+ignore weights, such as GSPAR and Node Degree, still accept <code>weight=None</code> and
+<code>weight="auto"</code>, so one loop can pass the same weight to every method. Naming
+an attribute there records a warning in <code>result.warnings</code> that it has no
+effect.</p>
 <p>The 10% defaults use <a href="../../filters/fraction/">fraction filtering</a>, which
 can retain more when scores tie. Significance defaults use alpha 0.05 with
 correction set to <code>"none"</code>. Check the individual method page before choosing
@@ -860,15 +934,14 @@ a cutoff or reporting a statistical claim.</p>
 <h2 id="try-a-method">Try a method<a class="headerlink" href="#try-a-method" title="Permanent link">&para;</a></h2>
 <p>The reference examples use this simple weighted graph. Run this block first,
 then run the block on a method page.</p>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+<div class="language-python codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">netbone</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nb</span>
 
 <span class="n">graph</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">Graph</span><span class="p">()</span>
 <span class="n">graph</span><span class="o">.</span><span class="n">add_weighted_edges_from</span><span class="p">(</span>
-    <span class="p">[(</span><span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="s2">&quot;B&quot;</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="s2">&quot;C&quot;</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;B&quot;</span><span class="p">,</span> <span class="s2">&quot;C&quot;</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;C&quot;</span><span class="p">,</span> <span class="s2">&quot;D&quot;</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span>
+    <span class="p">[(</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="s2">"C"</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span>
 <span class="p">)</span>
 </code></pre></div>
-
 <p>Use <code>nb.list_methods()</code> to list registered names and
 <code>nb.describe_method(name)</code> to inspect metadata in Python.</p>
       
@@ -880,7 +953,7 @@ then run the block on a method page.</p>
       <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
       <span>
         <small>Previous</small>
-        <strong>Compare and sweep</strong>
+        <strong>Compare, sweep, and export in the browser</strong>
       </span>
     </a>
   
@@ -905,8 +978,16 @@ then run the block on a method page.</p>
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

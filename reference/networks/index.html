@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/reference/networks/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/reference/networks/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
         <title>Networks and loaders - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -249,7 +249,7 @@
     <li>
       <a href="../../browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../../browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../../methods/lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../../methods/planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../../methods/glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="../../methods/node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="../registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -755,7 +779,7 @@ ids.</p>
 
 
 <h3 id="netbone.Network.directed" class="doc doc-heading">
-            <code class=" language-python"><span class="n">directed</span></code>
+            <code class="codehilite language-python"><span class="n">directed</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-property"><code>property</code></small>
@@ -777,7 +801,7 @@ ids.</p>
 
 
 <h3 id="netbone.Network.edge_count" class="doc doc-heading">
-            <code class=" language-python"><span class="n">edge_count</span></code>
+            <code class="codehilite language-python"><span class="n">edge_count</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-property"><code>property</code></small>
@@ -799,7 +823,7 @@ ids.</p>
 
 
 <h3 id="netbone.Network.multigraph" class="doc doc-heading">
-            <code class=" language-python"><span class="n">multigraph</span></code>
+            <code class="codehilite language-python"><span class="n">multigraph</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-property"><code>property</code></small>
@@ -821,7 +845,7 @@ ids.</p>
 
 
 <h3 id="netbone.Network.node_count" class="doc doc-heading">
-            <code class=" language-python"><span class="n">node_count</span></code>
+            <code class="codehilite language-python"><span class="n">node_count</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-property"><code>property</code></small>
@@ -843,7 +867,7 @@ ids.</p>
 
 
 <h3 id="netbone.Network.weighted" class="doc doc-heading">
-            <code class=" language-python"><span class="n">weighted</span></code>
+            <code class="codehilite language-python"><span class="n">weighted</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-property"><code>property</code></small>
@@ -867,7 +891,7 @@ ids.</p>
 
 
 <h3 id="netbone.Network.summary" class="doc doc-heading">
-            <code class=" language-python"><span class="n">summary</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">summary</span><span class="p">()</span></code>
 
 <a href="#netbone.Network.summary" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -885,7 +909,7 @@ ids.</p>
 
 
 <h3 id="netbone.Network.to_dict" class="doc doc-heading">
-            <code class=" language-python"><span class="n">to_dict</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">to_dict</span><span class="p">()</span></code>
 
 <a href="#netbone.Network.to_dict" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -903,7 +927,7 @@ ids.</p>
 
 
 <h3 id="netbone.Network.to_original_graph" class="doc doc-heading">
-            <code class=" language-python"><span class="n">to_original_graph</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">node_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">edge_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">drop_isolates</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">to_original_graph</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">node_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">edge_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">drop_isolates</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
 
 <a href="#netbone.Network.to_original_graph" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -914,7 +938,7 @@ ids.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -977,11 +1001,11 @@ edges.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1000,7 +1024,7 @@ edges.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -1019,7 +1043,7 @@ edges.</p>
 
 
 <h2 id="netbone.from_graph" class="doc doc-heading">
-            <code class=" language-python"><span class="n">from_graph</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">from_graph</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 <a href="#netbone.from_graph" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -1030,7 +1054,7 @@ edges.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -1073,11 +1097,11 @@ edges.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1106,7 +1130,7 @@ edges.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -1117,7 +1141,7 @@ edges.</p>
 
 
 <h2 id="netbone.from_edgelist" class="doc doc-heading">
-            <code class=" language-python"><span class="n">from_edgelist</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s1">&#39;source&#39;</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s1">&#39;target&#39;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s1">&#39;weight&#39;</span><span class="p">,</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">&#39;,&#39;</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">from_edgelist</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s1">'source'</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s1">'target'</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s1">'weight'</span><span class="p">,</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">','</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
 
 <a href="#netbone.from_edgelist" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -1128,7 +1152,7 @@ edges.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -1212,7 +1236,9 @@ values are stored on edges as the canonical <code>weight</code> attribute.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Field delimiter, defaulting to comma.</p>
+                <p>Field delimiter, defaulting to comma. Pass <code>" "</code> for files
+whose columns are separated by spaces or tabs; any run of them
+counts as one separator, and quoted values may contain spaces.</p>
               </div>
             </td>
             <td>
@@ -1253,11 +1279,11 @@ false, reversed rows are duplicate undirected edges.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1272,12 +1298,12 @@ false, reversed rows are duplicate undirected edges.</p>
             <td>
               <div class="doc-md-description">
                 <p>If required columns are missing, ids are missing, edge
-weights are invalid, or duplicate simple-graph edges are present.</p>
+weights are invalid, an edge is repeated, or the file has no rows.</p>
               </div>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -1288,7 +1314,7 @@ weights are invalid, or duplicate simple-graph edges are present.</p>
 
 
 <h2 id="netbone.from_graphml" class="doc doc-heading">
-            <code class=" language-python"><span class="n">from_graphml</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">from_graphml</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 <a href="#netbone.from_graphml" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -1299,7 +1325,7 @@ weights are invalid, or duplicate simple-graph edges are present.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -1342,11 +1368,11 @@ weights are invalid, or duplicate simple-graph edges are present.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1376,7 +1402,7 @@ release.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -1387,7 +1413,7 @@ release.</p>
 
 
 <h2 id="netbone.to_undirected" class="doc doc-heading">
-            <code class=" language-python"><span class="n">to_undirected</span><span class="p">(</span><span class="n">graph_or_network</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">reciprocal_merge</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">to_undirected</span><span class="p">(</span><span class="n">graph_or_network</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s1">'auto'</span><span class="p">,</span> <span class="n">reciprocal_merge</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 <a href="#netbone.to_undirected" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -1403,7 +1429,7 @@ projected edge.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -1443,12 +1469,16 @@ projected edge.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Edge attribute to combine on reciprocal arcs, or <code>None</code> for
-an unweighted projection.</p>
+                <p>Edge attribute to combine on reciprocal arcs. The default
+<code>"auto"</code> follows the scoring rule: it uses <code>weight</code> when every
+arc has it, projects unweighted when no arc has it, and raises when
+only some arcs have it. <code>None</code> projects an unweighted network and
+removes the <code>weight</code> attribute from every edge, so the result is
+never partially weighted.</p>
               </div>
             </td>
             <td>
-                <em>required</em>
+                  <code>&#39;auto&#39;</code>
             </td>
           </tr>
           <tr class="doc-section-item">
@@ -1461,20 +1491,21 @@ an unweighted projection.</p>
             <td>
               <div class="doc-md-description">
                 <p>Rule used for the selected weight on reciprocal arcs:
-<code>"sum"</code>, <code>"mean"</code>, <code>"max"</code>, or <code>"min"</code>. Must be <code>None</code>
-when <code>weight</code> is <code>None</code>.</p>
+<code>"sum"</code>, <code>"mean"</code>, <code>"max"</code>, or <code>"min"</code>. Defaults to
+<code>"sum"</code> when a weight is used. Must be <code>None</code> for an unweighted
+projection.</p>
               </div>
             </td>
             <td>
-                <em>required</em>
+                  <code>None</code>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1488,13 +1519,13 @@ when <code>weight</code> is <code>None</code>.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>If the input is undirected or the merge rule is
-unsupported.</p>
+                <p>If the input is undirected, weights are only partly
+present, or the merge rule is unsupported.</p>
               </div>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -1534,8 +1565,16 @@ unsupported.</p>
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/python/inputs/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/python/inputs/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
         <title>Prepare network inputs - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -249,7 +249,7 @@
     <li>
       <a href="../../browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../../browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../../methods/lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../../methods/planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../../methods/glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="../../methods/node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="../../reference/registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -650,7 +674,7 @@ internal integer identifiers link graph elements to statistics rows. Use
 node labels and input attributes. The input graph stays available as
 <code>result.original_graph</code>.</p>
 <h2 id="choose-a-loader">Choose a loader<a class="headerlink" href="#choose-a-loader" title="Permanent link">&para;</a></h2>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Input</th>
@@ -660,9 +684,9 @@ node labels and input attributes. The input graph stays available as
 </thead>
 <tbody>
 <tr>
-<td>CSV or TSV edge list</td>
+<td>CSV, TSV, or space-separated edge list</td>
 <td><code>nb.from_edgelist(path)</code></td>
-<td>Selected weight column becomes <code>weight</code>. Set <code>weight=None</code> for files without a weight column and <code>delimiter="\t"</code> for TSV.</td>
+<td>Selected weight column becomes <code>weight</code>. Set <code>weight=None</code> for files without a weight column, <code>delimiter="\t"</code> for TSV, and <code>delimiter=" "</code> for columns separated by spaces.</td>
 </tr>
 <tr>
 <td>GraphML</td>
@@ -680,31 +704,45 @@ node labels and input attributes. The input graph stays available as
 <td><a href="../temporal/">Aggregate events into a weighted graph</a> before running a pipeline.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>By default, static edge lists expect <code>source</code>, <code>target</code>, and <code>weight</code> columns.
-Pass their actual names as keyword arguments. A static file needs one row per
-edge. With <code>directed=False</code>, reverse rows belong to the same undirected edge and
-are rejected as duplicates. CSV input infers column types through pandas, so use
-string labels with a prefix if leading zeros are meaningful. GraphML or a
-NetworkX graph can represent isolated nodes explicitly.</p>
+Pass their actual names as keyword arguments. Files must be UTF-8 text; in
+Excel, save as <strong>CSV UTF-8</strong>. A static file needs one row per edge, and a file
+with a header but no rows is rejected. With <code>directed=False</code>, reverse rows
+belong to the same undirected edge, so a <code>b,a</code> row after <code>a,b</code> is rejected with
+both row numbers and a hint to pass <code>directed=True</code>. Merge rows that really
+repeat an edge before loading, for example by summing their weights.</p>
+<p>Node ids are read as written: a column of plain integers such as <code>1, 2, 10</code>
+becomes Python ints, and anything else, including <code>007</code>, <code>NA</code>, or <code>None</code>, stays
+a string label. Spaces after the delimiter are ignored, and so is a trailing
+delimiter at the end of each row. With <code>delimiter=" "</code>, any run of spaces or
+tabs separates two values, so aligned columns load as they look. Put a label
+that contains a space in double quotes, as in <code>"New York"</code>. A row with more non-empty values than the
+header has columns is rejected with its row number, because its columns would
+not line up. Weights must be finite numbers (<code>true</code> and <code>false</code> are rejected),
+and a self-loop row is rejected with its row number. GraphML or a NetworkX
+graph can represent isolated nodes explicitly.</p>
 <h2 id="preserve-or-project-directed-links">Preserve or project directed links<a class="headerlink" href="#preserve-or-project-directed-links" title="Permanent link">&para;</a></h2>
 <p>Use <code>directed=True</code> for a CSV containing source-to-target arcs. A directed
 file can contain both <code>A → B</code> and <code>B → A</code>. Check the
 <a href="../../reference/methods/">method catalog</a> for directed support. If orientation
 can be discarded for your question, project explicitly and record the merge
 rule for reciprocal weights.</p>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+<div class="language-python codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">netbone</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nb</span>
 
 <span class="n">flows</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">DiGraph</span><span class="p">()</span>
-<span class="n">flows</span><span class="o">.</span><span class="n">add_weighted_edges_from</span><span class="p">([(</span><span class="s2">&quot;north&quot;</span><span class="p">,</span> <span class="s2">&quot;south&quot;</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;south&quot;</span><span class="p">,</span> <span class="s2">&quot;north&quot;</span><span class="p">,</span> <span class="mi">3</span><span class="p">)])</span>
-<span class="n">projected</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">to_undirected</span><span class="p">(</span><span class="n">flows</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">&quot;weight&quot;</span><span class="p">,</span> <span class="n">reciprocal_merge</span><span class="o">=</span><span class="s2">&quot;sum&quot;</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">projected</span><span class="o">.</span><span class="n">to_original_graph</span><span class="p">()[</span><span class="s2">&quot;north&quot;</span><span class="p">][</span><span class="s2">&quot;south&quot;</span><span class="p">][</span><span class="s2">&quot;weight&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">7</span>
+<span class="n">flows</span><span class="o">.</span><span class="n">add_weighted_edges_from</span><span class="p">([(</span><span class="s2">"north"</span><span class="p">,</span> <span class="s2">"south"</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="s2">"south"</span><span class="p">,</span> <span class="s2">"north"</span><span class="p">,</span> <span class="mi">3</span><span class="p">)])</span>
+<span class="n">projected</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">to_undirected</span><span class="p">(</span><span class="n">flows</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">projected</span><span class="o">.</span><span class="n">to_original_graph</span><span class="p">()[</span><span class="s2">"north"</span><span class="p">][</span><span class="s2">"south"</span><span class="p">][</span><span class="s2">"weight"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">7</span>
 </code></pre></div>
-
-<p>The merge choices are <code>sum</code>, <code>mean</code>, <code>max</code>, and <code>min</code>. Use
-<code>weight=None, reciprocal_merge=None</code> for unweighted projection. Reciprocal
-attribute conflicts are recorded as directional provenance.</p>
+<p>The default <code>weight="auto"</code> follows the same rule as scoring: weights are
+merged when every arc has a <code>weight</code>, the projection is unweighted when none
+do, and an error names the count when only some do. Choose the merge with
+<code>reciprocal_merge</code>: <code>sum</code> (default), <code>mean</code>, <code>max</code>, or <code>min</code>. Pass
+<code>weight=None</code> for an unweighted projection; it removes <code>weight</code> from every
+edge, so the result is never partially weighted. Other reciprocal attribute
+conflicts are recorded as directional provenance.</p>
 <p>Parallel edges are unsupported. Most methods reject self-loops, so check
 compatibility before scoring data with loops. The
 <a href="../../reference/networks/">input API reference</a> contains the loader signatures.</p>
@@ -742,8 +780,16 @@ compatibility before scoring data with loops. The
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

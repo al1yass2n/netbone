@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/browser/first-session/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/browser/first-session/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
         <title>Extract a backbone in the browser - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -249,7 +249,7 @@
     <li>
       <a href="../import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../../methods/lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../../methods/planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../../methods/glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="../../methods/node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="../../reference/registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -629,20 +653,34 @@ try extraction and export without preparing a file.</p>
 <li>If <strong>Review network settings</strong> opens, confirm that <code>source</code> and <code>target</code>
    are the endpoints and <code>weight</code> contains connection strengths. Choose
    <strong>Use this mapping</strong>.</li>
-<li>Select <strong>Choose method</strong> if the method picker is closed, then choose
+<li>
+<p>Select <strong>Choose method</strong> if the method picker is closed, then choose
    <strong>Edge Weight</strong>. If <strong>Compute scores</strong> is available, select it to
-   finish scoring.</li>
-<li>In <strong>Choose a filter</strong>, select <strong>Keep a fraction</strong>. Set <strong>Retained
-   fraction</strong> to 0.5. With these distinct weights, the two strongest links
-   are retained.</li>
-<li>Check <strong>Network preview</strong>. Teal edges belong to the backbone and gray edges
+   finish scoring.</p>
+<p><a class="docs-shot-link" href="../../assets/screens/app-choose-method.png" title="Open the full-size screenshot"><img alt="The Choose a scoring method dialog listing Disparity, Doubly Stochastic, Edge Betweenness, and Edge Weight" class="docs-shot" loading="lazy" src="../../assets/screens/app-choose-method.png" /></a></p>
+</li>
+<li>
+<p>Under <strong>Filter</strong>, the filter recommended for the method is already
+   selected. Switch to <strong>Keep a fraction</strong> and set <strong>Retained fraction</strong> to
+   50%. With these distinct weights, the two strongest links are retained.</p>
+</li>
+<li>
+<p>Check <strong>Network preview</strong>. Teal edges belong to the backbone and gray edges
    were left out. <strong>Backbone edges</strong> counts retained links. Node coverage
    counts nodes incident to those links, which can differ from the number of
-   output nodes when the result retains isolates.</li>
-<li>Open <strong>Inspect &amp; export</strong>. In <strong>Inspect</strong>, review the method statistics
-   and open <strong>View run settings</strong> to download the pipeline JSON.</li>
-<li>Switch to <strong>Export</strong> for a GraphML or GEXF download. <strong>Backbone only</strong> is
-   selected by default. Choose <strong>Download ZIP</strong> for the full experiment.</li>
+   output nodes when the result retains isolates.</p>
+<p><a class="docs-shot-link" href="../../assets/screens/app-backbone-preview.png" title="Open the full-size screenshot"><img alt="The analysis view with Edge Weight, a retained fraction of 50%, and a preview that keeps 2 of the 4 edges" class="docs-shot" loading="lazy" src="../../assets/screens/app-backbone-preview.png" /></a></p>
+</li>
+<li>
+<p>Open <strong>Inspect &amp; export</strong> to review the method statistics. <strong>Run
+   settings</strong> lists the method and filter settings in plain words.</p>
+<p><a class="docs-shot-link" href="../../assets/screens/app-inspect.png" title="Open the full-size screenshot"><img alt="The Inspect &amp; export dialog listing each edge with its weight, score, and whether it was kept" class="docs-shot" loading="lazy" src="../../assets/screens/app-inspect.png" /></a></p>
+</li>
+<li>
+<p>Open <strong>Download</strong> to save the statistics as CSV, the backbone or the full
+   network with scores as GraphML or GEXF, the settings as JSON, or the full
+   experiment as a ZIP.</p>
+</li>
 </ol>
 <p>Use <strong>Copy BibTeX</strong> in the app footer to copy the Netbone citation.</p>
 <p>Use <strong>Save this backbone</strong> to add the result to the current comparison list.
@@ -668,7 +706,7 @@ To see how retention sensitivity affects the result, continue with
       <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
       <span>
         <small>Next</small>
-        <strong>Import a network</strong>
+        <strong>Import a network in the browser</strong>
       </span>
     </a>
   
@@ -682,8 +720,16 @@ To see how retention sensitivity affects the result, continue with
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

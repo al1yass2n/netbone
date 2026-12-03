@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/reference/registry/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
-        <title>Registry discovery - Netbone</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/reference/registry/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
+        <title>Registry and helpers - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
         <link href="../../css/brands.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -249,7 +249,7 @@
     <li>
       <a href="../../browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../../browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../../methods/lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../../methods/planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../../methods/glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="../../methods/node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="./" aria-current="page">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -633,6 +657,11 @@
     
       <li>
         <a href="#netbone.describe_filter">describe_filter</a>
+        
+      </li>
+    
+      <li>
+        <a href="#method-references">Method references</a>
         
       </li>
     
@@ -703,7 +732,7 @@
       
         
 
-<h1 id="registry-discovery-and-lower-level-helpers">Registry discovery and lower-level helpers<a class="headerlink" href="#registry-discovery-and-lower-level-helpers" title="Permanent link">&para;</a></h1>
+<h1 id="registry-and-helpers">Registry and helpers<a class="headerlink" href="#registry-and-helpers" title="Permanent link">&para;</a></h1>
 <p>Use the top-level registry functions to discover available methods and filters
 and inspect their metadata. For direct calls, the helpers shown below operate
 on normalized networks or computed method results. Most workflows can use
@@ -714,7 +743,7 @@ on normalized networks or computed method results. Most workflows can use
 
 
 <h2 id="netbone.list_methods" class="doc doc-heading">
-            <code class=" language-python"><span class="n">list_methods</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">list_methods</span><span class="p">()</span></code>
 
 <a href="#netbone.list_methods" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -732,7 +761,7 @@ on normalized networks or computed method results. Most workflows can use
 
 
 <h2 id="netbone.describe_method" class="doc doc-heading">
-            <code class=" language-python"><span class="n">describe_method</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">describe_method</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></code>
 
 <a href="#netbone.describe_method" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -750,7 +779,7 @@ on normalized networks or computed method results. Most workflows can use
 
 
 <h2 id="netbone.list_filters" class="doc doc-heading">
-            <code class=" language-python"><span class="n">list_filters</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">list_filters</span><span class="p">()</span></code>
 
 <a href="#netbone.list_filters" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -768,7 +797,7 @@ on normalized networks or computed method results. Most workflows can use
 
 
 <h2 id="netbone.describe_filter" class="doc doc-heading">
-            <code class=" language-python"><span class="n">describe_filter</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">describe_filter</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></code>
 
 <a href="#netbone.describe_filter" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -780,14 +809,30 @@ on normalized networks or computed method results. Most workflows can use
 
     </div>
 
-</div><h2 id="scorers-exported-by-netbonemethods">Scorers exported by netbone.methods<a class="headerlink" href="#scorers-exported-by-netbonemethods" title="Permanent link">&para;</a></h2>
+</div><h2 id="method-references">Method references<a class="headerlink" href="#method-references" title="Permanent link">&para;</a></h2>
+<p><code>describe_method(name)</code> names the papers behind each method. <code>reference</code> and
+<code>doi</code> describe the paper that defines the method, and <code>references</code> lists every
+paper with its <code>citation</code>, <code>doi</code>, <code>url</code>, and <code>bibtex</code>. A
+<a href="../measurement/">report</a> copies the list into its method section. Edge Weight
+is a baseline, so its list is empty and <code>reference_note</code> explains why.
+<code>describe_temporal_weighting(name)</code> returns the same keys for the
+<a href="../../python/temporal/#references">temporal weightings</a>.</p>
+<div class="language-python codehilite"><pre><span></span><code><span class="k">for</span> <span class="n">paper</span> <span class="ow">in</span> <span class="n">nb</span><span class="o">.</span><span class="n">describe_method</span><span class="p">(</span><span class="s2">"node_betweenness"</span><span class="p">)[</span><span class="s2">"references"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">paper</span><span class="p">[</span><span class="s2">"citation"</span><span class="p">],</span> <span class="n">paper</span><span class="p">[</span><span class="s2">"url"</span><span class="p">])</span>
+</code></pre></div>
+<h2 id="scorers-exported-by-netbonemethods">Scorers exported by netbone.methods<a class="headerlink" href="#scorers-exported-by-netbonemethods" title="Permanent link">&para;</a></h2>
+<p><a href="../pipelines/"><code>nb.score(graph, name, **parameters)</code></a> runs any of the 20
+registered methods, checks its parameters, and resolves <code>weight="auto"</code>, so
+use it as the entry point. <code>netbone.methods</code> also exports four scorers for
+direct calls on a normalized <code>Network</code>. They skip the weight resolution, so
+pass <code>weight</code> explicitly.</p>
 
 
 <div class="doc doc-object doc-function">
 
 
 <h2 id="netbone.methods.compute_disparity" class="doc doc-heading">
-            <code class=" language-python"><span class="n">compute_disparity</span><span class="p">(</span><span class="n">network</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s1">&#39;weight&#39;</span><span class="p">,</span> <span class="n">pvalue_aggregation</span><span class="o">=</span><span class="s1">&#39;min&#39;</span><span class="p">,</span> <span class="n">leaf_policy</span><span class="o">=</span><span class="s1">&#39;ignore&#39;</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">compute_disparity</span><span class="p">(</span><span class="n">network</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s1">'weight'</span><span class="p">,</span> <span class="n">pvalue_aggregation</span><span class="o">=</span><span class="s1">'min'</span><span class="p">,</span> <span class="n">leaf_policy</span><span class="o">=</span><span class="s1">'zero'</span><span class="p">)</span></code>
 
 <a href="#netbone.methods.compute_disparity" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -804,7 +849,7 @@ target value uses its incoming distribution.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -860,8 +905,11 @@ target value uses its incoming distribution.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>How to combine endpoint p-values: <code>min</code>, <code>max</code>, or
-<code>average</code>.</p>
+                <p>How to combine endpoint p-values. <code>min</code> keeps an
+edge that is significant for at least one endpoint, <code>max</code> requires
+both, and <code>average</code> takes their mean. On directed graphs, <code>out</code>
+uses only the source's outgoing test (important for the sender) and
+<code>in</code> only the target's incoming test (important for the receiver).</p>
               </div>
             </td>
             <td>
@@ -877,22 +925,21 @@ target value uses its incoming distribution.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>How degree-one endpoints contribute: <code>ignore</code> ignores
-them during aggregation when another endpoint is available, while
-<code>zero</code> uses the previous behavior where leaf endpoint p-values are
-<code>0.0</code>.</p>
+                <p>How degree-one endpoints contribute. <code>zero</code> (default)
+gives a leaf endpoint p-value <code>0.0</code>, while <code>ignore</code> leaves it out
+of the aggregation when the other endpoint is available.</p>
               </div>
             </td>
             <td>
-                  <code>&#39;ignore&#39;</code>
+                  <code>&#39;zero&#39;</code>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -922,7 +969,7 @@ non-finite, zero, or negative.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -933,7 +980,7 @@ non-finite, zero, or negative.</p>
 
 
 <h2 id="netbone.methods.compute_edge_weight" class="doc doc-heading">
-            <code class=" language-python"><span class="n">compute_edge_weight</span><span class="p">(</span><span class="n">network</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">compute_edge_weight</span><span class="p">(</span><span class="n">network</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 <a href="#netbone.methods.compute_edge_weight" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -944,7 +991,7 @@ non-finite, zero, or negative.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -993,11 +1040,11 @@ edge receives score <code>1.0</code>.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1017,7 +1064,7 @@ finite numeric.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -1028,7 +1075,7 @@ finite numeric.</p>
 
 
 <h2 id="netbone.methods.compute_lans" class="doc doc-heading">
-            <code class=" language-python"><span class="n">compute_lans</span><span class="p">(</span><span class="n">network</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s1">&#39;weight&#39;</span><span class="p">,</span> <span class="n">pvalue_aggregation</span><span class="o">=</span><span class="s1">&#39;min&#39;</span><span class="p">,</span> <span class="n">leaf_policy</span><span class="o">=</span><span class="s1">&#39;zero&#39;</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">compute_lans</span><span class="p">(</span><span class="n">network</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s1">'weight'</span><span class="p">,</span> <span class="n">pvalue_aggregation</span><span class="o">=</span><span class="s1">'min'</span><span class="p">,</span> <span class="n">leaf_policy</span><span class="o">=</span><span class="s1">'zero'</span><span class="p">)</span></code>
 
 <a href="#netbone.methods.compute_lans" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -1036,14 +1083,14 @@ finite numeric.</p>
     <div class="doc doc-contents first">
 
         <p>Compute LANS empirical upper-tail p-values for each edge.</p>
-<p>For undirected graphs, LANS compares an edge's fractional incident weight
-at both endpoints and combines the endpoint p-values. For directed graphs,
-each arc is evaluated only against its source node's outgoing fractional
-weight distribution; its source p-value is the primary <code>lans_pvalue</code>.</p>
+<p>LANS compares an edge's fractional weight with the empirical distribution
+of fractional weights at both endpoints and combines the two endpoint
+p-values. For directed graphs, an arc is compared with its source node's
+outgoing distribution and its target node's incoming distribution.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -1099,8 +1146,11 @@ weight distribution; its source p-value is the primary <code>lans_pvalue</code>.
             </td>
             <td>
               <div class="doc-md-description">
-                <p>How to combine endpoint p-values: <code>min</code>, <code>max</code>, or
-<code>average</code>.</p>
+                <p>How to combine endpoint p-values. <code>min</code> keeps an
+edge that is significant for at least one endpoint, <code>max</code> requires
+both, and <code>average</code> takes their mean. On directed graphs, <code>out</code>
+uses only the source's outgoing test (important for the sender) and
+<code>in</code> only the target's incoming test (important for the receiver).</p>
               </div>
             </td>
             <td>
@@ -1126,11 +1176,11 @@ during aggregation when another endpoint is available.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1160,7 +1210,7 @@ non-finite, zero, or negative.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -1171,7 +1221,7 @@ non-finite, zero, or negative.</p>
 
 
 <h2 id="netbone.methods.compute_link_salience" class="doc doc-heading">
-            <code class=" language-python"><span class="n">compute_link_salience</span><span class="p">(</span><span class="n">network</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s1">&#39;weight&#39;</span><span class="p">,</span> <span class="n">distance_transform</span><span class="o">=</span><span class="s1">&#39;inverse&#39;</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">compute_link_salience</span><span class="p">(</span><span class="n">network</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s1">'weight'</span><span class="p">,</span> <span class="n">distance_transform</span><span class="o">=</span><span class="s1">'inverse'</span><span class="p">)</span></code>
 
 <a href="#netbone.methods.compute_link_salience" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -1186,7 +1236,7 @@ and uses <code>1 / weight</code> as the shortest-path distance.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -1253,11 +1303,11 @@ weights are already shortest-path distances.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1287,7 +1337,7 @@ non-finite, non-positive for <code>inverse</code>, or negative for <code>identit
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -1299,7 +1349,7 @@ non-finite, non-positive for <code>inverse</code>, or negative for <code>identit
 
 
 <h2 id="netbone.filters.apply_threshold" class="doc doc-heading">
-            <code class=" language-python"><span class="n">apply_threshold</span><span class="p">(</span><span class="n">method_result</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">statistic</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">operator</span><span class="p">,</span> <span class="n">drop_isolates</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">apply_threshold</span><span class="p">(</span><span class="n">method_result</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">statistic</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">operator</span><span class="p">,</span> <span class="n">drop_isolates</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
 
 <a href="#netbone.filters.apply_threshold" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -1310,7 +1360,7 @@ non-finite, non-positive for <code>inverse</code>, or negative for <code>identit
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -1409,11 +1459,11 @@ after filtering.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1443,7 +1493,7 @@ numeric.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -1454,7 +1504,7 @@ numeric.</p>
 
 
 <h2 id="netbone.filters.apply_fraction" class="doc doc-heading">
-            <code class=" language-python"><span class="n">apply_fraction</span><span class="p">(</span><span class="n">method_result</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">fraction</span><span class="p">,</span> <span class="n">statistic</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tie_policy</span><span class="o">=</span><span class="s1">&#39;include_all_ties&#39;</span><span class="p">,</span> <span class="n">random_seed</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">drop_isolates</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">apply_fraction</span><span class="p">(</span><span class="n">method_result</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">fraction</span><span class="p">,</span> <span class="n">statistic</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tie_policy</span><span class="o">=</span><span class="s1">'include_all_ties'</span><span class="p">,</span> <span class="n">random_seed</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">drop_isolates</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
 
 <a href="#netbone.filters.apply_fraction" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -1468,7 +1518,7 @@ ordinary scores.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -1601,11 +1651,11 @@ after filtering.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1634,7 +1684,7 @@ after filtering.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -1645,7 +1695,7 @@ after filtering.</p>
 
 
 <h2 id="netbone.filters.apply_significance" class="doc doc-heading">
-            <code class=" language-python"><span class="n">apply_significance</span><span class="p">(</span><span class="n">method_result</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">statistic</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">correction</span><span class="o">=</span><span class="s1">&#39;none&#39;</span><span class="p">,</span> <span class="n">drop_isolates</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">apply_significance</span><span class="p">(</span><span class="n">method_result</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">statistic</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">correction</span><span class="o">=</span><span class="s1">'none'</span><span class="p">,</span> <span class="n">drop_isolates</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
 
 <a href="#netbone.filters.apply_significance" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -1656,7 +1706,7 @@ after filtering.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -1754,11 +1804,11 @@ after filtering.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1787,7 +1837,7 @@ after filtering.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -1810,11 +1860,11 @@ after filtering.</p>
 
           
   
-    <a rel="next" class="docs-page-link" href="../../filters/threshold/">
+    <a rel="next" class="docs-page-link" href="../../changelog/">
       <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
       <span>
         <small>Next</small>
-        <strong>Threshold</strong>
+        <strong>Release notes</strong>
       </span>
     </a>
   
@@ -1828,8 +1878,16 @@ after filtering.</p>
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

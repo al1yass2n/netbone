@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/browser/sample-demo/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/browser/sample-demo/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
         <title>Try the web demo - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -249,7 +249,7 @@
     <li>
       <a href="../import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../../methods/lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../../methods/planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../../methods/glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="../../methods/node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="../../reference/registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -622,15 +646,21 @@
 <p>Explore Zachary’s Karate Club, a real network of 34 members and 78 links.
 Edge weights count the contexts in which two members interacted.</p>
 <p><a href="../../demo/" class="docs-button">Open the web demo</a></p>
+<figure class="docs-screenshot">
+<p><a class="docs-shot-link" href="../../assets/screens/demo-workbench.png" title="Open the full-size screenshot"><img alt="The web demo showing the Karate Club network with an Edge Weight backbone at 25% retention" loading="lazy" src="../../assets/screens/demo-workbench.png" /></a></p>
+<figcaption>The demo runs the same workbench as the local app, with precomputed results.</figcaption>
+</figure>
 <h2 id="compare-two-20-edge-backbones">Compare two 20-edge backbones<a class="headerlink" href="#compare-two-20-edge-backbones" title="Permanent link">&para;</a></h2>
-<p>The demo opens with Edge Weight at 25% retention. <strong>Compare</strong> already
-contains two saved backbones at this edge budget.</p>
+<p>The demo opens with Edge Weight at 25% retention and two saved backbones at
+this edge budget.</p>
 <ol>
-<li>Run the comparison and select <strong>Overlap &amp; agreement</strong>, then <strong>Shared edges</strong>.</li>
+<li>Select <strong>Compare</strong> in the bar at the bottom, then <strong>Overlap &amp; agreement</strong>,
+   and choose <strong>Shared edges</strong> as the metric.</li>
 <li>Check the 6 shared links. Each method kept 20 links, with 14 selections
    unique to each method.</li>
-<li>Return to the network preview. <strong>Change method</strong> to see how weighted Edge
-   Betweenness brings a different set of links into the graph.</li>
+<li>Select <strong>Back to analysis</strong>. Choose <strong>Change</strong> beside the method to see
+   how weighted Edge Betweenness brings a different set of links into the
+   graph.</li>
 <li>Choose <strong>50%</strong> to see what changes when the edge budget grows.</li>
 </ol>
 <p>Edge Weight ranks ties by their observed strength. Edge Betweenness ranks
@@ -639,8 +669,8 @@ shorter distances. Both use a stable tie rule to keep the same number of links.<
 <p>The demo loads precomputed Netbone results, including the statistics and
 downloads, for this dataset and its available settings. Use the
 <a href="../launch/">local web app</a> to import your own file.</p>
-<p>Open <strong>Inspect &amp; export</strong> to explore the method statistics, download run
-settings, or export a graph or experiment ZIP. Use <strong>Copy BibTeX</strong> in the
+<p>Open <strong>Inspect &amp; export</strong> to explore the method statistics and run settings.
+Its <strong>Download</strong> menu saves the graph, the settings or the experiment ZIP. Use <strong>Copy BibTeX</strong> in the
 footer to copy the Netbone citation.</p>
 <p><a href="https://networkx.org/documentation/stable/reference/generated/networkx.generators.social.karate_club_graph.html">Karate Club dataset</a></p>
       
@@ -677,8 +707,16 @@ footer to copy the Netbone citation.</p>
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

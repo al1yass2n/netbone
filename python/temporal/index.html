@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/python/temporal/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/python/temporal/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
         <title>Aggregate temporal interactions - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -249,7 +249,7 @@
     <li>
       <a href="../../browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../../browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../../methods/lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../../methods/planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../../methods/glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="../../methods/node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="../../reference/registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -626,6 +650,11 @@
         
       </li>
     
+      <li>
+        <a href="#references">References</a>
+        
+      </li>
+    
   </ul>
 
         </nav>
@@ -650,7 +679,7 @@ resulting edge weight is the sum of included event magnitudes multiplied by
 their temporal relevance. Apply a standard backbone method to the resulting
 static network.</p>
 <h2 id="choose-the-time-scale">Choose the time scale<a class="headerlink" href="#choose-the-time-scale" title="Permanent link">&para;</a></h2>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Weighting</th>
@@ -685,7 +714,7 @@ static network.</p>
 <td><code>persistent_level</code> in [0, 1], positive <code>scale</code> and <code>shape</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Use <code>nb.describe_temporal_weighting(name)</code> to see a weighting's formula
 and parameter constraints. Snapshot modes accept integer numeric snapshots.
 For raw numeric or datetime timestamps, bin with <code>snapshot_size</code> and optionally
@@ -697,34 +726,33 @@ parameters explicitly.</p>
 <h2 id="run-a-temporal-analysis">Run a temporal analysis<a class="headerlink" href="#run-a-temporal-analysis" title="Permanent link">&para;</a></h2>
 <p>The example measures communications as of time 4. The late event at time 6
 is excluded. Each reciprocal direction is aggregated independently.</p>
-<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<div class="language-python codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemporaryDirectory</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">netbone</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nb</span>
 
 <span class="k">with</span> <span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">directory</span><span class="p">:</span>
-    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span> <span class="o">/</span> <span class="s2">&quot;events.csv&quot;</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"events.csv"</span>
     <span class="n">path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
-        <span class="s2">&quot;source,target,time,magnitude</span><span class="se">\n</span><span class="s2">A,B,0,2</span><span class="se">\n</span><span class="s2">A,B,2,1</span><span class="se">\n</span><span class="s2">B,A,2,3</span><span class="se">\n</span><span class="s2">B,C,3,2</span><span class="se">\n</span><span class="s2">A,C,6,1</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span>
-        <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">,</span>
+        <span class="s2">"source,target,time,magnitude</span><span class="se">\n</span><span class="s2">A,B,0,2</span><span class="se">\n</span><span class="s2">A,B,2,1</span><span class="se">\n</span><span class="s2">B,A,2,3</span><span class="se">\n</span><span class="s2">B,C,3,2</span><span class="se">\n</span><span class="s2">A,C,6,1</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+        <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="n">events</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">from_temporal_edgelist</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">event_weight</span><span class="o">=</span><span class="s2">&quot;magnitude&quot;</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">events</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">from_temporal_edgelist</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">event_weight</span><span class="o">=</span><span class="s2">"magnitude"</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">static</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">aggregate_temporal</span><span class="p">(</span>
         <span class="n">events</span><span class="p">,</span>
-        <span class="n">weighting</span><span class="o">=</span><span class="s2">&quot;persistent_exponential&quot;</span><span class="p">,</span>
+        <span class="n">weighting</span><span class="o">=</span><span class="s2">"persistent_exponential"</span><span class="p">,</span>
         <span class="n">evaluation_time</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
         <span class="n">persistent_level</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
         <span class="n">decay_rate</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
     <span class="p">)</span>
 
 <span class="n">graph</span> <span class="o">=</span> <span class="n">static</span><span class="o">.</span><span class="n">to_original_graph</span><span class="p">()</span>
-<span class="k">assert</span> <span class="n">graph</span><span class="o">.</span><span class="n">has_edge</span><span class="p">(</span><span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="s2">&quot;B&quot;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">graph</span><span class="o">.</span><span class="n">has_edge</span><span class="p">(</span><span class="s2">&quot;B&quot;</span><span class="p">,</span> <span class="s2">&quot;A&quot;</span><span class="p">)</span>
-<span class="k">assert</span> <span class="ow">not</span> <span class="n">graph</span><span class="o">.</span><span class="n">has_edge</span><span class="p">(</span><span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="s2">&quot;C&quot;</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">graph</span><span class="o">.</span><span class="n">has_edge</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">graph</span><span class="o">.</span><span class="n">has_edge</span><span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="ow">not</span> <span class="n">graph</span><span class="o">.</span><span class="n">has_edge</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">)</span>
 
-<span class="n">result</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">pipeline</span><span class="p">()</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">&quot;lans&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">&quot;significance&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">static</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">pipeline</span><span class="p">()</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">"lans"</span><span class="p">)</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">"significance"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">static</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
 </code></pre></div>
-
 <p>The evaluation time defaults to the latest event. Omit the magnitude mapping
 to count each event with magnitude one. Self-interactions are removed, with
 their node labels retained. Aggregate zero-weight edges are dropped by default.
@@ -735,6 +763,28 @@ also record persistent and transient contributions on the edges.</p>
 load them with <code>TemporalAggregationConfig.from_json()</code> and pass the config to
 <code>aggregate_temporal(events, config)</code>. Use the same events, column mapping,
 direction, and evaluation settings when rerunning the analysis.</p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<p>The <code>asf</code> weighting and the three persistent weightings come from the
+temporal backbone framework below. The <code>baseline</code> weighting sums event
+magnitudes without temporal decay, so it has no single source paper.
+<code>nb.describe_temporal_weighting(name)["references"]</code> returns the same entry.</p>
+<div class="method-references">
+<ul>
+<li>Yassin, A., Cherifi, H., Seba, H., &amp; Togni, O. (2026). A framework for backbone extraction from temporal networks: An ASF-based case study. In 2026 IEEE Workshop on Complexity in Engineering (COMPENG). IEEE. <a href="https://doi.org/10.1109/COMPENG69955.2026.11766128">doi:10.1109/COMPENG69955.2026.11766128</a></li>
+</ul>
+<details class="bibtex">
+<summary>BibTeX</summary>
+<div class="language-bibtex codehilite"><pre><span></span><code><span class="nc">@inproceedings</span><span class="p">{</span><span class="nl">yassin2026framework</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Yassin, A. and Cherifi, H. and Seba, H. and Togni, O.}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{A framework for backbone extraction from temporal networks: An ASF-based case study}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">booktitle</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{2026 IEEE Workshop on Complexity in Engineering (COMPENG)}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{2026}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">publisher</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{IEEE}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">doi</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{10.1109/COMPENG69955.2026.11766128}</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
+</div>
       
       
         <nav class="docs-pagination" aria-label="Page navigation">
@@ -769,8 +819,16 @@ direction, and evaluation settings when rerunning the analysis.</p>
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

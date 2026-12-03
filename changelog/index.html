@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/changelog/">
+  <link rel="icon" type="image/svg+xml" href="../assets/netbone-logo.svg">
+
+        <title>Release notes - Netbone</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet">
+        <link href="../assets/docs-syntax.css" rel="stylesheet">
+        <link href="../assets/docs.css" rel="stylesheet">
+  <script src="../assets/docs-theme.js"></script>
+
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+  <a class="docs-skip" href="#docs-content">Skip to content</a>
+  <a class="navbar-brand docs-brand" href="..">
+    <img class="docs-brand-icon" src="../assets/netbone-logo.svg" alt="" width="36" height="36">
+    Netbone
+  </a>
+
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+
+                    <ul class="nav navbar-nav ms-md-auto">
+  
+    <li class="nav-item">
+      <button type="button" class="docs-header-search" aria-label="Search documentation"
+              data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span>Search</span>
+      </button>
+    </li>
+  
+
+  <li class="nav-item">
+    <a class="docs-demo-link" href="../browser/sample-demo/">
+      <i class="fa-solid fa-play" aria-hidden="true"></i>
+      Try the demo
+    </a>
+  </li>
+
+  
+    <li class="nav-item">
+      <a class="docs-repo-link" href="https://github.com/al1yass2n/netbone" aria-label="GitHub">
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+        <span>GitHub</span>
+      </a>
+    </li>
+  
+  <li class="nav-item docs-theme-picker" hidden>
+    <span class="docs-theme-icon docs-theme-icon--system"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span>
+    <span class="docs-theme-icon docs-theme-icon--light"><i class="fa-solid fa-sun" aria-hidden="true"></i></span>
+    <span class="docs-theme-icon docs-theme-icon--dark"><i class="fa-solid fa-moon" aria-hidden="true"></i></span>
+    <select id="docs-color-theme" aria-label="Color theme" title="Color theme">
+      <option value="system">System</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </li>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+  
+  
+    
+  
+  
+  <div class="docs-layout">
+    <aside class="docs-sidebar" data-docs-disclosure>
+      <button class="docs-disclosure-button" type="button" aria-expanded="false"
+              aria-controls="docs-menu" hidden>
+        <i class="fa-solid fa-bars" aria-hidden="true"></i> <span>Browse docs</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <nav id="docs-menu" aria-label="Documentation">
+        <ul class="docs-nav">
+          
+  
+    <li>
+      <a href="..">
+        <i class="fa-solid fa-house" aria-hidden="true"></i>
+        <span>Home</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+          <span>Getting started</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../start/install/">
+        
+        <span>Install Netbone</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../start/first-backbone/">
+        
+        <span>Extract your first backbone</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-code" aria-hidden="true"></i>
+          <span>Python</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../python/inputs/">
+        
+        <span>Prepare network inputs</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../python/temporal/">
+        
+        <span>Aggregate temporal interactions</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../python/select/">
+        
+        <span>Choose what to keep</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../python/compare/">
+        
+        <span>Compare backbone results</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../python/sweep/">
+        
+        <span>Find settings with a sweep</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../python/reproduce/">
+        
+        <span>Save and reproduce an analysis</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-window-maximize" aria-hidden="true"></i>
+          <span>Web app</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../browser/sample-demo/">
+        
+        <span>Try the web demo</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../browser/launch/">
+        
+        <span>Run the local web app</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../browser/first-session/">
+        
+        <span>Extract a backbone in the browser</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../browser/import/">
+        
+        <span>Import a network in the browser</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../browser/evaluate/">
+        
+        <span>Compare, sweep, and export in the browser</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+          <span>Methods</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../reference/methods/">
+        
+        <span>Method catalog</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../methods/edge_weight/">
+        
+        <span>Edge Weight</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../methods/edge_betweenness/">
+        
+        <span>Edge Betweenness</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../methods/disparity/">
+        
+        <span>Disparity</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../methods/lans/">
+        
+        <span>LANS</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../methods/link_salience/">
+        
+        <span>Link Salience</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../methods/link_prediction/">
+        
+        <span>Link Prediction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../methods/link_prediction_iforest/">
+        
+        <span>Link Prediction Isolation Forest</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../methods/gspar/">
+        
+        <span>GSPAR</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../methods/maximum_spanning_forest/">
+        
+        <span>Maximum Spanning Forest</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../methods/primary_linkage/">
+        
+        <span>Primary Linkage</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../methods/multiple_linkage/">
+        
+        <span>Multiple Linkage</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../methods/planar_maximally_filtered_graph/">
+        
+        <span>PMFG</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../methods/h_backbone/">
+        
+        <span>H-Backbone</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../methods/doubly_stochastic/">
+        
+        <span>Doubly Stochastic</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../methods/marginal_likelihood/">
+        
+        <span>Marginal Likelihood</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../methods/noise_corrected/">
+        
+        <span>Noise Corrected</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../methods/glanb/">
+        
+        <span>GLANB</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../methods/node_degree/">
+        
+        <span>Node Degree</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../methods/node_strength/">
+        
+        <span>Node Strength</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../methods/node_betweenness/">
+        
+        <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../filters/default/">
+        
+        <span>Method default</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+          <span>API reference</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../reference/pipelines/">
+        
+        <span>Pipelines and results</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../reference/networks/">
+        
+        <span>Networks and loaders</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../reference/measurement/">
+        
+        <span>Comparison, sweeps, and exports</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../reference/temporal/">
+        
+        <span>Temporal input and aggregation</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../reference/registry/">
+        
+        <span>Registry and helpers</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section" open>
+        <summary>
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          <span>Project</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="./" aria-current="page">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../help/">
+        
+        <span>Troubleshooting</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../develop/">
+        
+        <span>Develop and publish the documentation</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+        </ul>
+      </nav>
+    </aside>
+
+    
+
+    <main id="docs-content" class="docs-article" tabindex="-1">
+      
+        <div class="docs-breadcrumb">
+          <a href="..">Documentation</a>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          Project
+        </div>
+      
+      
+        
+
+<h1 id="release-notes">Release notes<a class="headerlink" href="#release-notes" title="Permanent link">&para;</a></h1>
+<h2 id="030-2026-12-03">0.3.0 (2026-12-03)<a class="headerlink" href="#030-2026-12-03" title="Permanent link">&para;</a></h2>
+<p>Netbone 0.3.0 is a rewrite. It replaces the
+<a href="https://pypi.org/project/netbone/0.2.3/">0.2.3 PyPI release</a>, which came
+from the earlier
+<a href="https://gitlab.liris.cnrs.fr/coregraphie/netbone">GitLab project</a>. The
+package name and import are still <code>netbone</code>, but the API is new, so code
+written for 0.2.3 needs to be ported. To keep using 0.2.3, install
+<code>python -m pip install "netbone&lt;0.3"</code>.</p>
+<h3 id="whats-new-compared-with-023">What's new compared with 0.2.3<a class="headerlink" href="#whats-new-compared-with-023" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A pipeline API that scores a network, filters the scores, and returns a
+  backbone with its tables and a summary. See
+  <a href="../start/first-backbone/">Extract your first backbone</a>.</li>
+<li>20 scoring methods, each with a page that explains how it works and names
+  its source papers. Many support directed graphs, and every method that can
+  read weights picks weighted or unweighted scoring from the graph. See the
+  <a href="../reference/methods/">method catalog</a>.</li>
+<li>Threshold, fraction, significance, and method-default
+  <a href="../filters/threshold/">filters</a>, with explicit tie policies. The
+  significance filter offers Bonferroni, Holm, and Benjamini-Hochberg
+  corrections.</li>
+<li><a href="../python/compare/">Comparison</a> metrics, <a href="../python/sweep/">parameter sweeps</a>,
+  and <a href="../python/reproduce/">saved experiments and reports</a>.</li>
+<li><a href="../python/temporal/">Temporal aggregation</a> of time-stamped interactions.</li>
+<li>Readers for edge lists, GraphML files, and temporal event lists, with
+  checks that name the row of any bad input.</li>
+<li>A <a href="../browser/launch/">local web app</a> that ships with the package and runs
+  the same analysis engine. Start it with <code>python -m netbone.webapp</code> or
+  <code>netbone-web</code>.</li>
+</ul>
+<h3 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Python 3.11 or later. 0.2.3 supported Python 3.10.</li>
+<li>The only required dependencies are NetworkX 3.0 or later and pandas 2.0 or
+  later. 0.2.3 pinned exact versions of 20 packages, including igraph, JAX,
+  SciPy, statsmodels, Matplotlib, and seaborn.</li>
+<li>Plotting is optional: install <code>netbone[viz]</code> for Matplotlib. Link
+  Prediction Isolation Forest needs <code>netbone[ml]</code> for scikit-learn.</li>
+</ul>
+<h3 id="porting-from-023">Porting from 0.2.3<a class="headerlink" href="#porting-from-023" title="Permanent link">&para;</a></h3>
+<p>In 0.2.3, each method was a function that you passed to a filter function:</p>
+<div class="language-python codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">netbone</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nb</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">netbone.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">boolean_filter</span><span class="p">,</span> <span class="n">threshold_filter</span><span class="p">,</span> <span class="n">fraction_filter</span>
+
+<span class="n">g</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">les_miserables_graph</span><span class="p">()</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">high_salience_skeleton</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<span class="n">backbone1</span> <span class="o">=</span> <span class="n">boolean_filter</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+<span class="n">backbone2</span> <span class="o">=</span> <span class="n">threshold_filter</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">)</span>
+<span class="n">backbone3</span> <span class="o">=</span> <span class="n">fraction_filter</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">)</span>
+</code></pre></div>
+<p>In 0.3.0, you name the method and the filter in a pipeline:</p>
+<div class="language-python codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">netbone</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nb</span>
+
+<span class="n">g</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">les_miserables_graph</span><span class="p">()</span>
+<span class="n">backbone1</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">pipeline</span><span class="p">()</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">"link_salience"</span><span class="p">)</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<span class="n">backbone2</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">nb</span><span class="o">.</span><span class="n">pipeline</span><span class="p">()</span>
+    <span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">"link_salience"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">"threshold"</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">operator</span><span class="o">=</span><span class="s2">"greater_equal"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">backbone3</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">nb</span><span class="o">.</span><span class="n">pipeline</span><span class="p">()</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">"link_salience"</span><span class="p">)</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">"fraction"</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.15</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<span class="p">)</span>
+</code></pre></div>
+<p><strong>Methods</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>0.2.3 function</th>
+<th>0.3.0 method name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>disparity</code></td>
+<td><code>disparity</code></td>
+</tr>
+<tr>
+<td><code>doubly_stochastic</code></td>
+<td><code>doubly_stochastic</code></td>
+</tr>
+<tr>
+<td><code>glanb</code></td>
+<td><code>glanb</code></td>
+</tr>
+<tr>
+<td><code>gspar</code></td>
+<td><code>gspar</code></td>
+</tr>
+<tr>
+<td><code>h_backbone</code></td>
+<td><code>h_backbone</code></td>
+</tr>
+<tr>
+<td><code>lans</code></td>
+<td><code>lans</code></td>
+</tr>
+<tr>
+<td><code>marginal_likelihood</code></td>
+<td><code>marginal_likelihood</code></td>
+</tr>
+<tr>
+<td><code>noise_corrected</code></td>
+<td><code>noise_corrected</code></td>
+</tr>
+<tr>
+<td><code>high_salience_skeleton</code></td>
+<td><code>link_salience</code></td>
+</tr>
+<tr>
+<td><code>global_threshold</code></td>
+<td><code>edge_weight</code></td>
+</tr>
+<tr>
+<td><code>maximum_spanning_tree</code></td>
+<td><code>maximum_spanning_forest</code></td>
+</tr>
+<tr>
+<td><code>pmfg</code></td>
+<td><code>planar_maximally_filtered_graph</code></td>
+</tr>
+<tr>
+<td><code>plam</code></td>
+<td><code>primary_linkage</code></td>
+</tr>
+<tr>
+<td><code>mlam</code></td>
+<td><code>multiple_linkage</code></td>
+</tr>
+<tr>
+<td><code>degree</code></td>
+<td><code>node_degree</code>, or <code>node_strength</code> for <code>weighted=True</code></td>
+</tr>
+<tr>
+<td><code>betweenness</code></td>
+<td><code>edge_betweenness</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>New in 0.3.0: <code>link_prediction</code>, <code>link_prediction_iforest</code>, and
+<code>node_betweenness</code>.</p>
+<p>Not carried over: <code>ecm</code>, <code>metric_distance_backbone</code>,
+<code>ultrametric_distance_backbone</code>, and <code>modularity_backbone</code>. Use 0.2.3 if you
+need them.</p>
+<p>Every method was reimplemented, and defaults such as weight handling and tie
+policies are now explicit. Check your results against 0.2.3 when you port,
+even for methods that kept their name.</p>
+<p><strong>Filters and other modules</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>0.2.3</th>
+<th>0.3.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>boolean_filter(b)</code></td>
+<td><code>.filter("default")</code></td>
+</tr>
+<tr>
+<td><code>threshold_filter(b, value)</code></td>
+<td><code>.filter("threshold", value=..., operator=...)</code></td>
+</tr>
+<tr>
+<td><code>fraction_filter(b, value)</code></td>
+<td><code>.filter("fraction", fraction=...)</code></td>
+</tr>
+<tr>
+<td><code>netbone.compare.Compare</code></td>
+<td><a href="../python/compare/"><code>nb.compare</code></a> and <a href="../python/sweep/"><code>nb.sweep</code></a></td>
+</tr>
+<tr>
+<td><code>netbone.measures</code></td>
+<td>Comparison metrics, listed by <code>nb.list_metrics()</code></td>
+</tr>
+<tr>
+<td><code>netbone.visualize</code></td>
+<td><code>netbone.viz</code>, which plots comparison and sweep results</td>
+</tr>
+</tbody>
+</table></div>
+<p>See <a href="../help/">Troubleshooting</a> for error messages and what to do about each.</p>
+      
+      
+        <nav class="docs-pagination" aria-label="Page navigation">
+          
+  
+    <a rel="prev" class="docs-page-link" href="../reference/registry/">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      <span>
+        <small>Previous</small>
+        <strong>Registry and helpers</strong>
+      </span>
+    </a>
+  
+
+          
+  
+    <a rel="next" class="docs-page-link" href="../help/">
+      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      <span>
+        <small>Next</small>
+        <strong>Troubleshooting</strong>
+      </span>
+    </a>
+  
+
+        </nav>
+      
+    </main>
+  </div>
+
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="./">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../assets/docs-nav.js"></script>
+        <script src="../assets/copy-code.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

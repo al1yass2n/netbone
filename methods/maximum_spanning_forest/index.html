@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/methods/maximum_spanning_forest/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/methods/maximum_spanning_forest/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
         <title>Maximum Spanning Forest - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -88,7 +88,7 @@
     
   
   
-  <div class="docs-layout">
+  <div class="docs-layout docs-layout--outline">
     <aside class="docs-sidebar" data-docs-disclosure>
       <button class="docs-disclosure-button" type="button" aria-expanded="false"
               aria-controls="docs-menu" hidden>
@@ -249,7 +249,7 @@
     <li>
       <a href="../../browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../../browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="../node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="../../reference/registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -606,6 +630,51 @@
     </aside>
 
     
+      <aside class="docs-outline" data-docs-disclosure>
+        <div class="docs-outline-title">On this page</div>
+        <button class="docs-disclosure-button" type="button" aria-expanded="false"
+                aria-controls="docs-outline" hidden>
+          <i class="fa-solid fa-list" aria-hidden="true"></i> <span>On this page</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <nav id="docs-outline" aria-label="On this page">
+          
+  <ul>
+    
+      <li>
+        <a href="#how-it-works">How it works</a>
+        
+      </li>
+    
+      <li>
+        <a href="#parameters">Parameters</a>
+        
+      </li>
+    
+      <li>
+        <a href="#output-columns">Output columns</a>
+        
+      </li>
+    
+      <li>
+        <a href="#cost">Cost</a>
+        
+      </li>
+    
+      <li>
+        <a href="#run-the-method">Run the method</a>
+        
+      </li>
+    
+      <li>
+        <a href="#references">References</a>
+        
+      </li>
+    
+  </ul>
+
+        </nav>
+      </aside>
+    
 
     <main id="docs-content" class="docs-article" tabindex="-1">
       
@@ -619,42 +688,108 @@
         
 
 <h1 id="maximum-spanning-forest">Maximum Spanning Forest<a class="headerlink" href="#maximum-spanning-forest" title="Permanent link">&para;</a></h1>
-<p>Registered name <code>maximum_spanning_forest</code></p>
-<p>Adds edges in descending weight order, skipping additions that would create a
-cycle. The result spans each original connected component. Use this to retain
-connectivity with a minimum number of links, at the cost of removing every
-cycle.</p>
-<p>The weight attribute defaults to <code>"weight"</code>. Pass <code>weight=None</code> to give each
-edge the same weight. Equal weights are ordered by internal <code>edge_id</code>. The
-primary statistic is a 1/0 membership flag. Use the default filter to extract
+<p class="lede">Keeps the strongest links that connect every component without forming a
+cycle. It keeps connectivity with the fewest links.</p>
+<dl class="method-facts">
+<div><dt>Registered name</dt><dd><code>maximum_spanning_forest</code></dd></div>
+<div><dt>Scores</dt><dd>Edges</dd></div>
+<div><dt>Statistic</dt><dd><code>maximum_spanning_forest_selected</code>, higher is stronger</dd></div>
+<div><dt>Directed graphs</dt><dd>Not supported</dd></div>
+<div><dt>Weights</dt><dd>Optional, finite numbers</dd></div>
+<div><dt>Suggested filter</dt><dd>Selection flag = 1</dd></div>
+</dl>
+
+<h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
+<p>Edges are added in descending weight order, and an edge that would close a
+cycle is skipped (Kruskal's algorithm). The result spans each connected
+component of the input. Equal weights are ordered by internal <code>edge_id</code>. The
+primary statistic is a 1/0 flag, so use the default filter to extract the
 marked edges.</p>
-<table>
+<h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
+<div class="table-scroll"><table>
 <thead>
 <tr>
-<th>Target</th>
-<th>Primary statistic</th>
-<th>Preferred direction</th>
-<th>Directed input</th>
-<th>Weight requirement</th>
+<th>Parameter</th>
+<th>Default</th>
+<th>Meaning</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>edge</td>
-<td><code>maximum_spanning_forest_selected</code></td>
-<td>higher</td>
-<td>Unsupported</td>
-<td>Finite numeric or unit weights</td>
+<td><code>weight</code></td>
+<td><code>"auto"</code></td>
+<td>Edge attribute to read. <code>"auto"</code> uses <code>weight</code> when every edge has it and runs unweighted otherwise; <code>None</code> always runs unweighted. See <a href="../../reference/methods/#how-weights-are-chosen">how weights are chosen</a>. Without weights every edge weighs the same.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
+<h2 id="output-columns">Output columns<a class="headerlink" href="#output-columns" title="Permanent link">&para;</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>maximum_spanning_forest_weight</code></td>
+<td>The weight read from the graph.</td>
+</tr>
+<tr>
+<td><code>maximum_spanning_forest_order</code></td>
+<td>The order in which the edge was added, if it was.</td>
+</tr>
+<tr>
+<td><code>maximum_spanning_forest_selected</code></td>
+<td>1 for a forest edge, 0 otherwise.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every row also has <code>edge_id</code>, <code>source</code>, and <code>target</code>, plus Netbone's internal
+<code>source_id</code> and <code>target_id</code>.</p>
+<h2 id="cost">Cost<a class="headerlink" href="#cost" title="Permanent link">&para;</a></h2>
+<p>Sorting the edges: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>m</mi><mi>log</mi><mi>m</mi><mo stretchy="false">&#x00029;</mo></mrow></math> for <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math> edges.</p>
 <h2 id="run-the-method">Run the method<a class="headerlink" href="#run-the-method" title="Permanent link">&para;</a></h2>
 <p>Use the <a href="../../reference/methods/#try-a-method">sample graph</a> or substitute a
 compatible graph of your own.</p>
-<div class="codehilite"><pre><span></span><code><span class="n">candidate</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">pipeline</span><span class="p">()</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">&quot;maximum_spanning_forest&quot;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">&quot;weight&quot;</span><span class="p">)</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">candidate</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">&quot;default&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+<div class="language-python codehilite"><pre><span></span><code><span class="n">pipeline</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">pipeline</span><span class="p">()</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">"maximum_spanning_forest"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">)</span>
+<span class="n">backbone</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">backbone</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
 </code></pre></div>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<p>Kruskal's algorithm builds the forest. Mantegna used the spanning tree to
+filter correlation networks.</p>
+<div class="method-references">
+<ul>
+<li>Kruskal, J. B. (1956). On the shortest spanning subtree of a graph and the traveling salesman problem. Proceedings of the American Mathematical Society, 7(1), 48–50. <a href="https://doi.org/10.1090/S0002-9939-1956-0078686-7">doi:10.1090/S0002-9939-1956-0078686-7</a></li>
+<li>Mantegna, R. N. (1999). Hierarchical structure in financial markets. The European Physical Journal B, 11(1), 193–197. <a href="https://doi.org/10.1007/s100510050929">doi:10.1007/s100510050929</a></li>
+</ul>
+<details class="bibtex">
+<summary>BibTeX</summary>
+<div class="language-bibtex codehilite"><pre><span></span><code><span class="nc">@article</span><span class="p">{</span><span class="nl">kruskal1956shortest</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Kruskal, J. B.}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{On the shortest spanning subtree of a graph and the traveling salesman problem}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">journal</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Proceedings of the American Mathematical Society}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{1956}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">volume</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{7}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">number</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{1}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">pages</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{48--50}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">doi</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{10.1090/S0002-9939-1956-0078686-7}</span>
+<span class="p">}</span>
+
+<span class="nc">@article</span><span class="p">{</span><span class="nl">mantegna1999hierarchical</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Mantegna, R. N.}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Hierarchical structure in financial markets}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">journal</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{The European Physical Journal B}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{1999}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">volume</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{11}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">number</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{1}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">pages</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{193--197}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">doi</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{10.1007/s100510050929}</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
+</div>
       
       
         <nav class="docs-pagination" aria-label="Page navigation">
@@ -689,8 +824,16 @@ compatible graph of your own.</p>
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

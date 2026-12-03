@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/filters/significance/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/filters/significance/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
         <title>Significance - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -249,7 +249,7 @@
     <li>
       <a href="../../browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../../browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../../methods/lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../../methods/planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../../methods/glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -475,6 +475,57 @@
   
     <li>
       <details class="docs-section" open>
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="./" aria-current="page">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../default/">
+        
+        <span>Method default</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
         <summary>
           <i class="fa-solid fa-book-open" aria-hidden="true"></i>
           <span>API reference</span>
@@ -522,43 +573,7 @@
     <li>
       <a href="../../reference/registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="./" aria-current="page">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -612,7 +636,7 @@
         <div class="docs-breadcrumb">
           <a href="../..">Documentation</a>
           <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-          API reference
+          Filters
         </div>
       
       
@@ -623,7 +647,7 @@
 The filter selects rows whose adjusted p-value is strictly less than <code>alpha</code>
 (default 0.05). Both alpha and each p-value must be in the closed interval from
 0 to 1. Use <code>statistic</code> to select an alternate valid p-value column.</p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th><code>correction</code></th>
@@ -648,13 +672,13 @@ The filter selects rows whose adjusted p-value is strictly less than <code>alpha
 <td>Benjamini–Hochberg false discovery rate adjustment.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Choose the correction with the method's null model and the set of tests in
-mind. To omit isolated nodes after edge filtering, set <code>drop_isolates=True</code>.</p>
-<div class="codehilite"><pre><span></span><code><span class="n">pvalues</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="s2">&quot;disparity&quot;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">&quot;weight&quot;</span><span class="p">)</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">filter_scores</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">pvalues</span><span class="p">,</span> <span class="s2">&quot;significance&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">correction</span><span class="o">=</span><span class="s2">&quot;holm&quot;</span><span class="p">)</span>
+mind. The web app offers all four under <strong>Advanced filter options</strong>
+as <strong>Correction</strong>. To omit isolated nodes after edge filtering, set <code>drop_isolates=True</code>.</p>
+<div class="language-python codehilite"><pre><span></span><code><span class="n">pvalues</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="s2">"disparity"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">filter_scores</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">pvalues</span><span class="p">,</span> <span class="s2">"significance"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">correction</span><span class="o">=</span><span class="s2">"holm"</span><span class="p">)</span>
 </code></pre></div>
-
 <p>Use the <a href="../../reference/methods/#try-a-method">sample graph</a> to try this rule.</p>
       
       
@@ -690,8 +714,16 @@ mind. To omit isolated nodes after edge filtering, set <code>drop_isolates=True<
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

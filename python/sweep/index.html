@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/python/sweep/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/python/sweep/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
         <title>Find settings with a sweep - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -249,7 +249,7 @@
     <li>
       <a href="../../browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../../browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../../methods/lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../../methods/planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../../methods/glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="../../methods/node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="../../reference/registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -623,27 +647,26 @@
 over a range. Choose measurements that matter to the analysis. For example,
 edge retention quantifies the reduction while component count reveals
 fragmentation.</p>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+<div class="language-python codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">netbone</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nb</span>
 
 <span class="n">graph</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">Graph</span><span class="p">()</span>
 <span class="n">graph</span><span class="o">.</span><span class="n">add_weighted_edges_from</span><span class="p">(</span>
-    <span class="p">[(</span><span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="s2">&quot;B&quot;</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="s2">&quot;C&quot;</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;B&quot;</span><span class="p">,</span> <span class="s2">&quot;C&quot;</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;C&quot;</span><span class="p">,</span> <span class="s2">&quot;D&quot;</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span>
+    <span class="p">[(</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="s2">"C"</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span>
 <span class="p">)</span>
 
 <span class="n">sweep_result</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">nb</span><span class="o">.</span><span class="n">sweep</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">&quot;edge_weight&quot;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">&quot;weight&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">&quot;threshold&quot;</span><span class="p">,</span> <span class="n">operator</span><span class="o">=</span><span class="s2">&quot;greater_equal&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">"edge_weight"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">"threshold"</span><span class="p">,</span> <span class="n">operator</span><span class="o">=</span><span class="s2">"greater_equal"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">vary_filter</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">])</span>
-    <span class="o">.</span><span class="n">measure</span><span class="p">([</span><span class="s2">&quot;edge_retention&quot;</span><span class="p">,</span> <span class="s2">&quot;connected_component_count&quot;</span><span class="p">])</span>
+    <span class="o">.</span><span class="n">measure</span><span class="p">([</span><span class="s2">"edge_retention"</span><span class="p">,</span> <span class="s2">"connected_component_count"</span><span class="p">])</span>
     <span class="o">.</span><span class="n">run</span><span class="p">()</span>
 <span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">sweep_result</span><span class="o">.</span><span class="n">table</span><span class="p">()</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
 <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">sweep_result</span><span class="o">.</span><span class="n">runs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span>
 <span class="k">assert</span> <span class="n">sweep_result</span><span class="o">.</span><span class="n">score_cache_misses</span> <span class="o">==</span> <span class="mi">1</span>
 </code></pre></div>
-
 <p>All four runs reuse one score computation. The lowest cutoff keeps all four
 links. The highest cutoff keeps only the link with weight eight.</p>
 <h2 id="vary-a-method-or-cross-method-and-filter-settings">Vary a method or cross method and filter settings<a class="headerlink" href="#vary-a-method-or-cross-method-and-filter-settings" title="Permanent link">&para;</a></h2>
@@ -653,23 +676,22 @@ of the entries. Mapping keys are registered names. A scalar is one value
 and a sequence expands into multiple candidates. To pass a list as a single
 parameter value, wrap it in an outer list, for example
 <code>{"similarities": [["local_path", "shortest_path"]]}</code>.</p>
-<div class="codehilite"><pre><span></span><code><span class="n">grid</span> <span class="o">=</span> <span class="p">(</span>
+<div class="language-python codehilite"><pre><span></span><code><span class="n">grid</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">nb</span><span class="o">.</span><span class="n">sweep</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
     <span class="o">.</span><span class="n">grid</span><span class="p">(</span>
         <span class="n">methods</span><span class="o">=</span><span class="p">{</span>
-            <span class="s2">&quot;edge_weight&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;weight&quot;</span><span class="p">:</span> <span class="s2">&quot;weight&quot;</span><span class="p">},</span>
-            <span class="s2">&quot;link_salience&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;weight&quot;</span><span class="p">:</span> <span class="s2">&quot;weight&quot;</span><span class="p">},</span>
+            <span class="s2">"edge_weight"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"weight"</span><span class="p">:</span> <span class="s2">"weight"</span><span class="p">},</span>
+            <span class="s2">"link_salience"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"weight"</span><span class="p">:</span> <span class="s2">"weight"</span><span class="p">},</span>
         <span class="p">},</span>
         <span class="n">filters</span><span class="o">=</span><span class="p">{</span>
-            <span class="s2">&quot;fraction&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;fraction&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">],</span> <span class="s2">&quot;tie_policy&quot;</span><span class="p">:</span> <span class="s2">&quot;exact_stable&quot;</span><span class="p">},</span>
+            <span class="s2">"fraction"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fraction"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">],</span> <span class="s2">"tie_policy"</span><span class="p">:</span> <span class="s2">"exact_stable"</span><span class="p">},</span>
         <span class="p">},</span>
     <span class="p">)</span>
-    <span class="o">.</span><span class="n">measure</span><span class="p">([</span><span class="s2">&quot;edge_retention&quot;</span><span class="p">])</span>
+    <span class="o">.</span><span class="n">measure</span><span class="p">([</span><span class="s2">"edge_retention"</span><span class="p">])</span>
     <span class="o">.</span><span class="n">run</span><span class="p">()</span>
 <span class="p">)</span>
 <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">runs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span>
 </code></pre></div>
-
 <p>Different method settings have separate score computations. If a generated
 configuration fails, inspect <code>failures</code> for details. Successful runs remain
 available in <code>results</code>. Use <code>runs</code> for the configuration-level records and
@@ -713,8 +735,16 @@ single-parameter example. For auditing settings or results, see
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

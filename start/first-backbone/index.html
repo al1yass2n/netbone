@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/start/first-backbone/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/start/first-backbone/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
         <title>Extract your first backbone - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -249,7 +249,7 @@
     <li>
       <a href="../../browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../../browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../../methods/lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../../methods/planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../../methods/glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="../../methods/node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="../../reference/registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -624,38 +648,37 @@ supported by at least three collaborations, then check how much of the network
 survived. This tutorial uses a temporary CSV and runs after a
 <a href="../install/">core installation</a>.</p>
 <p>Save and run this as a Python script.</p>
-<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<div class="language-python codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemporaryDirectory</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">netbone</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nb</span>
 
 <span class="k">with</span> <span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">directory</span><span class="p">:</span>
-    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span> <span class="o">/</span> <span class="s2">&quot;collaborations.csv&quot;</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"collaborations.csv"</span>
     <span class="n">path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
-        <span class="s2">&quot;source,target,collaborations</span><span class="se">\n</span><span class="s2">&quot;</span>
-        <span class="s2">&quot;design,engineering,8</span><span class="se">\n</span><span class="s2">&quot;</span>
-        <span class="s2">&quot;design,research,2</span><span class="se">\n</span><span class="s2">&quot;</span>
-        <span class="s2">&quot;engineering,research,5</span><span class="se">\n</span><span class="s2">&quot;</span>
-        <span class="s2">&quot;research,support,1</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span>
-        <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">,</span>
+        <span class="s2">"source,target,collaborations</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"design,engineering,8</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"design,research,2</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"engineering,research,5</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"research,support,1</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+        <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="n">network</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">from_edgelist</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">&quot;collaborations&quot;</span><span class="p">)</span>
+    <span class="n">network</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">from_edgelist</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"collaborations"</span><span class="p">)</span>
 
-<span class="n">scores</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">network</span><span class="p">,</span> <span class="s2">&quot;edge_weight&quot;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">&quot;weight&quot;</span><span class="p">)</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">network</span><span class="p">,</span> <span class="s2">"edge_weight"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">)</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">filter_scores</span><span class="p">(</span>
-    <span class="n">network</span><span class="p">,</span> <span class="n">scores</span><span class="p">,</span> <span class="s2">&quot;threshold&quot;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">operator</span><span class="o">=</span><span class="s2">&quot;greater_equal&quot;</span>
+    <span class="n">network</span><span class="p">,</span> <span class="n">scores</span><span class="p">,</span> <span class="s2">"threshold"</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">operator</span><span class="o">=</span><span class="s2">"greater_equal"</span>
 <span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="n">scores</span><span class="o">.</span><span class="n">statistics</span><span class="p">[[</span><span class="s2">&quot;source&quot;</span><span class="p">,</span> <span class="s2">&quot;target&quot;</span><span class="p">,</span> <span class="s2">&quot;score&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Retained </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">edge_fraction</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> of the edges.&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scores</span><span class="o">.</span><span class="n">statistics</span><span class="p">[[</span><span class="s2">"source"</span><span class="p">,</span> <span class="s2">"target"</span><span class="p">,</span> <span class="s2">"score"</span><span class="p">]]</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Retained </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">edge_fraction</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> of the edges."</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span>
-    <span class="s2">&quot;Isolates:&quot;</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">node</span> <span class="k">for</span> <span class="n">node</span><span class="p">,</span> <span class="n">degree</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">graph</span><span class="o">.</span><span class="n">degree</span><span class="p">()</span> <span class="k">if</span> <span class="n">degree</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="s2">"Isolates:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">node</span> <span class="k">for</span> <span class="n">node</span><span class="p">,</span> <span class="n">degree</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">graph</span><span class="o">.</span><span class="n">degree</span><span class="p">()</span> <span class="k">if</span> <span class="n">degree</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
 <span class="p">)</span>
 
 <span class="k">assert</span> <span class="n">result</span><span class="o">.</span><span class="n">graph</span><span class="o">.</span><span class="n">number_of_edges</span><span class="p">()</span> <span class="o">==</span> <span class="mi">2</span>
 <span class="k">assert</span> <span class="n">result</span><span class="o">.</span><span class="n">original_graph</span><span class="o">.</span><span class="n">number_of_edges</span><span class="p">()</span> <span class="o">==</span> <span class="mi">4</span>
 </code></pre></div>
-
 <p>The score table contains four rows. The two retained links are
 <code>design–engineering</code> and <code>engineering–research</code>, so edge retention is 50%.
 <code>support</code> remains in the result as an isolated node. The CSV column named
@@ -663,15 +686,14 @@ survived. This tutorial uses a temporary CSV and runs after a
 <h2 id="save-the-choices-as-a-pipeline">Save the choices as a pipeline<a class="headerlink" href="#save-the-choices-as-a-pipeline" title="Permanent link">&para;</a></h2>
 <p>Use a pipeline when you want to run the same method and filter again.
 The following uses <code>network</code> from the first example.</p>
-<div class="codehilite"><pre><span></span><code><span class="n">pipeline</span> <span class="o">=</span> <span class="p">(</span>
+<div class="language-python codehilite"><pre><span></span><code><span class="n">pipeline</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">nb</span><span class="o">.</span><span class="n">pipeline</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">&quot;edge_weight&quot;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">&quot;weight&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">&quot;threshold&quot;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">operator</span><span class="o">=</span><span class="s2">&quot;greater_equal&quot;</span><span class="p">,</span> <span class="n">drop_isolates</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">"edge_weight"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">"threshold"</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">operator</span><span class="o">=</span><span class="s2">"greater_equal"</span><span class="p">,</span> <span class="n">drop_isolates</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="p">)</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">network</span><span class="p">)</span>
-<span class="k">assert</span> <span class="s2">&quot;support&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">graph</span>
+<span class="k">assert</span> <span class="s2">"support"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">graph</span>
 </code></pre></div>
-
 <p><code>compute(network)</code> runs only the method. <code>run(network)</code> also applies the filter
 and constructs the resulting graph. For further exploration, see
 <a href="../../python/select/#reuse-an-existing-score-table">how to reuse a score table</a>
@@ -710,8 +732,16 @@ or <a href="../../python/compare/">compare two backbone configurations</a>.</p>
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

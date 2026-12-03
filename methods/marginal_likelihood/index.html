@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/methods/marginal_likelihood/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/methods/marginal_likelihood/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
         <title>Marginal Likelihood - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -88,7 +88,7 @@
     
   
   
-  <div class="docs-layout">
+  <div class="docs-layout docs-layout--outline">
     <aside class="docs-sidebar" data-docs-disclosure>
       <button class="docs-disclosure-button" type="button" aria-expanded="false"
               aria-controls="docs-menu" hidden>
@@ -249,7 +249,7 @@
     <li>
       <a href="../../browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../../browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="../node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="../../reference/registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -606,6 +630,51 @@
     </aside>
 
     
+      <aside class="docs-outline" data-docs-disclosure>
+        <div class="docs-outline-title">On this page</div>
+        <button class="docs-disclosure-button" type="button" aria-expanded="false"
+                aria-controls="docs-outline" hidden>
+          <i class="fa-solid fa-list" aria-hidden="true"></i> <span>On this page</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <nav id="docs-outline" aria-label="On this page">
+          
+  <ul>
+    
+      <li>
+        <a href="#how-it-works">How it works</a>
+        
+      </li>
+    
+      <li>
+        <a href="#parameters">Parameters</a>
+        
+      </li>
+    
+      <li>
+        <a href="#output-columns">Output columns</a>
+        
+      </li>
+    
+      <li>
+        <a href="#cost">Cost</a>
+        
+      </li>
+    
+      <li>
+        <a href="#run-the-method">Run the method</a>
+        
+      </li>
+    
+      <li>
+        <a href="#references">References</a>
+        
+      </li>
+    
+  </ul>
+
+        </nav>
+      </aside>
+    
 
     <main id="docs-content" class="docs-article" tabindex="-1">
       
@@ -619,42 +688,103 @@
         
 
 <h1 id="marginal-likelihood">Marginal Likelihood<a class="headerlink" href="#marginal-likelihood" title="Permanent link">&para;</a></h1>
-<p>Registered name <code>marginal_likelihood</code></p>
-<p>Uses an inclusive binomial upper tail for the observed edge count. If <code>W</code> is
-total edge count and the two endpoint strengths are <code>s</code> and <code>t</code>, the method
-uses <code>W</code> trials and probability <code>s * t / (2 * W ** 2)</code>. Use <code>weight="weight"</code>
-(default) or name a count attribute. Floating-point representations of whole
-counts are accepted. Use a continuous-weight method when the observed values
-are rates or averaged measurements.</p>
-<table>
+<p class="lede">Tests whether an edge's count is larger than expected from its endpoints'
+total counts.</p>
+<dl class="method-facts">
+<div><dt>Registered name</dt><dd><code>marginal_likelihood</code></dd></div>
+<div><dt>Scores</dt><dd>Edges</dd></div>
+<div><dt>Statistic</dt><dd><code>marginal_likelihood_pvalue</code>, lower is stronger</dd></div>
+<div><dt>Directed graphs</dt><dd>Not supported</dd></div>
+<div><dt>Weights</dt><dd>Required, positive whole numbers</dd></div>
+<div><dt>Suggested filter</dt><dd>Significance</dd></div>
+</dl>
+
+<h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
+<p>For an edge between nodes with strengths <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>i</mi></msub></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>j</mi></msub></mrow></math> in a graph with
+total count <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math>, the observed count <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math> is compared with a binomial
+null model:</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>X</mi><mi>&#x0007E;</mi><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>W</mi><mo>&#x0002C;</mo><mfrac><mrow><msub><mi>s</mi><mi>i</mi></msub><msub><mi>s</mi><mi>j</mi></msub></mrow><mrow><mn>2</mn><msup><mi>W</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace width="2em" /><mi>p</mi><mo>&#x0003D;</mo><mo movablelimits="true">Pr</mo><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mi>X</mi><mo>&#x02265;</mo><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
+<p>Floating-point values that hold whole counts are accepted. Use a
+continuous-weight method when the values are rates or averages.</p>
+<h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
+<div class="table-scroll"><table>
 <thead>
 <tr>
-<th>Target</th>
-<th>Primary statistic</th>
-<th>Preferred direction</th>
-<th>Directed input</th>
-<th>Weight requirement</th>
+<th>Parameter</th>
+<th>Default</th>
+<th>Meaning</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>edge</td>
-<td><code>marginal_likelihood_pvalue</code></td>
-<td>lower</td>
-<td>Unsupported</td>
-<td>Positive integer counts</td>
+<td><code>weight</code></td>
+<td><code>"auto"</code></td>
+<td>Edge attribute to read. <code>"auto"</code> uses <code>weight</code> when every edge has it; see <a href="../../reference/methods/#how-weights-are-chosen">how weights are chosen</a>.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
+<h2 id="output-columns">Output columns<a class="headerlink" href="#output-columns" title="Permanent link">&para;</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>marginal_likelihood_weight</code></td>
+<td>The count read from the graph.</td>
+</tr>
+<tr>
+<td><code>marginal_likelihood_source_strength</code></td>
+<td>The source's total count.</td>
+</tr>
+<tr>
+<td><code>marginal_likelihood_target_strength</code></td>
+<td>The target's total count.</td>
+</tr>
+<tr>
+<td><code>marginal_likelihood_probability</code></td>
+<td>The binomial success probability.</td>
+</tr>
+<tr>
+<td><code>marginal_likelihood_pvalue</code></td>
+<td>The p-value.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every row also has <code>edge_id</code>, <code>source</code>, and <code>target</code>, plus Netbone's internal
+<code>source_id</code> and <code>target_id</code>.</p>
+<h2 id="cost">Cost<a class="headerlink" href="#cost" title="Permanent link">&para;</a></h2>
+<p>One binomial tail per edge, so linear in the number of edges.</p>
 <h2 id="run-the-method">Run the method<a class="headerlink" href="#run-the-method" title="Permanent link">&para;</a></h2>
 <p>Use the <a href="../../reference/methods/#try-a-method">sample graph</a> or substitute a
 compatible graph of your own.</p>
-<div class="codehilite"><pre><span></span><code><span class="n">candidate</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">pipeline</span><span class="p">()</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">&quot;marginal_likelihood&quot;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">&quot;weight&quot;</span><span class="p">)</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">candidate</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">&quot;significance&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">correction</span><span class="o">=</span><span class="s2">&quot;holm&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+<div class="language-python codehilite"><pre><span></span><code><span class="n">pipeline</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">pipeline</span><span class="p">()</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">"marginal_likelihood"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">)</span>
+<span class="n">backbone</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">"significance"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">correction</span><span class="o">=</span><span class="s2">"holm"</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">backbone</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
 </code></pre></div>
-
-<p><a href="https://doi.org/10.1103/PhysRevE.93.012304">Algorithm reference</a></p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<div class="method-references">
+<ul>
+<li>Dianati, N. (2016). Unwinding the hairball graph: Pruning algorithms for weighted complex networks. Physical Review E, 93(1), 012304. <a href="https://doi.org/10.1103/PhysRevE.93.012304">doi:10.1103/PhysRevE.93.012304</a></li>
+</ul>
+<details class="bibtex">
+<summary>BibTeX</summary>
+<div class="language-bibtex codehilite"><pre><span></span><code><span class="nc">@article</span><span class="p">{</span><span class="nl">dianati2016unwinding</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Dianati, N.}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Unwinding the hairball graph: Pruning algorithms for weighted complex networks}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">journal</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Physical Review E}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{2016}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">volume</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{93}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">number</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{1}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">pages</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{012304}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">doi</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{10.1103/PhysRevE.93.012304}</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
+</div>
       
       
         <nav class="docs-pagination" aria-label="Page navigation">
@@ -689,8 +819,16 @@ compatible graph of your own.</p>
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

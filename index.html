@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="Extract, evaluate, and reproduce network backbones with Python or the local web app.">
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/">
-        <link rel="shortcut icon" href="img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Extract, evaluate, and reproduce network backbones with Python or the local web app.">
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/">
+  <link rel="icon" type="image/svg+xml" href="assets/netbone-logo.svg">
+
         <title>Netbone</title>
         <link href="css/bootstrap.min.css" rel="stylesheet">
         <link href="css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href=".">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -249,7 +249,7 @@
     <li>
       <a href="browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="methods/lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="methods/planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="methods/glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="methods/node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="reference/registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="help/">
@@ -613,11 +637,84 @@
         
 
 <div class="docs-hero">
+<div class="docs-hero-text">
 <h1 id="netbone">Netbone<a class="headerlink" href="#netbone" title="Permanent link">&para;</a></h1>
 <p class="intro">Extract a smaller graph from a network, inspect why its edges or nodes were
 selected, and measure what the reduction preserves.</p>
 <p><a class="docs-button" href="browser/sample-demo/">Try the web demo</a>
-<a class="docs-button docs-button-secondary" href="start/first-backbone/">Run your first Python analysis</a></p>
+<a class="docs-button docs-button-secondary" href="start/first-backbone/">Get started in Python</a></p>
+</div>
+<figure class="docs-hero-figure">
+<svg viewBox="0 0 520 214" role="img" aria-labelledby="hero-figure-title">
+<title id="hero-figure-title">A network of ten nodes and twenty links, and its backbone of nine links that keeps every node connected</title>
+<g>
+<line class="hero-edge" x1="32" y1="46" x2="102" y2="22"/>
+<line class="hero-edge" x1="102" y1="22" x2="176" y2="40"/>
+<line class="hero-edge" x1="176" y1="40" x2="212" y2="110"/>
+<line class="hero-edge" x1="212" y1="110" x2="172" y2="178"/>
+<line class="hero-edge" x1="172" y1="178" x2="96" y2="190"/>
+<line class="hero-edge" x1="96" y1="190" x2="28" y2="140"/>
+<line class="hero-edge" x1="28" y1="140" x2="32" y2="46"/>
+<line class="hero-edge" x1="32" y1="46" x2="82" y2="104"/>
+<line class="hero-edge" x1="102" y1="22" x2="82" y2="104"/>
+<line class="hero-edge" x1="102" y1="22" x2="142" y2="98"/>
+<line class="hero-edge" x1="176" y1="40" x2="142" y2="98"/>
+<line class="hero-edge" x1="212" y1="110" x2="142" y2="98"/>
+<line class="hero-edge" x1="82" y1="104" x2="142" y2="98"/>
+<line class="hero-edge" x1="82" y1="104" x2="28" y2="140"/>
+<line class="hero-edge" x1="82" y1="104" x2="124" y2="150"/>
+<line class="hero-edge" x1="142" y1="98" x2="124" y2="150"/>
+<line class="hero-edge" x1="124" y1="150" x2="172" y2="178"/>
+<line class="hero-edge" x1="124" y1="150" x2="96" y2="190"/>
+<line class="hero-edge" x1="142" y1="98" x2="172" y2="178"/>
+<line class="hero-edge" x1="82" y1="104" x2="96" y2="190"/>
+<circle class="hero-node" cx="32" cy="46" r="5"/>
+<circle class="hero-node" cx="102" cy="22" r="5"/>
+<circle class="hero-node" cx="176" cy="40" r="5"/>
+<circle class="hero-node" cx="212" cy="110" r="5"/>
+<circle class="hero-node" cx="172" cy="178" r="5"/>
+<circle class="hero-node" cx="96" cy="190" r="5"/>
+<circle class="hero-node" cx="28" cy="140" r="5"/>
+<circle class="hero-node" cx="82" cy="104" r="6.5"/>
+<circle class="hero-node" cx="142" cy="98" r="6.5"/>
+<circle class="hero-node" cx="124" cy="150" r="5"/>
+</g>
+<path class="hero-arrow" d="M244 107 H276 M268 99 L277 107 L268 115"/>
+<g>
+<line class="hero-edge" x1="316" y1="46" x2="386" y2="22" opacity=".55"/>
+<line class="hero-edge" x1="386" y1="22" x2="460" y2="40" opacity=".55"/>
+<line class="hero-edge" x1="460" y1="40" x2="496" y2="110" opacity=".55"/>
+<line class="hero-edge" x1="496" y1="110" x2="456" y2="178" opacity=".55"/>
+<line class="hero-edge" x1="456" y1="178" x2="380" y2="190" opacity=".55"/>
+<line class="hero-edge" x1="380" y1="190" x2="312" y2="140" opacity=".55"/>
+<line class="hero-edge" x1="312" y1="140" x2="316" y2="46" opacity=".55"/>
+<line class="hero-edge" x1="386" y1="22" x2="426" y2="98" opacity=".55"/>
+<line class="hero-edge" x1="366" y1="104" x2="408" y2="150" opacity=".55"/>
+<line class="hero-edge" x1="426" y1="98" x2="456" y2="178" opacity=".55"/>
+<line class="hero-edge" x1="366" y1="104" x2="380" y2="190" opacity=".55"/>
+<line class="hero-edge hero-edge--kept" x1="316" y1="46" x2="366" y2="104"/>
+<line class="hero-edge hero-edge--kept" x1="386" y1="22" x2="366" y2="104"/>
+<line class="hero-edge hero-edge--kept" x1="460" y1="40" x2="426" y2="98"/>
+<line class="hero-edge hero-edge--kept" x1="496" y1="110" x2="426" y2="98"/>
+<line class="hero-edge hero-edge--kept" x1="366" y1="104" x2="426" y2="98"/>
+<line class="hero-edge hero-edge--kept" x1="366" y1="104" x2="312" y2="140"/>
+<line class="hero-edge hero-edge--kept" x1="426" y1="98" x2="408" y2="150"/>
+<line class="hero-edge hero-edge--kept" x1="408" y1="150" x2="456" y2="178"/>
+<line class="hero-edge hero-edge--kept" x1="408" y1="150" x2="380" y2="190"/>
+<circle class="hero-node hero-node--kept" cx="316" cy="46" r="5"/>
+<circle class="hero-node hero-node--kept" cx="386" cy="22" r="5"/>
+<circle class="hero-node hero-node--kept" cx="460" cy="40" r="5"/>
+<circle class="hero-node hero-node--kept" cx="496" cy="110" r="5"/>
+<circle class="hero-node hero-node--kept" cx="456" cy="178" r="5"/>
+<circle class="hero-node hero-node--kept" cx="380" cy="190" r="5"/>
+<circle class="hero-node hero-node--kept" cx="312" cy="140" r="5"/>
+<circle class="hero-node hero-node--kept" cx="366" cy="104" r="6.5"/>
+<circle class="hero-node hero-node--kept" cx="426" cy="98" r="6.5"/>
+<circle class="hero-node hero-node--kept" cx="408" cy="150" r="5"/>
+</g>
+</svg>
+<figcaption><span>Network</span><span>Backbone</span></figcaption>
+</figure>
 </div>
 <div class="guide-grid">
 <section>
@@ -625,7 +722,7 @@ selected, and measure what the reduction preserves.</p>
 <h2 id="prepare-a-network">Prepare a network<a class="headerlink" href="#prepare-a-network" title="Permanent link">&para;</a></h2>
 <p>Load a CSV edge list, read GraphML, work with NetworkX directly, or aggregate
 time-stamped interactions before scoring.</p>
-<p><a href="python/inputs/">Prepare graph inputs</a></p>
+<p><a href="python/inputs/">Prepare network inputs</a></p>
 </section>
 <section>
 <div class="guide-icon"><i class="fa-solid fa-filter" aria-hidden="true"></i></div>
@@ -654,10 +751,24 @@ uses the same analysis engine and ships with the package. If you already know
 the object or method you need, go to the <a href="reference/pipelines/">Python reference</a>
 or the <a href="reference/methods/">method catalog</a>.</p>
 <h2 id="cite-netbone">Cite Netbone<a class="headerlink" href="#cite-netbone" title="Permanent link">&para;</a></h2>
+<p>If you use Netbone in published work, cite the paper that introduced it.
+Each <a href="reference/methods/">method page</a> also lists the papers that define
+that method, so cite those for the methods you report.</p>
 <p>Yassin, A., Haidar, A., Cherifi, H., Seba, H., &amp; Togni, O. (2023).
 <em>An evaluation tool for backbone extraction techniques in weighted complex
 networks</em>. Scientific Reports, 13, Article 17000.
-<a href="https://doi.org/10.1038/s41598-023-42076-3">Journal article</a></p>
+<a href="https://doi.org/10.1038/s41598-023-42076-3">doi:10.1038/s41598-023-42076-3</a></p>
+<div class="language-bibtex codehilite"><pre><span></span><code><span class="nc">@article</span><span class="p">{</span><span class="nl">yassin2023netbone</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Yassin, Ali and Haidar, Abbas and Cherifi, Hocine and Seba, Hamida and Togni, Olivier}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{An evaluation tool for backbone extraction techniques in weighted complex networks}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">journal</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Scientific Reports}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{2023}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">volume</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{13}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">number</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{1}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">pages</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{17000}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">doi</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{10.1038/s41598-023-42076-3}</span>
+<span class="p">}</span>
+</code></pre></div>
       
       
     </main>
@@ -667,8 +778,16 @@ networks</em>. Scientific Reports, 13, Article 17000.
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href=".#cite-netbone">Cite Netbone</a></li>
+      <li><a href="changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="js/bootstrap.bundle.min.js"></script>
         <script>
@@ -746,5 +865,5 @@ networks</em>. Scientific Reports, 13, Article 17000.
 
 <!--
 MkDocs version : 1.6.1
-Build Date UTC : 2026-11-16 22:54:58.550931+00:00
+Build Date UTC : 2026-12-03 05:06:04.833079+00:00
 -->

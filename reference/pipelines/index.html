@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/reference/pipelines/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/reference/pipelines/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
         <title>Pipelines and results - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -249,7 +249,7 @@
     <li>
       <a href="../../browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../../browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../../methods/lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../../methods/planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../../methods/glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="../../methods/node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="../registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -875,7 +899,7 @@ filter produces a <code>Selection</code>. Running the full pipeline produces a
 
 
 <h3 id="netbone.Pipeline.compute" class="doc doc-heading">
-            <code class=" language-python"><span class="n">compute</span><span class="p">(</span><span class="n">graph_or_network</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">compute</span><span class="p">(</span><span class="n">graph_or_network</span><span class="p">)</span></code>
 
 <a href="#netbone.Pipeline.compute" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -893,7 +917,7 @@ filter produces a <code>Selection</code>. Running the full pipeline produces a
 
 
 <h3 id="netbone.Pipeline.describe" class="doc doc-heading">
-            <code class=" language-python"><span class="n">describe</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">describe</span><span class="p">()</span></code>
 
 <a href="#netbone.Pipeline.describe" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -911,7 +935,7 @@ filter produces a <code>Selection</code>. Running the full pipeline produces a
 
 
 <h3 id="netbone.Pipeline.filter" class="doc doc-heading">
-            <code class=" language-python"><span class="nb">filter</span><span class="p">(</span><span class="n">strategy</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="nb">filter</span><span class="p">(</span><span class="n">strategy</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
 
 <a href="#netbone.Pipeline.filter" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -922,7 +946,7 @@ filter produces a <code>Selection</code>. Running the full pipeline produces a
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -965,11 +989,11 @@ filter produces a <code>Selection</code>. Running the full pipeline produces a
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -988,7 +1012,7 @@ filter produces a <code>Selection</code>. Running the full pipeline produces a
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -999,7 +1023,7 @@ filter produces a <code>Selection</code>. Running the full pipeline produces a
 
 
 <h3 id="netbone.Pipeline.from_dict" class="doc doc-heading">
-            <code class=" language-python"><span class="n">from_dict</span><span class="p">(</span><span class="n">config</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">from_dict</span><span class="p">(</span><span class="n">config</span><span class="p">)</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
@@ -1017,7 +1041,7 @@ filter callables must be recreated in Python and attached with
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -1044,11 +1068,11 @@ filter callables must be recreated in Python and attached with
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1069,7 +1093,7 @@ filter is present.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -1080,7 +1104,7 @@ filter is present.</p>
 
 
 <h3 id="netbone.Pipeline.from_json" class="doc doc-heading">
-            <code class=" language-python"><span class="n">from_json</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">from_json</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
@@ -1095,7 +1119,7 @@ filter is present.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -1123,11 +1147,11 @@ filter is present.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1157,7 +1181,7 @@ JSON.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -1168,7 +1192,7 @@ JSON.</p>
 
 
 <h3 id="netbone.Pipeline.run" class="doc doc-heading">
-            <code class=" language-python"><span class="n">run</span><span class="p">(</span><span class="n">graph_or_network</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">run</span><span class="p">(</span><span class="n">graph_or_network</span><span class="p">)</span></code>
 
 <a href="#netbone.Pipeline.run" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1179,7 +1203,7 @@ JSON.</p>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1210,7 +1234,7 @@ extracted by this release.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -1221,7 +1245,7 @@ extracted by this release.</p>
 
 
 <h3 id="netbone.Pipeline.score" class="doc doc-heading">
-            <code class=" language-python"><span class="n">score</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">score</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
 
 <a href="#netbone.Pipeline.score" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1232,7 +1256,7 @@ extracted by this release.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -1275,11 +1299,11 @@ extracted by this release.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1298,7 +1322,7 @@ extracted by this release.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -1309,7 +1333,7 @@ extracted by this release.</p>
 
 
 <h3 id="netbone.Pipeline.to_dict" class="doc doc-heading">
-            <code class=" language-python"><span class="n">to_dict</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">to_dict</span><span class="p">()</span></code>
 
 <a href="#netbone.Pipeline.to_dict" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1327,7 +1351,7 @@ extracted by this release.</p>
 
 
 <h3 id="netbone.Pipeline.to_json" class="doc doc-heading">
-            <code class=" language-python"><span class="n">to_json</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">to_json</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span></code>
 
 <a href="#netbone.Pipeline.to_json" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1338,7 +1362,7 @@ extracted by this release.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -1381,11 +1405,11 @@ extracted by this release.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1415,7 +1439,7 @@ filter, which cannot be reliably restored from JSON.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -1509,7 +1533,7 @@ filter, which cannot be reliably restored from JSON.</p>
 
 
 <h4 id="netbone.pipeline.Pipeline.compute" class="doc doc-heading">
-            <code class=" language-python"><span class="n">compute</span><span class="p">(</span><span class="n">graph_or_network</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">compute</span><span class="p">(</span><span class="n">graph_or_network</span><span class="p">)</span></code>
 
 <a href="#netbone.pipeline.Pipeline.compute" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -1527,7 +1551,7 @@ filter, which cannot be reliably restored from JSON.</p>
 
 
 <h4 id="netbone.pipeline.Pipeline.describe" class="doc doc-heading">
-            <code class=" language-python"><span class="n">describe</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">describe</span><span class="p">()</span></code>
 
 <a href="#netbone.pipeline.Pipeline.describe" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -1545,7 +1569,7 @@ filter, which cannot be reliably restored from JSON.</p>
 
 
 <h4 id="netbone.pipeline.Pipeline.filter" class="doc doc-heading">
-            <code class=" language-python"><span class="nb">filter</span><span class="p">(</span><span class="n">strategy</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="nb">filter</span><span class="p">(</span><span class="n">strategy</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
 
 <a href="#netbone.pipeline.Pipeline.filter" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -1556,7 +1580,7 @@ filter, which cannot be reliably restored from JSON.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -1599,11 +1623,11 @@ filter, which cannot be reliably restored from JSON.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1622,7 +1646,7 @@ filter, which cannot be reliably restored from JSON.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -1633,7 +1657,7 @@ filter, which cannot be reliably restored from JSON.</p>
 
 
 <h4 id="netbone.pipeline.Pipeline.from_dict" class="doc doc-heading">
-            <code class=" language-python"><span class="n">from_dict</span><span class="p">(</span><span class="n">config</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">from_dict</span><span class="p">(</span><span class="n">config</span><span class="p">)</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
@@ -1651,7 +1675,7 @@ filter callables must be recreated in Python and attached with
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -1678,11 +1702,11 @@ filter callables must be recreated in Python and attached with
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1703,7 +1727,7 @@ filter is present.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -1714,7 +1738,7 @@ filter is present.</p>
 
 
 <h4 id="netbone.pipeline.Pipeline.from_json" class="doc doc-heading">
-            <code class=" language-python"><span class="n">from_json</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">from_json</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
@@ -1729,7 +1753,7 @@ filter is present.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -1757,11 +1781,11 @@ filter is present.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1791,7 +1815,7 @@ JSON.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -1802,7 +1826,7 @@ JSON.</p>
 
 
 <h4 id="netbone.pipeline.Pipeline.run" class="doc doc-heading">
-            <code class=" language-python"><span class="n">run</span><span class="p">(</span><span class="n">graph_or_network</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">run</span><span class="p">(</span><span class="n">graph_or_network</span><span class="p">)</span></code>
 
 <a href="#netbone.pipeline.Pipeline.run" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -1813,7 +1837,7 @@ JSON.</p>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1844,7 +1868,7 @@ extracted by this release.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -1855,7 +1879,7 @@ extracted by this release.</p>
 
 
 <h4 id="netbone.pipeline.Pipeline.score" class="doc doc-heading">
-            <code class=" language-python"><span class="n">score</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">score</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
 
 <a href="#netbone.pipeline.Pipeline.score" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -1866,7 +1890,7 @@ extracted by this release.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -1909,11 +1933,11 @@ extracted by this release.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -1932,7 +1956,7 @@ extracted by this release.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -1943,7 +1967,7 @@ extracted by this release.</p>
 
 
 <h4 id="netbone.pipeline.Pipeline.to_dict" class="doc doc-heading">
-            <code class=" language-python"><span class="n">to_dict</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">to_dict</span><span class="p">()</span></code>
 
 <a href="#netbone.pipeline.Pipeline.to_dict" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -1961,7 +1985,7 @@ extracted by this release.</p>
 
 
 <h4 id="netbone.pipeline.Pipeline.to_json" class="doc doc-heading">
-            <code class=" language-python"><span class="n">to_json</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">to_json</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span></code>
 
 <a href="#netbone.pipeline.Pipeline.to_json" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -1972,7 +1996,7 @@ extracted by this release.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Name</th>
@@ -2015,11 +2039,11 @@ extracted by this release.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
-    <table>
+    <div class="table-scroll"><table>
       <thead>
         <tr>
           <th>Type</th>
@@ -2049,7 +2073,7 @@ filter, which cannot be reliably restored from JSON.</p>
             </td>
           </tr>
       </tbody>
-    </table>
+    </table></div>
 
 
     </div>
@@ -2069,7 +2093,7 @@ filter, which cannot be reliably restored from JSON.</p>
 
 
 <h3 id="netbone.pipeline.filter_scores" class="doc doc-heading">
-            <code class=" language-python"><span class="n">filter_scores</span><span class="p">(</span><span class="n">graph_or_network</span><span class="p">,</span> <span class="n">method_result</span><span class="p">,</span> <span class="n">strategy</span><span class="o">=</span><span class="s1">&#39;threshold&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">filter_scores</span><span class="p">(</span><span class="n">graph_or_network</span><span class="p">,</span> <span class="n">method_result</span><span class="p">,</span> <span class="n">strategy</span><span class="o">=</span><span class="s1">'threshold'</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
 
 <a href="#netbone.pipeline.filter_scores" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -2087,7 +2111,7 @@ filter, which cannot be reliably restored from JSON.</p>
 
 
 <h3 id="netbone.pipeline.pipeline" class="doc doc-heading">
-            <code class=" language-python"><span class="n">pipeline</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">pipeline</span><span class="p">()</span></code>
 
 <a href="#netbone.pipeline.pipeline" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -2105,7 +2129,7 @@ filter, which cannot be reliably restored from JSON.</p>
 
 
 <h3 id="netbone.pipeline.score" class="doc doc-heading">
-            <code class=" language-python"><span class="n">score</span><span class="p">(</span><span class="n">graph_or_network</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;edge_weight&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">score</span><span class="p">(</span><span class="n">graph_or_network</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'edge_weight'</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
 
 <a href="#netbone.pipeline.score" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -2131,7 +2155,7 @@ filter, which cannot be reliably restored from JSON.</p>
 
 
 <h2 id="netbone.score" class="doc doc-heading">
-            <code class=" language-python"><span class="n">score</span><span class="p">(</span><span class="n">graph_or_network</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;edge_weight&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">score</span><span class="p">(</span><span class="n">graph_or_network</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'edge_weight'</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
 
 <a href="#netbone.score" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -2149,7 +2173,7 @@ filter, which cannot be reliably restored from JSON.</p>
 
 
 <h2 id="netbone.filter_scores" class="doc doc-heading">
-            <code class=" language-python"><span class="n">filter_scores</span><span class="p">(</span><span class="n">graph_or_network</span><span class="p">,</span> <span class="n">method_result</span><span class="p">,</span> <span class="n">strategy</span><span class="o">=</span><span class="s1">&#39;threshold&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
+            <code class="codehilite language-python"><span class="n">filter_scores</span><span class="p">(</span><span class="n">graph_or_network</span><span class="p">,</span> <span class="n">method_result</span><span class="p">,</span> <span class="n">strategy</span><span class="o">=</span><span class="s1">'threshold'</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span></code>
 
 <a href="#netbone.filter_scores" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -2209,7 +2233,7 @@ filter, which cannot be reliably restored from JSON.</p>
 
 
 <h3 id="netbone.MethodResult.to_dict" class="doc doc-heading">
-            <code class=" language-python"><span class="n">to_dict</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">to_dict</span><span class="p">()</span></code>
 
 <a href="#netbone.MethodResult.to_dict" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -2277,7 +2301,7 @@ filter, which cannot be reliably restored from JSON.</p>
 
 
 <h3 id="netbone.Selection.summary" class="doc doc-heading">
-            <code class=" language-python"><span class="n">summary</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">summary</span><span class="p">()</span></code>
 
 <a href="#netbone.Selection.summary" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -2295,7 +2319,7 @@ filter, which cannot be reliably restored from JSON.</p>
 
 
 <h3 id="netbone.Selection.to_dict" class="doc doc-heading">
-            <code class=" language-python"><span class="n">to_dict</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">to_dict</span><span class="p">()</span></code>
 
 <a href="#netbone.Selection.to_dict" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -2361,7 +2385,7 @@ filter, which cannot be reliably restored from JSON.</p>
 
 
 <h3 id="netbone.BackboneResult.edge_fraction" class="doc doc-heading">
-            <code class=" language-python"><span class="n">edge_fraction</span></code>
+            <code class="codehilite language-python"><span class="n">edge_fraction</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-property"><code>property</code></small>
@@ -2383,7 +2407,7 @@ filter, which cannot be reliably restored from JSON.</p>
 
 
 <h3 id="netbone.BackboneResult.node_fraction" class="doc doc-heading">
-            <code class=" language-python"><span class="n">node_fraction</span></code>
+            <code class="codehilite language-python"><span class="n">node_fraction</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-property"><code>property</code></small>
@@ -2405,7 +2429,7 @@ filter, which cannot be reliably restored from JSON.</p>
 
 
 <h3 id="netbone.BackboneResult.statistics" class="doc doc-heading">
-            <code class=" language-python"><span class="n">statistics</span></code>
+            <code class="codehilite language-python"><span class="n">statistics</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-property"><code>property</code></small>
@@ -2429,7 +2453,7 @@ filter, which cannot be reliably restored from JSON.</p>
 
 
 <h3 id="netbone.BackboneResult.summary" class="doc doc-heading">
-            <code class=" language-python"><span class="n">summary</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">summary</span><span class="p">()</span></code>
 
 <a href="#netbone.BackboneResult.summary" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -2447,7 +2471,7 @@ filter, which cannot be reliably restored from JSON.</p>
 
 
 <h3 id="netbone.BackboneResult.to_dict" class="doc doc-heading">
-            <code class=" language-python"><span class="n">to_dict</span><span class="p">()</span></code>
+            <code class="codehilite language-python"><span class="n">to_dict</span><span class="p">()</span></code>
 
 <a href="#netbone.BackboneResult.to_dict" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -2629,11 +2653,11 @@ filter, which cannot be reliably restored from JSON.</p>
         <nav class="docs-pagination" aria-label="Page navigation">
           
   
-    <a rel="prev" class="docs-page-link" href="../../methods/node_betweenness/">
+    <a rel="prev" class="docs-page-link" href="../../filters/default/">
       <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
       <span>
         <small>Previous</small>
-        <strong>Node Betweenness</strong>
+        <strong>Method default</strong>
       </span>
     </a>
   
@@ -2658,8 +2682,16 @@ filter, which cannot be reliably restored from JSON.</p>
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/start/install/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/start/install/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
         <title>Install Netbone - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -249,7 +249,7 @@
     <li>
       <a href="../../browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../../browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../../methods/lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../../methods/planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../../methods/glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="../../methods/node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="../../reference/registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -617,6 +641,11 @@
   <ul>
     
       <li>
+        <a href="#install-from-pypi">Install from PyPI</a>
+        
+      </li>
+    
+      <li>
         <a href="#install-from-source">Install from source</a>
         
       </li>
@@ -646,17 +675,12 @@
 <h1 id="install-netbone">Install Netbone<a class="headerlink" href="#install-netbone" title="Permanent link">&para;</a></h1>
 <p>Use Python 3.11 or later. The distribution and import are both named
 <code>netbone</code>. The core dependencies are NetworkX and pandas.</p>
-<p>These instructions target the 0.3.0 source tree. Install from a checkout to get
-the pipeline API and local web app described here. The <a href="https://pypi.org/project/netbone/0.2.3/">0.2.3 PyPI release</a>
-belongs to the earlier GitLab codebase.</p>
-<h2 id="install-from-source">Install from source<a class="headerlink" href="#install-from-source" title="Permanent link">&para;</a></h2>
-<p>Clone the <a href="https://github.com/al1yass2n/netbone">GitHub repository</a> and run the
-following from its root.</p>
-<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<h2 id="install-from-pypi">Install from PyPI<a class="headerlink" href="#install-from-pypi" title="Permanent link">&para;</a></h2>
+<p>Create a virtual environment first.</p>
+<div class="language-bash codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
 </code></pre></div>
-
 <p>Activate the environment for your shell.</p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Shell</th>
@@ -677,16 +701,30 @@ following from its root.</p>
 <td><code>.venv\Scripts\activate.bat</code></td>
 </tr>
 </tbody>
-</table>
-<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
-python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import netbone; print(netbone.__version__)&quot;</span>
+</table></div>
+<div class="language-bash codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>netbone
+python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import netbone; print(netbone.__version__)"</span>
 </code></pre></div>
-
-<p>You should see <code>0.3.0</code> when installing this version of the source tree. The
-browser app is included in this install.</p>
+<p>You should see <code>0.3.0</code> or later. The browser app is included in this
+install. Start it with <code>python -m netbone.webapp</code>, which works whether or not
+Python's scripts folder is on your <code>PATH</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Coming from 0.2.x</p>
+<p>Netbone 0.3.0 is a new codebase, so code written for 0.2.x needs to be
+ported. The 0.2.x releases came from the
+<a href="https://gitlab.liris.cnrs.fr/coregraphie/netbone">earlier GitLab project</a>.
+To keep using them, install <code>python -m pip install "netbone&lt;0.3"</code>.</p>
+</div>
+<h2 id="install-from-source">Install from source<a class="headerlink" href="#install-from-source" title="Permanent link">&para;</a></h2>
+<p>To work on Netbone itself, clone the
+<a href="https://github.com/al1yass2n/netbone">GitHub repository</a> and run
+<code>python -m pip install .</code> from its root in an activated environment. See the
+<a href="../../develop/">development guide</a> for the full setup.</p>
 <h2 id="optional-tools">Optional tools<a class="headerlink" href="#optional-tools" title="Permanent link">&para;</a></h2>
-<p>Run the command for the extra you need from the same checkout.</p>
-<table>
+<p>Install the extra you need. From a source checkout, use <code>".[viz]"</code> in place
+of <code>"netbone[viz]"</code>. The <code>dev</code> and <code>docs</code> extras are for working in a
+checkout.</p>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Extra</th>
@@ -697,12 +735,12 @@ browser app is included in this install.</p>
 <tbody>
 <tr>
 <td><code>viz</code></td>
-<td><code>python -m pip install ".[viz]"</code></td>
+<td><code>python -m pip install "netbone[viz]"</code></td>
 <td>Matplotlib plotting helpers</td>
 </tr>
 <tr>
 <td><code>ml</code></td>
-<td><code>python -m pip install ".[ml]"</code></td>
+<td><code>python -m pip install "netbone[ml]"</code></td>
 <td>scikit-learn for Link Prediction Isolation Forest</td>
 </tr>
 <tr>
@@ -716,7 +754,7 @@ browser app is included in this install.</p>
 <td>The documentation builder and Python API handler</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Continue with <a href="../first-backbone/">your first Python backbone</a> or
 <a href="../../browser/launch/">launch the browser app</a>.</p>
       
@@ -753,8 +791,16 @@ browser app is included in this install.</p>
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>

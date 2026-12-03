@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        
-        <link rel="canonical" href="https://al1yass2n.github.io/netbone/methods/h_backbone/">
-        <link rel="shortcut icon" href="../../img/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="canonical" href="https://al1yass2n.github.io/netbone/methods/h_backbone/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/netbone-logo.svg">
+
         <title>H-Backbone - Netbone</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
             <div class="container">
   <a class="docs-skip" href="#docs-content">Skip to content</a>
   <a class="navbar-brand docs-brand" href="../..">
-    <span class="docs-brand-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+    <img class="docs-brand-icon" src="../../assets/netbone-logo.svg" alt="" width="36" height="36">
     Netbone
   </a>
 
@@ -88,7 +88,7 @@
     
   
   
-  <div class="docs-layout">
+  <div class="docs-layout docs-layout--outline">
     <aside class="docs-sidebar" data-docs-disclosure>
       <button class="docs-disclosure-button" type="button" aria-expanded="false"
               aria-controls="docs-menu" hidden>
@@ -249,7 +249,7 @@
     <li>
       <a href="../../browser/import/">
         
-        <span>Import a network</span>
+        <span>Import a network in the browser</span>
       </a>
     </li>
   
@@ -258,7 +258,7 @@
     <li>
       <a href="../../browser/evaluate/">
         
-        <span>Compare and sweep</span>
+        <span>Compare, sweep, and export in the browser</span>
       </a>
     </li>
   
@@ -318,7 +318,7 @@
     <li>
       <a href="../lans/">
         
-        <span>Locally Adaptive Network Sparsification</span>
+        <span>LANS</span>
       </a>
     </li>
   
@@ -390,7 +390,7 @@
     <li>
       <a href="../planar_maximally_filtered_graph/">
         
-        <span>Planar Maximally Filtered Graph</span>
+        <span>PMFG</span>
       </a>
     </li>
   
@@ -435,7 +435,7 @@
     <li>
       <a href="../glanb/">
         
-        <span>Globally and Locally Adaptive Network Backbone</span>
+        <span>GLANB</span>
       </a>
     </li>
   
@@ -463,6 +463,57 @@
       <a href="../node_betweenness/">
         
         <span>Node Betweenness</span>
+      </a>
+    </li>
+  
+
+        </ul>
+      </details>
+    </li>
+  
+
+  
+    <li>
+      <details class="docs-section">
+        <summary>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>
+          <span>Filters</span>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <ul>
+          
+  
+    <li>
+      <a href="../../filters/threshold/">
+        
+        <span>Threshold</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/fraction/">
+        
+        <span>Fraction</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/significance/">
+        
+        <span>Significance</span>
+      </a>
+    </li>
+  
+
+  
+    <li>
+      <a href="../../filters/default/">
+        
+        <span>Method default</span>
       </a>
     </li>
   
@@ -522,43 +573,7 @@
     <li>
       <a href="../../reference/registry/">
         
-        <span>Registry discovery</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/threshold/">
-        
-        <span>Threshold</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/fraction/">
-        
-        <span>Fraction</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/significance/">
-        
-        <span>Significance</span>
-      </a>
-    </li>
-  
-
-  
-    <li>
-      <a href="../../filters/default/">
-        
-        <span>Method default</span>
+        <span>Registry and helpers</span>
       </a>
     </li>
   
@@ -578,6 +593,15 @@
         </summary>
         <ul>
           
+  
+    <li>
+      <a href="../../changelog/">
+        
+        <span>Release notes</span>
+      </a>
+    </li>
+  
+
   
     <li>
       <a href="../../help/">
@@ -606,6 +630,51 @@
     </aside>
 
     
+      <aside class="docs-outline" data-docs-disclosure>
+        <div class="docs-outline-title">On this page</div>
+        <button class="docs-disclosure-button" type="button" aria-expanded="false"
+                aria-controls="docs-outline" hidden>
+          <i class="fa-solid fa-list" aria-hidden="true"></i> <span>On this page</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <nav id="docs-outline" aria-label="On this page">
+          
+  <ul>
+    
+      <li>
+        <a href="#how-it-works">How it works</a>
+        
+      </li>
+    
+      <li>
+        <a href="#parameters">Parameters</a>
+        
+      </li>
+    
+      <li>
+        <a href="#output-columns">Output columns</a>
+        
+      </li>
+    
+      <li>
+        <a href="#cost">Cost</a>
+        
+      </li>
+    
+      <li>
+        <a href="#run-the-method">Run the method</a>
+        
+      </li>
+    
+      <li>
+        <a href="#references">References</a>
+        
+      </li>
+    
+  </ul>
+
+        </nav>
+      </aside>
+    
 
     <main id="docs-content" class="docs-article" tabindex="-1">
       
@@ -619,43 +688,104 @@
         
 
 <h1 id="h-backbone">H-Backbone<a class="headerlink" href="#h-backbone" title="Permanent link">&para;</a></h1>
-<p>Registered name <code>h_backbone</code></p>
-<p>Finds two h-index cutoffs, one over raw weights and one over unnormalized edge
-betweenness divided by the number of nodes. A link is marked if it meets at
-least one positive cutoff. This combines raw strength with a shortest-path
-measure of bridging.</p>
-<p>Use <code>weight="weight"</code> (default) and <code>distance_transform="inverse"</code> for
-strengths or <code>"identity"</code> for path distances. Inspect <code>h_backbone_h_strength</code>
-and <code>h_backbone_h_bridge</code> in the score table for the chosen cutoffs.</p>
-<table>
+<p class="lede">Combines strong links and bridging links, each chosen by an h-index cutoff.</p>
+<dl class="method-facts">
+<div><dt>Registered name</dt><dd><code>h_backbone</code></dd></div>
+<div><dt>Scores</dt><dd>Edges</dd></div>
+<div><dt>Statistic</dt><dd><code>h_backbone_selected</code>, higher is stronger</dd></div>
+<div><dt>Directed graphs</dt><dd>Not supported</dd></div>
+<div><dt>Weights</dt><dd>Required, positive</dd></div>
+<div><dt>Suggested filter</dt><dd>Selection flag = 1</dd></div>
+</dl>
+
+<h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
+<p>Two h-index cutoffs are computed. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>s</mi></msub></mrow></math> is the largest <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math> such that <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math>
+edges have weight at least <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math>. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>b</mi></msub></mrow></math> is the same over the bridging score,
+the unnormalized edge betweenness divided by the number of nodes. An edge is
+kept if it meets at least one positive cutoff.</p>
+<h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
+<div class="table-scroll"><table>
 <thead>
 <tr>
-<th>Target</th>
-<th>Primary statistic</th>
-<th>Preferred direction</th>
-<th>Directed input</th>
-<th>Weight requirement</th>
+<th>Parameter</th>
+<th>Default</th>
+<th>Meaning</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>edge</td>
-<td><code>h_backbone_selected</code></td>
-<td>higher</td>
-<td>Unsupported</td>
-<td>Positive</td>
+<td><code>weight</code></td>
+<td><code>"auto"</code></td>
+<td>Edge attribute to read. <code>"auto"</code> uses <code>weight</code> when every edge has it; see <a href="../../reference/methods/#how-weights-are-chosen">how weights are chosen</a>.</td>
+</tr>
+<tr>
+<td><code>distance_transform</code></td>
+<td><code>"inverse"</code></td>
+<td><code>"inverse"</code> reads larger weights as stronger, closer ties and uses <code>1 / weight</code> as path length. <code>"identity"</code> reads the weight as a length.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
+<h2 id="output-columns">Output columns<a class="headerlink" href="#output-columns" title="Permanent link">&para;</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>h_backbone_weight</code></td>
+<td>The weight read from the graph.</td>
+</tr>
+<tr>
+<td><code>h_backbone_bridge</code></td>
+<td>The bridging score.</td>
+</tr>
+<tr>
+<td><code>h_backbone_h_strength</code></td>
+<td>The weight cutoff <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>s</mi></msub></mrow></math>.</td>
+</tr>
+<tr>
+<td><code>h_backbone_h_bridge</code></td>
+<td>The bridging cutoff <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>b</mi></msub></mrow></math>.</td>
+</tr>
+<tr>
+<td><code>h_backbone_selected</code></td>
+<td>1 for a kept edge, 0 otherwise.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every row also has <code>edge_id</code>, <code>source</code>, and <code>target</code>, plus Netbone's internal
+<code>source_id</code> and <code>target_id</code>.</p>
+<h2 id="cost">Cost<a class="headerlink" href="#cost" title="Permanent link">&para;</a></h2>
+<p>Dominated by edge betweenness: about <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mi>m</mi><mo>&#x0002B;</mo><msup><mi>n</mi><mn>2</mn></msup><mi>log</mi><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math>.</p>
 <h2 id="run-the-method">Run the method<a class="headerlink" href="#run-the-method" title="Permanent link">&para;</a></h2>
 <p>Use the <a href="../../reference/methods/#try-a-method">sample graph</a> or substitute a
 compatible graph of your own.</p>
-<div class="codehilite"><pre><span></span><code><span class="n">candidate</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">pipeline</span><span class="p">()</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">&quot;h_backbone&quot;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">&quot;weight&quot;</span><span class="p">)</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">candidate</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">&quot;default&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+<div class="language-python codehilite"><pre><span></span><code><span class="n">pipeline</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">pipeline</span><span class="p">()</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="s2">"h_backbone"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">)</span>
+<span class="n">backbone</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">backbone</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
 </code></pre></div>
-
-<p><a href="https://doi.org/10.1038/s41598-018-32430-1">Algorithm reference</a></p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<div class="method-references">
+<ul>
+<li>Zhang, R. J., Stanley, H. E., &amp; Ye, F. Y. (2018). Extracting h-backbone as a core structure in weighted networks. Scientific Reports, 8, 14356. <a href="https://doi.org/10.1038/s41598-018-32430-1">doi:10.1038/s41598-018-32430-1</a></li>
+</ul>
+<details class="bibtex">
+<summary>BibTeX</summary>
+<div class="language-bibtex codehilite"><pre><span></span><code><span class="nc">@article</span><span class="p">{</span><span class="nl">zhang2018extracting</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Zhang, R. J. and Stanley, H. E. and Ye, F. Y.}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Extracting h-backbone as a core structure in weighted networks}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">journal</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Scientific Reports}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{2018}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">volume</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{8}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">pages</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{14356}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">doi</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{10.1038/s41598-018-32430-1}</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
+</div>
       
       
         <nav class="docs-pagination" aria-label="Page navigation">
@@ -665,7 +795,7 @@ compatible graph of your own.</p>
       <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
       <span>
         <small>Previous</small>
-        <strong>Planar Maximally Filtered Graph</strong>
+        <strong>PMFG</strong>
       </span>
     </a>
   
@@ -690,8 +820,16 @@ compatible graph of your own.</p>
         </div>
 
         <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+  <div class="docs-footer-inner">
+    <p>Netbone 0.3.0 · Released under the
+      <a href="https://github.com/al1yass2n/netbone/blob/main/LICENSE">MIT License</a></p>
+    <ul class="docs-footer-links">
+      <li><a href="../..#cite-netbone">Cite Netbone</a></li>
+      <li><a href="../../changelog/">Release notes</a></li>
+      <li><a href="https://github.com/al1yass2n/netbone">GitHub</a></li>
+    </ul>
+  </div>
+
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
         <script>
