@@ -1,10 +1,11 @@
 # Release notes
 
-## 0.3.0 (unreleased)
+## 0.3.0 (2026-12-03)
 
 Netbone 0.3.0 is a new codebase. It replaces the
 [0.2.3 PyPI release](https://pypi.org/project/netbone/0.2.3/), which came
-from the earlier GitLab project, so code written for 0.2.3 needs to be
+from the earlier
+[GitLab project](https://gitlab.liris.cnrs.fr/coregraphie/netbone), so code written for 0.2.3 needs to be
 ported. It adds:
 
 - A pipeline API that scores a network, filters the scores, and returns a
