@@ -28,6 +28,10 @@ Directed input keeps separate outgoing and incoming totals. The default
 filter keeps edges with \(z > 1.64\). A degenerate total can leave \(\sigma\)
 undefined, so inspect the warnings and those rows.
 
+<!-- netbone:filters -->
+
+<!-- netbone:meaning -->
+
 ## Parameters
 
 | Parameter | Default | Meaning |
@@ -58,6 +62,7 @@ compatible graph of your own.
 pipeline = nb.pipeline().score("noise_corrected", weight="weight")
 backbone = pipeline.filter("default").run(graph)
 print(backbone.summary())
+print(backbone.describe())
 ```
 
 ## References

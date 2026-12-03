@@ -654,6 +654,29 @@
 .choice-card > p { margin: 0; color: var(--muted); font-size: var(--text-small); line-height: 1.45; }
 .choice-card > .method-paper-link { justify-self: start; font-size: var(--text-small); }
 
+/* "How it works" opens the method's guide in the user's words. */
+.method-how > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  border-radius: 4px;
+  color: var(--accent);
+  font-size: var(--text-small);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.method-how > summary::-webkit-details-marker { display: none; }
+.method-how > summary:hover { text-decoration: underline; }
+.method-how > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.method-how > summary svg { transition: transform 120ms ease; }
+.method-how[open] > summary svg { transform: rotate(180deg); }
+.method-how > p { margin: 2px 0 4px; color: var(--ink-soft); font-size: var(--text-small); line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) {
+  .method-how > summary svg { transition: none; }
+}
+
 .app-shell[data-theme] .button.button--small {
   flex: none;
   min-height: 40px;
@@ -872,7 +895,7 @@
 @media (max-width: 520px) {
   .filter-switch input + span { padding-inline: 8px; font-size: var(--text-small); }
 }
-.app-shell[data-theme] .filter-description { margin: 0; color: var(--muted); font-size: var(--text-small); line-height: 1.5; }
+.app-shell[data-theme] :is(.filter-description, .filter-hidden-note) { margin: 0; color: var(--muted); font-size: var(--text-small); line-height: 1.5; }
 .app-shell[data-theme] .filter-description strong { color: var(--ink); font-weight: 600; }
 
 /* A number typed with its unit, such as a retained fraction in percent. */
@@ -898,6 +921,42 @@
   .app-shell[data-theme] .analysis-actions:has(> :nth-child(2)) .dock-label { display: none; }
   .app-shell[data-theme] .analysis-actions:has(> :nth-child(2)) .dock-label-short { display: inline; }
   .app-shell[data-theme] .analysis-actions:has(> :nth-child(2)) .button--save { flex: 1 1 auto; }
+}
+
+/* What this backbone means: the live card under the counts, and the full text in Inspect & export. */
+.backbone-meaning,
+.backbone-description {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 14px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--subtle);
+}
+.analysis-workbench .backbone-meaning { background: var(--analysis-inset); }
+.backbone-meaning > header,
+.backbone-description > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.app-shell[data-theme] :is(.backbone-meaning, .backbone-description) h3 { margin: 0; color: var(--ink); font-size: var(--text-control); font-weight: 600; letter-spacing: 0; }
+.app-shell[data-theme] .button.copy-button { flex: none; gap: 6px; min-height: 32px; padding: 0 10px; font-size: var(--text-small); }
+.backbone-meaning dl { display: grid; gap: 8px; margin: 0; }
+.backbone-meaning dl > div { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); gap: 2px 12px; }
+.backbone-meaning dt { color: var(--muted); font-size: var(--text-small); line-height: 1.5; }
+.backbone-meaning dd { display: grid; gap: 6px; margin: 0; color: var(--ink); font-size: var(--text-small); line-height: 1.5; }
+.group-bar { display: flex; gap: 2px; height: 8px; margin-top: 6px; overflow: hidden; border-radius: var(--radius-pill); background: var(--track); }
+.group-bar > span { flex: none; min-width: 3px; height: 100%; }
+.backbone-meaning-notes { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.backbone-meaning-notes > li { display: flex; gap: 8px; padding: 8px 10px; border-radius: var(--radius-control); background: var(--panel); color: var(--ink-soft); font-size: var(--text-small); line-height: 1.5; }
+.backbone-meaning-notes svg { flex: none; margin-top: 3px; color: var(--muted); }
+.backbone-description > p { margin: 0; color: var(--ink); font-size: var(--text-small); line-height: 1.55; }
+.backbone-description > p strong { font-weight: 600; }
+/* A link-style button inside text, such as a setting a note suggests trying. */
+.text-button { padding: 0; border: 0; border-radius: 4px; background: none; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+.text-button:hover:not(:disabled) { text-decoration: underline; }
+.text-button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.text-button:disabled { opacity: 0.55; cursor: not-allowed; }
+@media (max-width: 520px) {
+  .backbone-meaning dl > div { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* One backbone: summary line, statistics, run settings. */

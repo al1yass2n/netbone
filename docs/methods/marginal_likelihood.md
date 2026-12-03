@@ -27,6 +27,10 @@ $$
 Floating-point values that hold whole counts are accepted. Use a
 continuous-weight method when the values are rates or averages.
 
+<!-- netbone:filters -->
+
+<!-- netbone:meaning -->
+
 ## Parameters
 
 | Parameter | Default | Meaning |
@@ -59,6 +63,7 @@ compatible graph of your own.
 pipeline = nb.pipeline().score("marginal_likelihood", weight="weight")
 backbone = pipeline.filter("significance", alpha=0.05, correction="holm").run(graph)
 print(backbone.summary())
+print(backbone.describe())
 ```
 
 ## References

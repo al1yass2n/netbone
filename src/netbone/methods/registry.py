@@ -8,6 +8,7 @@ from dataclasses import dataclass, replace
 from types import MappingProxyType
 
 from netbone.exceptions import ConfigurationError, ValidationError
+from netbone.methods._guides import has_guide, method_guide
 from netbone.methods.disparity import DISPARITY_METADATA, compute_disparity
 from netbone.methods.doubly_stochastic import (
     DOUBLY_STOCHASTIC_METADATA,
@@ -108,9 +109,18 @@ def list_methods() -> tuple[str, ...]:
 
 
 def describe_method(name: str) -> dict[str, object]:
-    """Return JSON-compatible metadata for a registered method."""
+    """Return JSON-compatible metadata for a registered method.
 
-    return dict(get_method(name).metadata)
+    Built-in methods also carry a ``guide``: what the method keeps in one line
+    (``summary``), how the score is computed (``score``), which filters fit
+    (``filters``), what the kept edges and nodes mean (``meaning``, with the
+    ``options`` that change it), and what to watch out for (``watch_out``).
+    """
+
+    metadata = dict(get_method(name).metadata)
+    if has_guide(name):
+        metadata["guide"] = method_guide(name)
+    return metadata
 
 
 def get_method(name: str) -> MethodDefinition:

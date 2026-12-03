@@ -27,6 +27,10 @@ and the edge keeps the more significant of its two endpoint values. A very
 large `c` gives the exact limit: 0 when \(p > 0\) and 1 when \(p = 0\). Set `c`
 explicitly and record it when you compare results.
 
+<!-- netbone:filters -->
+
+<!-- netbone:meaning -->
+
 ## Parameters
 
 | Parameter | Default | Meaning |
@@ -62,6 +66,7 @@ compatible graph of your own.
 pipeline = nb.pipeline().score("glanb", c=1.0, weight="weight")
 backbone = pipeline.filter("default").run(graph)
 print(backbone.summary())
+print(backbone.describe())
 ```
 
 ## References

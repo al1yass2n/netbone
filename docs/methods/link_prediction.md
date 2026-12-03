@@ -30,6 +30,10 @@ and the target's in-strength, and path similarities follow the arc direction.
 For fraction or default filtering, choose `direction="higher"` to keep
 well-supported links or `"lower"` to keep links with weak structural support.
 
+<!-- netbone:filters -->
+
+<!-- netbone:meaning -->
+
 ## Parameters
 
 | Parameter | Default | Meaning |
@@ -72,6 +76,7 @@ compatible graph of your own.
 pipeline = nb.pipeline().score("link_prediction", similarity="local_path")
 backbone = pipeline.filter("fraction", fraction=0.5, direction="lower").run(graph)
 print(backbone.summary())
+print(backbone.describe())
 ```
 
 ## References

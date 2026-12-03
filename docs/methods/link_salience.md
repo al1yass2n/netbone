@@ -27,6 +27,10 @@ When two shortest paths tie, both are kept. A directed arc follows outgoing
 paths and is still divided by all \(n\) roots, including those that cannot
 reach it.
 
+<!-- netbone:filters -->
+
+<!-- netbone:meaning -->
+
 ## Parameters
 
 | Parameter | Default | Meaning |
@@ -60,6 +64,7 @@ compatible graph of your own.
 pipeline = nb.pipeline().score("link_salience", weight="weight")
 backbone = pipeline.filter("default").run(graph)
 print(backbone.summary())
+print(backbone.describe())
 ```
 
 ## References

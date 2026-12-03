@@ -21,6 +21,10 @@ planar graph on \(n\) nodes can have. Only edges present in the input are
 tried. Ties use internal `edge_id`, and the result warns when equal weights
 fall on both sides of the final selection.
 
+<!-- netbone:filters -->
+
+<!-- netbone:meaning -->
+
 ## Parameters
 
 | Parameter | Default | Meaning |
@@ -52,6 +56,7 @@ compatible graph of your own.
 pipeline = nb.pipeline().score("planar_maximally_filtered_graph", weight="weight")
 backbone = pipeline.filter("default").run(graph)
 print(backbone.summary())
+print(backbone.describe())
 ```
 
 ## References

@@ -19,6 +19,7 @@ nav:
       - Prepare network inputs: python/inputs.md
       - Aggregate temporal interactions: python/temporal.md
       - Choose what to keep: python/select.md
+      - Describe a backbone: python/describe.md
       - Compare backbone results: python/compare.md
       - Find settings with a sweep: python/sweep.md
       - Save and reproduce an analysis: python/reproduce.md
@@ -81,6 +82,7 @@ plugins:
             filters: ["!^_"]
 
 hooks:
+  - docs_hooks/guides.py
   - docs_hooks/mathml.py
   - docs_hooks/site.py
 

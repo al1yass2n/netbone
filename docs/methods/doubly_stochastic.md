@@ -33,6 +33,10 @@ mean edge weight of the component; in `"absolute"` mode it is used as given.
     the scores are not fully balanced. Check `result.warnings` before you
     interpret them.
 
+<!-- netbone:filters -->
+
+<!-- netbone:meaning -->
+
 ## Parameters
 
 | Parameter | Default | Meaning |
@@ -70,6 +74,7 @@ compatible graph of your own.
 pipeline = nb.pipeline().score("doubly_stochastic", weight="weight")
 backbone = pipeline.filter("default").run(graph)
 print(backbone.summary())
+print(backbone.describe())
 ```
 
 ## References

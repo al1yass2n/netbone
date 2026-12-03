@@ -26,6 +26,10 @@ With `normalized=True` the sum is divided by the number of node pairs.
 Weighted paths use the distance chosen by `distance_transform`; unweighted
 paths count hops.
 
+<!-- netbone:filters -->
+
+<!-- netbone:meaning -->
+
 ## Parameters
 
 | Parameter | Default | Meaning |
@@ -60,6 +64,7 @@ compatible graph of your own.
 pipeline = nb.pipeline().score("edge_betweenness")
 backbone = pipeline.filter("default").run(graph)
 print(backbone.summary())
+print(backbone.describe())
 ```
 
 ## References

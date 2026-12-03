@@ -23,6 +23,7 @@ import networkx as nx
 
 import netbone as nb
 from netbone._json import JsonValue, json_mapping, json_records, json_value
+from netbone.describe import TITLE as DESCRIPTION_TITLE
 from netbone.exceptions import NetboneError, ValidationError
 from netbone.io import (
     WHITESPACE_DELIMITER,
@@ -63,135 +64,6 @@ EVENT_WEIGHT_COLUMN_CANDIDATES = (
     *WEIGHT_COLUMN_CANDIDATES,
 )
 
-METHOD_DESCRIPTIONS: dict[str, str] = {
-    "disparity": "Local p-value backbone for weighted directed or undirected networks.",
-    "doubly_stochastic": "Connected backbone from doubly stochastic edge weights.",
-    "edge_betweenness": "Ranks edges by shortest-path betweenness.",
-    "edge_weight": "Uses the edge weight directly as the score.",
-    "glanb": "Globally and locally adaptive statistical backbone.",
-    "gspar": "Jaccard-style sparsification using open neighborhoods.",
-    "h_backbone": "Structural h-index style edge selection.",
-    "lans": "Locally adaptive network sparsification.",
-    "link_prediction": "Scores existing links with a selected similarity index.",
-    "link_prediction_iforest": (
-        "Finds anomalous links across one or more similarity indices."
-    ),
-    "link_salience": "Ranks edges by salience across shortest-path trees.",
-    "marginal_likelihood": "Marginal-likelihood statistical backbone.",
-    "noise_corrected": "Find edges that carry more interactions than expected.",
-    "maximum_spanning_forest": "Keeps a maximum spanning forest per component.",
-    "multiple_linkage": "Selects globally strongest linkage levels by COD.",
-    "node_betweenness": "Scores nodes by shortest-path betweenness.",
-    "node_degree": "Scores nodes by incident edge count.",
-    "node_strength": "Scores nodes by incident edge weight.",
-    "planar_maximally_filtered_graph": (
-        "Keeps high-weight edges under planar constraints."
-    ),
-    "primary_linkage": "Keeps primary strongest links.",
-}
-
-METHOD_SCORE_MEANING_TEMPLATES: dict[str, str] = {
-    "disparity": (
-        "Lower p-values identify {edges} whose {weight} makes up an unusually large "
-        "share of the total at the connected {nodes}, compared with the {weight} of "
-        "their other {edges}; higher values mean less evidence of local importance. "
-        "On directed networks, the source uses outgoing weights and the target uses "
-        "incoming weights."
-    ),
-    "doubly_stochastic": (
-        "Higher scores mean {edges} retain greater relative importance after "
-        "balancing how the {weight} is distributed across the {nodes}; lower scores "
-        "mean less importance after that balancing."
-    ),
-    "edge_betweenness": (
-        "Higher scores mean {edges} carry a larger share of shortest routes between "
-        "pairs of {nodes}; lower scores mean most shortest routes avoid them."
-    ),
-    "edge_weight": (
-        "Higher scores mean larger original {weight} on the {edges}; lower scores "
-        "mean smaller original {weight}."
-    ),
-    "glanb": (
-        "Lower p-values mean {edges} participate in an unusually large share of "
-        "shortest paths starting from one or both connected {nodes}, after accounting "
-        "for how many connections they have; higher values mean weaker path-based "
-        "importance."
-    ),
-    "gspar": (
-        "Higher scores mean the connected {nodes} share many neighbors relative to "
-        "their total distinct neighbors; lower scores mean little or no "
-        "neighborhood overlap."
-    ),
-    "h_backbone": (
-        "Values of 1 identify {edges} considered important because they are either "
-        "strong or help connect otherwise separated parts of the network; values of "
-        "0 mean neither type of importance was high enough. This is a binary "
-        "selection indicator, not a continuous ranking."
-    ),
-    "lans": (
-        "Lower p-values mean {edges} take an unusually large share of the {weight} "
-        "of the connected {nodes}, compared with their other {edges}; higher values "
-        "mean their local share is less exceptional."
-    ),
-    "link_prediction": (
-        "Higher scores mean the surrounding network provides stronger structural "
-        "support for the observed {edges}; lower scores mean weaker structural "
-        "support."
-    ),
-    "link_prediction_iforest": (
-        "Higher scores mean the selected similarity values of the {edges} are more "
-        "unusual than those of other {edges}; an anomaly may be unusually high, low, "
-        "or unusual in combination. Lower scores mean more typical similarities."
-    ),
-    "link_salience": (
-        "Higher scores mean {edges} appear in shortest-path trees from a larger share "
-        "of the {nodes}; lower scores mean they matter to fewer starting {nodes}."
-    ),
-    "marginal_likelihood": (
-        "Lower p-values mean the {edges} carry more activity, measured as {weight}, "
-        "than expected from the total activity of the connected {nodes}; higher "
-        "values mean the observed activity is less surprising."
-    ),
-    "noise_corrected": (
-        "Higher scores mean {edges} carry more {weight} than expected from the "
-        "total interactions at both endpoints, relative to estimated uncertainty."
-    ),
-    "maximum_spanning_forest": (
-        "Values of 1 identify {edges} used to preserve connectivity with the strongest "
-        "available links and without redundant cycles; values of 0 identify those "
-        "outside that skeleton. This is a binary indicator, not a ranking."
-    ),
-    "multiple_linkage": (
-        "Values of 1 identify {edges} included in the locally strongest set of one or "
-        "both connected {nodes}; values of 0 mean neither includes them. This is a "
-        "binary indicator, not a ranking."
-    ),
-    "node_betweenness": (
-        "Higher scores mean the {nodes} lie on a larger share of shortest routes "
-        "between other {nodes}; lower scores mean they provide less shortest-path "
-        "bridging."
-    ),
-    "node_degree": (
-        "Higher scores mean the {nodes} have more direct {edges}; lower scores mean "
-        "fewer direct {edges}."
-    ),
-    "node_strength": (
-        "Higher scores mean the {nodes} have a larger total {weight} across their "
-        "direct {edges}; lower scores mean a smaller total {weight}."
-    ),
-    "planar_maximally_filtered_graph": (
-        "Values of 1 identify {edges} retained among the strongest links while keeping "
-        "the simplified network planar, meaning it can be drawn without crossing "
-        "links; values of 0 identify those not retained. This is a binary indicator, "
-        "not a ranking."
-    ),
-    "primary_linkage": (
-        "Values of 1 identify {edges} carrying the greatest {weight} for one or both "
-        "connected {nodes}; values of 0 mean they are not the primary connection of "
-        "either. This is a binary indicator, not a ranking."
-    ),
-}
-
 METHOD_APPROACHES: dict[str, tuple[str, ...]] = {
     "disparity": ("statistical",),
     "doubly_stochastic": ("structural",),
@@ -223,23 +95,6 @@ METHOD_APPROACH_OPTIONS = (
     {"value": "link_prediction", "label": "Link prediction"},
     {"value": "anomaly_detection", "label": "Anomaly detection"},
 )
-
-STRUCTURAL_DEFAULT_METHODS = {
-    "doubly_stochastic",
-    "maximum_spanning_forest",
-    "primary_linkage",
-    "multiple_linkage",
-    "planar_maximally_filtered_graph",
-    "h_backbone",
-}
-
-BINARY_SELECTION_METHODS = {
-    "h_backbone",
-    "maximum_spanning_forest",
-    "multiple_linkage",
-    "planar_maximally_filtered_graph",
-    "primary_linkage",
-}
 
 WEIGHT_PARAMETER_METHODS = {
     "disparity",
@@ -846,6 +701,7 @@ def run_pipeline_from_payload(payload: object) -> dict[str, JsonValue]:
     configured_pipeline = _pipeline_from_payload(payload)
     result = configured_pipeline.run(network)
     response = _result_payload(result, weight=_input_weight(payload))
+    response["description"] = _description_payload(result, payload)
     response["result_id"] = _cache_result(result)
     return response
 
@@ -907,6 +763,7 @@ def filter_payload(payload: object) -> dict[str, JsonValue]:
 
     result, score_id, entry = _filtered_result(payload)
     response = _result_payload(result, weight=entry.weight)
+    response["description"] = _description_payload(result, payload)
     response["score_id"] = score_id
     response["result_id"] = _cache_result(result)
     return response
@@ -1262,6 +1119,7 @@ def filter_preview_payload(payload: object) -> dict[str, JsonValue]:
         ),
         "drop_isolates": bool(result.selection.parameters.get("drop_isolates", False)),
         "warnings": json_value(result.warnings),
+        "description": _description_payload(result, payload),
         "graph": _graph_payload(
             result.original_graph, result.graph, node_limit=MAX_LIVE_GRAPH_NODES
         ),
@@ -1329,10 +1187,11 @@ def result_export_payload(payload: object) -> _Download:
     result_id = _required_text(payload.get("result_id"), field="result_id")
     result = _cached_result(result_id)
     method = result.method_result.method_name.replace("_", "-")
+    words = _description_words(payload)
 
     if file_format == "markdown":
         return _Download(
-            content=nb.report(result).to_markdown().encode("utf-8"),
+            content=nb.report(result, **words).to_markdown().encode("utf-8"),
             content_type="text/markdown; charset=utf-8",
             filename=f"netbone-{method}-report.md",
         )
@@ -1341,6 +1200,7 @@ def result_export_payload(payload: object) -> _Download:
         result,
         f"netbone-{method}-experiment.zip",
         {"web_settings.json": _web_extraction_settings(result)},
+        words=words,
     )
 
 
@@ -1388,10 +1248,19 @@ def _experiment_zip(
     subject: nb.BackboneResult | nb.Comparison | nb.SweepResult,
     filename: str,
     files: Mapping[str, object],
+    *,
+    words: Mapping[str, str | None] | None = None,
 ) -> _Download:
     content = BytesIO()
     with TemporaryDirectory(prefix="netbone-web-experiment-") as directory:
-        bundle = nb.save_experiment(subject, Path(directory) / "bundle")
+        words = words or {}
+        bundle = nb.save_experiment(
+            subject,
+            Path(directory) / "bundle",
+            nodes=words.get("nodes"),
+            edges=words.get("edges"),
+            weight=words.get("weight"),
+        )
         manifest_path = bundle / "manifest.json"
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         for name in files:
@@ -1482,6 +1351,42 @@ def _result_payload(
         "statistics": json_value(statistics),
         "graph": _graph_payload(result.original_graph, result.graph),
     }
+
+
+def _description_words(payload: Mapping[object, object]) -> dict[str, str | None]:
+    """Return the user's words for nodes, edges and weight, if the request has them."""
+
+    words = _optional_mapping(payload.get("words"), field="words")
+    return {
+        key: _optional_text(words.get(key), field=f"words.{key}")
+        for key in ("nodes", "edges", "weight")
+    }
+
+
+def _description_payload(
+    result: nb.BackboneResult, payload: Mapping[object, object]
+) -> dict[str, JsonValue]:
+    """Describe a backbone in the user's words, with any setting worth trying."""
+
+    description = result.describe(**_description_words(payload))
+    response = json_mapping(description.to_dict())
+    # The same text the experiment bundle writes, for Copy and the Markdown download.
+    response["text"] = description.to_text()
+    response["markdown"] = description.to_markdown(title=DESCRIPTION_TITLE)
+    actions: list[dict[str, object]] = []
+    parameters = result.method_result.parameters
+    # A leaf note under the zero policy offers the other policy in one click.
+    if "leaf" in description.note_kinds and parameters.get("leaf_policy") == "zero":
+        actions.append(
+            {
+                "note": description.note_kinds.index("leaf"),
+                "label": 'Try "ignore"',
+                "control": "leaf_policy",
+                "value": "ignore",
+            }
+        )
+    response["actions"] = json_value(actions)
+    return response
 
 
 def _web_result_summary(result: nb.BackboneResult) -> dict[str, object]:
@@ -1738,24 +1643,25 @@ def error_payload(error: Exception) -> dict[str, JsonValue]:
 
 def _method_card(name: str, metadata: Mapping[str, object]) -> dict[str, object]:
     output_type = _metadata_text(metadata, "output_type", default="custom")
-    default_filter = _recommended_filter(name, metadata)
-    primary_statistic = _primary_statistic(metadata)
-    score_meaning_template = METHOD_SCORE_MEANING_TEMPLATES.get(
-        name,
-        "Higher values mean greater importance under the registered method "
-        "semantics; lower values mean less importance.",
-    )
+    guide = _method_guide(metadata)
+    label = guide.get("label") if guide else None
+    summary = guide.get("summary") if guide else None
     default_filter_parameters = metadata.get("default_filter_parameters", {})
     if not isinstance(default_filter_parameters, Mapping):
         default_filter_parameters = {}
     return {
         "name": name,
-        "label": _friendly_label(name),
-        "description": METHOD_DESCRIPTIONS.get(name, _friendly_label(name)),
-        "meaning_template": score_meaning_template,
-        "score_meaning_template": score_meaning_template,
+        "label": label if isinstance(label, str) and label else _friendly_label(name),
+        "description": (
+            summary if isinstance(summary, str) and summary else _friendly_label(name)
+        ),
+        # One guide per method: how the score is computed, which filters fit and
+        # what the kept items mean. The app fills in the user's own words.
+        "guide": dict(guide) if guide else None,
         "score_interpretation": (
-            "binary_selection" if name in BINARY_SELECTION_METHODS else output_type
+            "binary_selection"
+            if guide and guide.get("score_name") == "selection"
+            else output_type
         ),
         "approaches": list(METHOD_APPROACHES.get(name, ("structural",))),
         "target": _metadata_text(metadata, "target", default="edge"),
@@ -1765,7 +1671,7 @@ def _method_card(name: str, metadata: Mapping[str, object]) -> dict[str, object]
             "preferred_direction",
             default="higher",
         ),
-        "primary_statistic": primary_statistic,
+        "primary_statistic": _primary_statistic(metadata),
         "requires_weights": bool(metadata.get("requires_weights", False)),
         "requires_integer_weights": bool(
             metadata.get("requires_integer_weights", False)
@@ -1779,9 +1685,8 @@ def _method_card(name: str, metadata: Mapping[str, object]) -> dict[str, object]
         "supports_weighted": bool(metadata.get("supports_weighted", False)),
         "supports_directed": bool(metadata.get("supports_directed", False)),
         "directed_semantics": metadata.get("directed_semantics"),
-        "recommended_filter": default_filter,
+        "recommended_filter": _recommended_filter(name, metadata),
         "default_filter_parameters": dict(default_filter_parameters),
-        "filter_reason": _filter_reason(default_filter, output_type, name),
         "references": _method_references(metadata),
         "reference_note": metadata.get("reference_note"),
     }
@@ -3158,10 +3063,15 @@ def _graph_payload(
         node_ids = nsmallest(node_limit, graph, key=str)
         sampled_graph = graph.subgraph(node_ids)
 
-    components = (
-        nx.weakly_connected_components(backbone)
-        if backbone.is_directed()
-        else nx.connected_components(backbone)
+    # Number the groups from the largest down, as the description lists them, so
+    # the app colors the graph and the description's group bar alike.
+    components = sorted(
+        (
+            nx.weakly_connected_components(backbone)
+            if backbone.is_directed()
+            else nx.connected_components(backbone)
+        ),
+        key=lambda members: (-len(members), min(str(node) for node in members)),
     )
     component_by_node = {
         node: index
@@ -3437,15 +3347,26 @@ def _primary_statistic(metadata: Mapping[str, object]) -> str:
     return value if isinstance(value, str) and value else "value"
 
 
+def _method_guide(metadata: Mapping[str, object]) -> Mapping[str, object] | None:
+    guide = metadata.get("guide")
+    return guide if isinstance(guide, Mapping) else None
+
+
 def _recommended_filter(name: str, metadata: Mapping[str, object]) -> str:
+    """Return the filter the method's guide recommends."""
+
+    guide = _method_guide(metadata)
+    filters = guide.get("filters") if guide else None
+    if isinstance(filters, Mapping):
+        for filter_name, entry in filters.items():
+            if (
+                filter_name in FILTER_NAMES
+                and isinstance(entry, Mapping)
+                and entry.get("fit") == "recommended"
+            ):
+                return str(filter_name)
     output_type = _metadata_text(metadata, "output_type", default="custom")
-    if output_type == "pvalue":
-        return "significance"
-    if name in {"edge_weight", "noise_corrected"}:
-        return "threshold"
-    if name in STRUCTURAL_DEFAULT_METHODS:
-        return "default"
-    return "fraction"
+    return "significance" if output_type == "pvalue" else "fraction"
 
 
 def _default_threshold_value(metadata: Mapping[str, object]) -> float:
@@ -3469,25 +3390,6 @@ def _default_threshold_operator(metadata: Mapping[str, object]) -> str:
             return operator
     direction = _metadata_text(metadata, "preferred_direction", default="higher")
     return "less" if direction == "lower" else "greater_equal"
-
-
-def _filter_reason(filter_name: str, output_type: str, method_name: str) -> str:
-    if filter_name == "significance":
-        return "p-value methods are easiest to read through alpha."
-    if filter_name == "default":
-        return "this method has a structural default extraction rule."
-    if method_name == "edge_weight":
-        return "a direct weight cutoff is the clearest baseline."
-    if method_name == "noise_corrected":
-        return (
-            "retain edges exceeding their expected strength by the chosen number "
-            "of standard deviations."
-        )
-    if method_name == "link_prediction":
-        return "choose the retained fraction of high- or low-similarity links."
-    if output_type == "score":
-        return "ranking methods use retained fraction by default."
-    return "retained fraction is the safest generic extraction control."
 
 
 def _friendly_label(name: str) -> str:

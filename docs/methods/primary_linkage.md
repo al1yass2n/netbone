@@ -19,6 +19,10 @@ Each node nominates the incident edge with the largest weight. An edge is
 kept if at least one endpoint nominates it. Equal weights are ordered by
 internal `edge_id`.
 
+<!-- netbone:filters -->
+
+<!-- netbone:meaning -->
+
 ## Parameters
 
 | Parameter | Default | Meaning |
@@ -49,6 +53,7 @@ compatible graph of your own.
 pipeline = nb.pipeline().score("primary_linkage", weight="weight")
 backbone = pipeline.filter("default").run(graph)
 print(backbone.summary())
+print(backbone.describe())
 ```
 
 ## References

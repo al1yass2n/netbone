@@ -158,8 +158,10 @@ def test_webapp_ui_schema_exposes_one_alphabetical_method_catalog() -> None:
     assert method_names == sorted(nb.list_methods())
     assert "groups" not in schema
     assert all("group" not in card for card in cards)
-    assert all(card["meaning_template"] for card in cards)
-    assert all(card["score_meaning_template"] for card in cards)
+    # Each card carries the method's guide, and its summary is the description.
+    assert all(card["guide"]["score"] for card in cards)
+    assert all(card["description"] == card["guide"]["summary"] for card in cards)
+    assert all(card["label"] == card["guide"]["label"] for card in cards)
 
 
 def test_webapp_ui_schema_exposes_overlapping_method_discovery_facets() -> None:
@@ -187,22 +189,30 @@ def test_webapp_ui_schema_exposes_overlapping_method_discovery_facets() -> None:
 def test_webapp_ui_schema_explains_method_output_values() -> None:
     cards = {card["name"]: card for card in _method_cards(ui_schema_payload())}
 
-    assert cards["disparity"]["score_meaning_template"].startswith("Lower p-values")
-    assert "connected {nodes}'" not in cards["disparity"]["score_meaning_template"]
-    assert cards["edge_betweenness"]["score_meaning_template"].startswith(
-        "Higher scores mean"
-    )
+    assert "p-value" in cards["disparity"]["guide"]["score"]
+    assert "{edges}" in cards["disparity"]["guide"]["score"]
     assert cards["h_backbone"]["score_interpretation"] == "binary_selection"
-    assert "Values of 1" in cards["h_backbone"]["score_meaning_template"]
-    assert "not a continuous ranking" in cards["h_backbone"]["score_meaning_template"]
-    assert cards["multiple_linkage"]["score_interpretation"] == ("binary_selection")
-    assert (
-        "locally strongest set" in cards["multiple_linkage"]["score_meaning_template"]
-    )
+    assert cards["h_backbone"]["guide"]["score_name"] == "selection"
+    assert cards["multiple_linkage"]["score_interpretation"] == "binary_selection"
     assert cards["link_prediction_iforest"]["score_interpretation"] == "score"
-    assert (
-        "unusually high, low"
-        in cards["link_prediction_iforest"]["score_meaning_template"]
+    for name in ("meaning_template", "score_meaning_template", "filter_reason"):
+        assert all(name not in card for card in cards.values())
+
+
+def test_webapp_ui_schema_recommends_the_filter_each_guide_recommends() -> None:
+    cards = {card["name"]: card for card in _method_cards(ui_schema_payload())}
+
+    for name, card in cards.items():
+        recommended = [
+            filter_name
+            for filter_name, entry in card["guide"]["filters"].items()
+            if entry["fit"] == "recommended"
+        ]
+        assert recommended == [card["recommended_filter"]], name
+    assert cards["link_salience"]["recommended_filter"] == "threshold"
+    assert cards["maximum_spanning_forest"]["recommended_filter"] == "default"
+    assert cards["maximum_spanning_forest"]["guide"]["filters"]["fraction"]["fit"] == (
+        "not_useful"
     )
 
 
@@ -596,7 +606,8 @@ def test_webapp_source_uses_accessible_single_select_filters() -> None:
     ) in source
     assert '<input type="radio" name="analysis-filter"' in source
     assert "checked={name === filterName}" in source
-    assert "filterName === method.recommended_filter" in source
+    assert 'fit.fit === "recommended" ? "Recommended." : "Also works."' in source
+    assert "hiddenFilters(method)" in source
     assert "if (!score?.score_id || !method) {" in source
     assert "filterOptions(method)" in source
     assert "filterChosen" not in source
@@ -646,7 +657,7 @@ def test_webapp_source_includes_guided_score_and_filter_controls() -> None:
     api = _frontend_text("api.ts")
 
     assert 'placeholder="Search methods"' in app
-    assert "contextualMeaning(method, context)" in app
+    assert "fillGuideText(method.guide.score, context)" in app
     assert "adjustedFilterControls" in app
     assert "filterDefaults" in app
     assert "RetentionPreview" in app
@@ -690,7 +701,7 @@ def test_webapp_source_filters_methods_by_discovery_facets() -> None:
     assert "Reset filters" in app
     assert "activeMethodFilterCount" in app
     assert "candidate.approaches.includes(approachFilter)" in app
-    assert "conciseScoreMeaning(candidate, context)" in app
+    assert "<small>{candidate.description}</small>" in app
     assert "candidate.output_type" not in app
 
 
@@ -790,7 +801,8 @@ def test_webapp_source_collects_structured_network_context() -> None:
     ):
         assert label in app
     assert "contextSummary" in utilities
-    assert "contextualMeaning" in utilities
+    assert "fillGuideText" in utilities
+    assert "words: guideWords(context)" in utilities
     assert "weightSemantics" in utilities
 
 
@@ -3013,3 +3025,94 @@ def _csv_payload_with_delimiter(
         "method": {"name": "edge_weight", "parameters": {"weight": "weight"}},
         "filter": {"name": "fraction", "parameters": {"fraction": 0.5}},
     }
+
+
+def _les_miserables_payload(**controls: object) -> dict[str, object]:
+    graph = nx.les_miserables_graph()
+    rows = "".join(
+        f'"{source}","{target}",{data["weight"]}\n'
+        for source, target, data in graph.edges(data=True)
+    )
+    payload = _guided_payload(
+        method="disparity",
+        filter_name="significance",
+        controls={"alpha": 0.05, "correction": "none", **controls},
+    )
+    payload["csv_text"] = "source,target,weight\n" + rows
+    payload["words"] = {
+        "nodes": "characters",
+        "edges": "co-appearances",
+        "weight": "shared chapters",
+    }
+    return payload
+
+
+def test_webapp_describes_the_backbone_in_the_users_words() -> None:
+    payload = _les_miserables_payload()
+    payload["score_id"] = score_payload(payload)["score_id"]
+
+    draft = filter_preview_payload(payload)
+    saved = filter_payload(payload)
+
+    description = draft["description"]
+    assert description == saved["description"]
+    assert description["words"] == payload["words"]
+    assert description["lines"][0] == {
+        "label": "Kept",
+        "text": "26 of 254 co-appearances (10%), Disparity at p < 0.05.",
+    }
+    assert [row["label"] for row in description["compact"]] == [
+        "Edges",
+        "Nodes",
+        "Groups",
+        "Note",
+        "Note",
+    ]
+    assert description["component_sizes"] == [14, 9, 2, 2, 2, 2]
+    assert description["note_kinds"] == ["leaf", "correction"]
+    # The leaf note offers the other leaf policy in one click.
+    assert description["actions"] == [
+        {
+            "note": 0,
+            "label": 'Try "ignore"',
+            "control": "leaf_policy",
+            "value": "ignore",
+        }
+    ]
+    # Groups are numbered from the largest down, as the description lists them.
+    sizes: dict[int, int] = {}
+    for node in saved["graph"]["nodes"]:
+        if node["component"] is not None and not node["isolated"]:
+            sizes[node["component"]] = sizes.get(node["component"], 0) + 1
+    assert [sizes[index] for index in sorted(sizes)] == [14, 9, 2, 2, 2, 2]
+
+    ignore = _les_miserables_payload(leaf_policy="ignore")
+    ignore["score_id"] = score_payload(ignore)["score_id"]
+    described = filter_preview_payload(ignore)["description"]
+    assert described["component_sizes"] == [8, 2]
+    assert described["actions"] == []
+
+
+def test_webapp_downloads_the_description_in_the_users_words() -> None:
+    payload = _les_miserables_payload()
+    payload["score_id"] = score_payload(payload)["score_id"]
+    result = filter_payload(payload)
+    description = result["description"]
+
+    request = {"result_id": result["result_id"], "words": payload["words"]}
+    bundle = result_export_payload({**request, "format": "zip"})
+    plain = result_export_payload({"result_id": result["result_id"], "format": "zip"})
+    report = result_export_payload({**request, "format": "markdown"})
+
+    assert description["markdown"].startswith(
+        "# What this backbone means\n\n- **Kept:** 26 of 254 co-appearances"
+    )
+    assert description["text"].startswith("Kept: 26 of 254 co-appearances (10%)")
+    with ZipFile(BytesIO(bundle.content)) as archive:
+        assert archive.read("description.md").decode("utf-8") == description["markdown"]
+        assert archive.read("report.md") == report.content
+    assert b"co-appearances" in report.content
+    with ZipFile(BytesIO(plain.content)) as archive:
+        assert "co-appearances" not in archive.read("description.md").decode("utf-8")
+    with pytest.raises(ValidationError, match=r"words\.nodes must be a string"):
+        result_export_payload({**request, "format": "zip", "words": {"nodes": 3}})

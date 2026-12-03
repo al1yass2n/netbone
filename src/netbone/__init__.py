@@ -2,6 +2,7 @@
 
 from netbone._version import __version__
 from netbone.compare import Comparison, compare
+from netbone.describe import BackboneDescription
 from netbone.exceptions import (
     CompatibilityError,
     ConfigurationError,
@@ -28,6 +29,7 @@ from netbone.temporal import (
 )
 
 __all__ = [
+    "BackboneDescription",
     "BackboneResult",
     "CompatibilityError",
     "Comparison",

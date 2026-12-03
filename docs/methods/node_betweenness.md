@@ -27,6 +27,10 @@ With `normalized=True` the sum is divided by the number of pairs that exclude
 backbone keeps the links among the selected nodes, so paths through omitted
 nodes can disappear.
 
+<!-- netbone:filters -->
+
+<!-- netbone:meaning -->
+
 ## Parameters
 
 | Parameter | Default | Meaning |
@@ -59,6 +63,7 @@ pipeline = nb.pipeline().score("node_betweenness")
 pipeline = pipeline.filter("fraction", fraction=0.5, tie_policy="exact_stable")
 backbone = pipeline.run(graph)
 print(backbone.summary())
+print(backbone.describe())
 ```
 
 ## References

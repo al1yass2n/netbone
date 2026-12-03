@@ -22,6 +22,10 @@ node's selection, and an edge is kept if either endpoint selects it.
 Zero-weight edges stay in the table but are left out of the fit. Equal
 weights use internal `edge_id` ordering.
 
+<!-- netbone:filters -->
+
+<!-- netbone:meaning -->
+
 ## Parameters
 
 | Parameter | Default | Meaning |
@@ -53,6 +57,7 @@ compatible graph of your own.
 pipeline = nb.pipeline().score("multiple_linkage", weight="weight")
 backbone = pipeline.filter("default").run(graph)
 print(backbone.summary())
+print(backbone.describe())
 ```
 
 ## References
