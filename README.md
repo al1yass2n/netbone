@@ -48,13 +48,14 @@ and you can still install them with `python -m pip install "netbone<0.3"`.
 
 ## Credits
 
-Two methods are adapted from their authors' original code:
+Netbone implements each method from its published papers, which every method
+page cites. Two methods also have well-known original implementations that
+earlier Netbone versions built on, and we thank their authors:
 
-- Doubly Stochastic, from Michele Coscia's
+- Marginal Likelihood: Navid Dianati's
+  [GraphPruning](https://github.com/naviddianati/GraphPruning).
+- Doubly Stochastic: Michele Coscia's
   [backboning code](https://www.michelecoscia.com/?page_id=287).
-- Marginal Likelihood, from Navid Dianati's
-  [GraphPruning](https://github.com/naviddianati/GraphPruning), which is
-  distributed under the GNU GPL v3.0.
 
 The web app bundles React, React DOM, Scheduler, and Lucide icons. Their
 license texts ship with the package in

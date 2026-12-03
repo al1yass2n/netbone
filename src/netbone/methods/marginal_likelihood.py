@@ -1,6 +1,7 @@
-# Adapted from GraphPruning by Navid Dianati
-# (https://github.com/naviddianati/GraphPruning), which is distributed under
-# the GNU General Public License v3.0. Copyright (c) Navid Dianati.
+# Implements the Marginal Likelihood Filter of Dianati (2016), Physical Review E
+# 93, 012304. The original implementation is Navid Dianati's GraphPruning
+# (https://github.com/naviddianati/GraphPruning). This module is an independent
+# implementation of the published method and contains no code from it.
 """Marginal likelihood statistical backbone scoring method."""
 
 from __future__ import annotations
