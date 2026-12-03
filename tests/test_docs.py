@@ -11,12 +11,27 @@ import pytest
 import netbone as nb
 
 
+def test_readme_links_work_on_pypi() -> None:
+    readme = Path("README.md").read_text(encoding="utf-8")
+    targets = re.findall(r"\]\(([^)]+)\)", readme)
+
+    relative = [t for t in targets if not t.startswith(("http://", "https://", "#"))]
+    assert relative == []
+
+
 def test_readme_documentation_links_exist() -> None:
     readme = Path("README.md").read_text(encoding="utf-8")
-    links = re.findall(r"\]\((docs/[^)#]+|examples/[^)#]+|mkdocs\.yml)\)", readme)
+    pages = re.findall(r"\]\(https://al1yass2n\.github\.io/netbone/([^)#]*)\)", readme)
 
-    assert links
-    assert [link for link in links if not Path(link).exists()] == []
+    assert pages
+    missing = [
+        page
+        for page in pages
+        if page.strip("/") != "demo"
+        and not Path("docs", page.strip("/") + ".md").exists()
+        and not Path("docs", page, "index.md").exists()
+    ]
+    assert missing == []
 
 
 def test_documentation_internal_links_exist() -> None:
