@@ -111,3 +111,19 @@ after the branch has been pushed. Select **Deploy from a branch** and set
 the source to `gh-pages` and `/(root)`. The Documentation workflow builds
 the site on every push and pull request.
 [GitHub Pages deployment in MkDocs](https://www.mkdocs.org/user-guide/deploying-your-docs/#project-pages)
+
+## Release to PyPI
+
+Releases publish to PyPI from GitHub with
+[trusted publishing](https://docs.pypi.org/trusted-publishers/), so no API
+token is stored anywhere.
+
+1. Set the new version in `pyproject.toml` and `src/netbone/_version.py`,
+   and date its entry in the [release notes](changelog.md). Merge to `main`.
+2. On GitHub, create a release with a tag named after the version, such as
+   `v0.3.0`, and publish it.
+
+The **Publish to PyPI** workflow checks that the tag matches the version in
+`pyproject.toml`, runs the tests, builds the sdist and wheel, checks them
+with `twine check --strict`, and uploads them from the `pypi` environment.
+A version can be uploaded to PyPI only once.
