@@ -75,7 +75,6 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 88
 target-version = "py311"
-extend-exclude = ["PLAN.md", ".agents"]
 
 [tool.ruff.lint]
 select = ["B", "E", "F", "I", "N", "UP"]
