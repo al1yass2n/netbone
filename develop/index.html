@@ -660,6 +660,11 @@
         
       </li>
     
+      <li>
+        <a href="#release-to-pypi">Release to PyPI</a>
+        
+      </li>
+    
   </ul>
 
         </nav>
@@ -758,6 +763,20 @@ after the branch has been pushed. Select <strong>Deploy from a branch</strong> a
 the source to <code>gh-pages</code> and <code>/(root)</code>. The Documentation workflow builds
 the site on every push and pull request.
 <a href="https://www.mkdocs.org/user-guide/deploying-your-docs/#project-pages">GitHub Pages deployment in MkDocs</a></p>
+<h2 id="release-to-pypi">Release to PyPI<a class="headerlink" href="#release-to-pypi" title="Permanent link">&para;</a></h2>
+<p>Releases publish to PyPI from GitHub with
+<a href="https://docs.pypi.org/trusted-publishers/">trusted publishing</a>, so no API
+token is stored anywhere.</p>
+<ol>
+<li>Set the new version in <code>pyproject.toml</code> and <code>src/netbone/_version.py</code>,
+   and date its entry in the <a href="../changelog/">release notes</a>. Merge to <code>main</code>.</li>
+<li>On GitHub, create a release with a tag named after the version, such as
+   <code>v0.3.0</code>, and publish it.</li>
+</ol>
+<p>The <strong>Publish to PyPI</strong> workflow checks that the tag matches the version in
+<code>pyproject.toml</code>, runs the tests, builds the sdist and wheel, checks them
+with <code>twine check --strict</code>, and uploads them from the <code>pypi</code> environment.
+A version can be uploaded to PyPI only once.</p>
       
       
         <nav class="docs-pagination" aria-label="Page navigation">
