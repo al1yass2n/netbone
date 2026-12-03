@@ -4,7 +4,7 @@
 
 | Symptom | What to check |
 | --- | --- |
-| Import works but `nb.pipeline` is missing | Print `netbone.__version__` and `netbone.__file__`. Activate the intended environment and [install from the current checkout](start/install.md). |
+| Import works but `nb.pipeline` is missing | Print `netbone.__version__` and `netbone.__file__`. If the version is 0.2.x, upgrade with `python -m pip install --upgrade netbone`. Otherwise activate the intended environment and [install Netbone](start/install.md) there. |
 | `netbone-web` is not found | Start the app with `python -m netbone.webapp` instead. The shortcut needs Python's scripts folder on your `PATH`, as in an activated virtual environment. `python -c "import sysconfig; print(sysconfig.get_path('scripts'))"` prints that folder. |
 | The server reports an address-in-use error | Pick a different port with `--port`, then open that port in the browser. |
 | The browser cannot connect | Check that the terminal process is running and that the address and port match the startup message. |
