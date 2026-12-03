@@ -15,10 +15,10 @@ written for 0.2.3 needs to be ported. To keep using 0.2.3, install
 - A pipeline API that scores a network, filters the scores, and returns a
   backbone with its tables and a summary. See
   [Extract your first backbone](start/first-backbone.md).
-- 20 scoring methods, each with a page that explains how it works and names
-  its source papers. Many support directed graphs, and every method that can
-  read weights picks weighted or unweighted scoring from the graph. See the
-  [method catalog](reference/methods.md).
+- 20 scoring methods, each with a page that explains how it works and cites
+  its source papers where one exists. Eight support directed graphs, and every
+  method that can read weights picks weighted or unweighted scoring from the
+  graph. See the [method catalog](reference/methods.md).
 - Threshold, fraction, significance, and method-default
   [filters](filters/threshold.md), with explicit tie policies. The
   significance filter offers Bonferroni, Holm, and Benjamini-Hochberg
