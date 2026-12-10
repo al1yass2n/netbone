@@ -30,6 +30,7 @@ from netbone.io import (
     split_whitespace_fields,
 )
 from netbone.network import WEIGHT_MEANINGS, with_weight_meaning
+from netbone.pipeline import recorded_config
 
 MAX_STATISTICS_ROWS = 250
 MAX_GRAPH_EDGES = 1000
@@ -908,7 +909,7 @@ def score_payload(payload: object) -> dict[str, JsonValue]:
     score_id = _cache_scores(
         network, scores, configured_pipeline, weight=_input_weight(payload)
     )
-    pipeline_config = configured_pipeline.to_dict()
+    pipeline_config = recorded_config(configured_pipeline, scores)
     temporal_aggregation = _temporal_aggregation_metadata(network.metadata)
     direction_conversion = _direction_conversion_metadata(network.metadata)
     return {
@@ -1482,7 +1483,9 @@ def _filtered_result(
         strategy=filter_name,
         **filter_parameters,
     )
-    config = entry.pipeline.filter(filter_name, **filter_parameters).to_dict()
+    config = recorded_config(
+        entry.pipeline.filter(filter_name, **filter_parameters), entry.scores
+    )
     return replace(result, pipeline_config=config), score_id, entry
 
 
@@ -2822,8 +2825,12 @@ def _temporal_data_from_payload(payload: Mapping[object, object]) -> dict[str, A
             )
             network = nb.aggregate_temporal(temporal_network, config=config)
 
+    if _weight_meaning(payload) != "strength":
+        raise ValidationError(
+            "Temporal weights add up activity over time, so they are strengths. "
+            "Use weight_meaning 'strength' for temporal input."
+        )
     source_directed = temporal_network.directed
-    network = with_weight_meaning(network, _weight_meaning(payload))
     network, direction_handling = _apply_direction_handling(network, payload)
     temporal_aggregation = _temporal_aggregation_metadata(network.metadata)
     return {

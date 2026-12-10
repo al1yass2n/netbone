@@ -63,7 +63,7 @@ def compute_h_backbone(
         method_name="h_backbone",
     )
     strengths = {
-        edge_id: edge_strength(value, weight_meaning=network.weight_meaning)
+        edge_id: edge_strength(value, weight_meaning=network.meaning_of(weight))
         for edge_id, value in weights.items()
     }
     betweenness = edge_betweenness_by_edge_id(

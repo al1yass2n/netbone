@@ -19,7 +19,11 @@ def test_node_strength_computes_weighted_degree() -> None:
     assert result.output_type == "score"
     assert result.primary_statistic == "node_strength"
     assert result.preferred_direction == "higher"
-    assert result.parameters == {"weight": "weight", "direction": "total"}
+    assert result.parameters == {
+        "weight": "weight",
+        "direction": "total",
+        "weight_meaning": "strength",
+    }
     assert result.statistics[["node", "node_strength"]].to_dict(orient="records") == [
         {"node": "a", "node_strength": 2.0},
         {"node": "b", "node_strength": 5.0},

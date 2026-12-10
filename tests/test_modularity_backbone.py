@@ -105,6 +105,7 @@ def test_random_state_makes_runs_repeatable() -> None:
         "weight": "weight",
         "random_state": 3,
         "vitality": "absolute",
+        "weight_meaning": "strength",
     }
 
 

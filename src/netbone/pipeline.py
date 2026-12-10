@@ -213,7 +213,9 @@ class Pipeline:
             self.filter_parameters,
             self.filter_callable,
         )
-        return _build_result(network, method_result, selection, self.to_dict())
+        return _build_result(
+            network, method_result, selection, recorded_config(self, method_result)
+        )
 
     def describe(self) -> dict[str, object]:
         """Return a compact description of the configured pipeline."""
@@ -289,6 +291,31 @@ class Pipeline:
             raise ValidationError(
                 f"Pipeline config file could not be written: {config_path}."
             ) from exc
+
+
+RECORDED_METHOD_PARAMETERS = ("weight_meaning", "allow_distance")
+"""Result parameters copied into a run's configuration so a replay repeats it."""
+
+
+def recorded_config(
+    configured: Pipeline, method_result: MethodResult
+) -> dict[str, object]:
+    """Return a pipeline's configuration with what the run resolved about weights.
+
+    The weight meaning the method read, and ``allow_distance`` when it was
+    used, are added to the method parameters, so replaying the configuration
+    checks that the network still reads its weights the same way.
+    """
+
+    config = configured.to_dict()
+    method = config.get("method")
+    if isinstance(method, dict):
+        parameters = dict(method.get("parameters") or {})
+        for name in RECORDED_METHOD_PARAMETERS:
+            if name in method_result.parameters:
+                parameters[name] = method_result.parameters[name]
+        config["method"] = {**method, "parameters": parameters}
+    return config
 
 
 def pipeline() -> Pipeline:

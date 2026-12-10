@@ -28,6 +28,14 @@ WeightMeaning = Literal["strength", "distance"]
 WEIGHT_MEANINGS: tuple[str, ...] = ("strength", "distance")
 DEFAULT_WEIGHT_MEANING = "strength"
 WEIGHT_MEANING_METADATA_KEY = "weight_meaning"
+ATTRIBUTE_MEANINGS_METADATA_KEY = "attribute_weight_meanings"
+WEIGHT_MEANING_GRAPH_ATTR = "netbone_weight_meaning"
+ATTRIBUTE_MEANINGS_GRAPH_ATTR = "netbone_attribute_weight_meanings"
+"""Graph attributes that carry the weight meaning into NetworkX graphs and files.
+
+The per-attribute meanings are stored as a JSON object in a string, so GraphML
+and GEXF exports can hold them.
+"""
 
 
 @dataclass(frozen=True)
@@ -79,15 +87,32 @@ class Network:
 
     @property
     def weight_meaning(self) -> str:
-        """Return what the edge weights mean: ``"strength"`` or ``"distance"``.
+        """Return what the ``weight`` attribute means: strength or distance.
 
         Strength weights grow with how strong or important a link is, such as
         trade volume or contact counts. Distance weights grow with how long or
         costly a link is, such as travel time. Methods that follow shortest
         paths read this value: they use ``1 / weight`` as path length for
-        strengths and the weight itself for distances.
+        strengths and the weight itself for distances. Use `meaning_of` for
+        another edge attribute.
         """
 
+        return self.meaning_of(CANONICAL_WEIGHT)
+
+    def meaning_of(self, attribute: str | None) -> str:
+        """Return what an edge attribute means: ``"strength"`` or ``"distance"``.
+
+        Every attribute has the meaning the network was loaded with, except
+        attributes converted since, for example by `to_distance`.
+        """
+
+        overrides = self.metadata.get(ATTRIBUTE_MEANINGS_METADATA_KEY, {})
+        if (
+            attribute is not None
+            and isinstance(overrides, Mapping)
+            and attribute in overrides
+        ):
+            return str(overrides[attribute])
         value = self.metadata.get(WEIGHT_MEANING_METADATA_KEY, DEFAULT_WEIGHT_MEANING)
         return str(value)
 
@@ -190,16 +215,17 @@ def from_graph(
     graph: nx.Graph,
     *,
     context: str | None = None,
-    weight_meaning: WeightMeaning = "strength",
+    weight_meaning: WeightMeaning | None = None,
 ) -> Network:
     """Normalize a simple NetworkX graph into a `Network`.
 
     Args:
         graph: A simple `networkx.Graph` or `networkx.DiGraph`.
         context: Optional user-supplied context retained in result metadata.
-        weight_meaning: What the edge weights mean. ``"strength"`` (the
-            default) when larger weights mean stronger links, ``"distance"``
-            when larger weights mean longer or costlier links.
+        weight_meaning: What the edge weights mean. ``"strength"`` when larger
+            weights mean stronger links, ``"distance"`` when larger weights
+            mean longer or costlier links. When omitted, the meaning stored
+            on a graph that Netbone exported is used, and strength otherwise.
 
     Raises:
         CompatibilityError: If the graph type is unsupported.
@@ -217,7 +243,11 @@ def from_graph(
         graph,
         context=context,
         source=None,
-        metadata=weight_meaning_metadata(weight_meaning, function="from_graph"),
+        metadata=(
+            None
+            if weight_meaning is None
+            else weight_meaning_metadata(weight_meaning, function="from_graph")
+        ),
     )
 
 
@@ -239,7 +269,9 @@ def with_weight_meaning(network: Network, weight_meaning: object) -> Network:
     metadata = weight_meaning_metadata(
         weight_meaning, function="with_weight_meaning", metadata=network.metadata
     )
-    return replace(network, metadata=MappingProxyType(metadata))
+    graph = network.graph.copy()
+    _store_meanings(graph, metadata)
+    return replace(network, graph=graph, metadata=MappingProxyType(metadata))
 
 
 def weight_meaning_metadata(
@@ -254,7 +286,74 @@ def weight_meaning_metadata(
     combined[WEIGHT_MEANING_METADATA_KEY] = validate_weight_meaning(
         value, function=function
     )
+    # An explicit meaning covers every attribute.
+    combined[ATTRIBUTE_MEANINGS_METADATA_KEY] = {}
     return combined
+
+
+def _resolve_meanings(
+    graph: nx.Graph, metadata: Mapping[str, object] | None
+) -> dict[str, object]:
+    """Return metadata whose weight meanings come from it or else the graph."""
+
+    resolved = dict(metadata or {})
+    if WEIGHT_MEANING_METADATA_KEY not in resolved:
+        stored = graph.graph.get(WEIGHT_MEANING_GRAPH_ATTR, DEFAULT_WEIGHT_MEANING)
+        resolved[WEIGHT_MEANING_METADATA_KEY] = stored
+        if ATTRIBUTE_MEANINGS_METADATA_KEY not in resolved:
+            resolved[ATTRIBUTE_MEANINGS_METADATA_KEY] = _stored_attribute_meanings(
+                graph.graph.get(ATTRIBUTE_MEANINGS_GRAPH_ATTR)
+            )
+    resolved[WEIGHT_MEANING_METADATA_KEY] = validate_weight_meaning(
+        resolved[WEIGHT_MEANING_METADATA_KEY], function="Network"
+    )
+    overrides = resolved.get(ATTRIBUTE_MEANINGS_METADATA_KEY) or {}
+    if not isinstance(overrides, Mapping):
+        raise ValidationError(
+            f"Network metadata {ATTRIBUTE_MEANINGS_METADATA_KEY!r} must map "
+            "edge attributes to 'strength' or 'distance'."
+        )
+    cleaned = {
+        str(name): validate_weight_meaning(value, function="Network")
+        for name, value in sorted(overrides.items(), key=lambda item: str(item[0]))
+        if value != resolved[WEIGHT_MEANING_METADATA_KEY]
+    }
+    if cleaned:
+        resolved[ATTRIBUTE_MEANINGS_METADATA_KEY] = cleaned
+    else:
+        resolved.pop(ATTRIBUTE_MEANINGS_METADATA_KEY, None)
+    return resolved
+
+
+def _stored_attribute_meanings(value: object) -> dict[str, object]:
+    if value is None or value == "":
+        return {}
+    if isinstance(value, str):
+        try:
+            parsed = json.loads(value)
+        except json.JSONDecodeError as exc:
+            raise ValidationError(
+                f"Graph attribute {ATTRIBUTE_MEANINGS_GRAPH_ATTR!r} must be a "
+                "JSON object of edge attribute meanings."
+            ) from exc
+        value = parsed
+    if not isinstance(value, Mapping):
+        raise ValidationError(
+            f"Graph attribute {ATTRIBUTE_MEANINGS_GRAPH_ATTR!r} must be a JSON "
+            "object of edge attribute meanings."
+        )
+    return dict(value)
+
+
+def _store_meanings(graph: nx.Graph, metadata: Mapping[str, object]) -> None:
+    graph.graph[WEIGHT_MEANING_GRAPH_ATTR] = metadata[WEIGHT_MEANING_METADATA_KEY]
+    overrides = metadata.get(ATTRIBUTE_MEANINGS_METADATA_KEY) or {}
+    if overrides:
+        graph.graph[ATTRIBUTE_MEANINGS_GRAPH_ATTR] = json.dumps(
+            overrides, sort_keys=True
+        )
+    else:
+        graph.graph.pop(ATTRIBUTE_MEANINGS_GRAPH_ATTR, None)
 
 
 def ensure_network(graph_or_network: nx.Graph | Network) -> Network:
@@ -423,16 +522,19 @@ DISTANCE_CONVERSIONS: tuple[str, ...] = ("inverse",)
 def to_distance(
     graph_or_network: nx.Graph | Network,
     method: str | Callable[[float], float] = "inverse",
+    *,
+    weight: str = CANONICAL_WEIGHT,
 ) -> Network:
     """Return a copy whose strength weights are converted into distances.
 
-    The result is marked ``weight_meaning="distance"``, so methods that follow
-    shortest paths use its weights as path lengths. Methods that read weights
-    as strengths refuse it unless they are run with ``allow_distance=True``.
+    Only the converted attribute is marked as distances, so methods that
+    follow shortest paths use it as path lengths, and every other edge
+    attribute keeps its meaning. Methods that read weights as strengths refuse
+    the converted attribute unless they are run with ``allow_distance=True``.
 
     Args:
-        graph_or_network: A network whose weights are strengths. A NetworkX
-            graph is read as strengths.
+        graph_or_network: A network whose `weight` attribute holds strengths.
+        weight: The edge attribute to convert, ``"weight"`` by default.
         method: ``"inverse"`` (the default) turns a strength ``w`` into the
             distance ``1 / w``, the conversion shortest-path methods apply to
             strength networks themselves. Pass a function to use another
@@ -440,17 +542,21 @@ def to_distance(
             finite distance.
 
     Raises:
-        ValidationError: If the network is already marked as distances, an
-            edge has no finite numeric ``weight``, or a converted distance is
-            not positive and finite.
+        ValidationError: If the attribute is already marked as distances, an
+            edge has no finite numeric value for it, or a converted distance
+            is not positive and finite.
         ConfigurationError: If `method` is unknown.
     """
 
     network = ensure_network(graph_or_network)
-    if network.weight_meaning == "distance":
+    if not isinstance(weight, str) or not weight.strip():
+        raise ConfigurationError(
+            "to_distance() parameter 'weight' must be an edge attribute name."
+        )
+    if network.meaning_of(weight) == "distance":
         raise ValidationError(
-            "to_distance() needs a network whose weights are strengths, but "
-            "this network is already marked weight_meaning='distance'."
+            f"to_distance() needs strengths, but the {weight!r} attribute is "
+            "already marked as distances."
         )
     if isinstance(method, str):
         if method not in DISTANCE_CONVERSIONS:
@@ -471,10 +577,10 @@ def to_distance(
 
     graph = network.to_original_graph()
     for source, target, attributes in graph.edges(data=True):
-        value = attributes.get(CANONICAL_WEIGHT)
+        value = attributes.get(weight)
         if not _is_finite_numeric(value):
             raise ValidationError(
-                f"to_distance() needs a finite numeric {CANONICAL_WEIGHT!r} on "
+                f"to_distance() needs a finite numeric {weight!r} on "
                 f"every edge; edge ({source!r}, {target!r}) has "
                 f"{'none' if value is None else repr(value)}."
             )
@@ -491,16 +597,28 @@ def to_distance(
                 f"({source!r}, {target!r}) into {distance!r}; distances must "
                 "be positive finite numbers."
             )
-        attributes[CANONICAL_WEIGHT] = float(distance)
+        attributes[weight] = float(distance)
 
     metadata = dict(network.metadata)
-    metadata[WEIGHT_MEANING_METADATA_KEY] = "distance"
-    metadata["distance_conversion"] = {"method": method_name}
+    overrides = _mapping(metadata.get(ATTRIBUTE_MEANINGS_METADATA_KEY))
+    overrides[weight] = "distance"
+    metadata[ATTRIBUTE_MEANINGS_METADATA_KEY] = overrides
+    conversions = _mapping(metadata.get("distance_conversions"))
+    conversions[weight] = method_name
+    metadata["distance_conversions"] = conversions
     return _normalize_graph(
         graph,
         context=network.context,
         source=network.source,
         metadata=metadata,
+    )
+
+
+def _mapping(value: object) -> dict[str, object]:
+    return (
+        {str(key): item for key, item in value.items()}
+        if isinstance(value, Mapping)
+        else {}
     )
 
 
@@ -699,8 +817,10 @@ def _normalize_graph(
     source: str | None,
     metadata: Mapping[str, object] | None,
 ) -> Network:
+    metadata = _resolve_meanings(graph, metadata)
     normalized = nx.DiGraph() if graph.is_directed() else nx.Graph()
     normalized.graph.update(graph.graph)
+    _store_meanings(normalized, metadata)
     original_to_node_id: dict[Hashable, int] = {}
     node_id_to_original: dict[int, Hashable] = {}
 

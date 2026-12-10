@@ -124,7 +124,8 @@ def test_public_discovery_api_lists_methods_and_filters() -> None:
         "distance",
         "strength",
     )
-    assert "weight_meanings" not in nb.describe_method("disparity")
+    assert nb.describe_method("disparity")["weight_meanings"] == ("strength",)
+    assert nb.describe_method("gspar")["weight_meanings"] == ()
     assert nb.describe_method("link_prediction")["requires_positive_weights"] is True
     assert nb.describe_method("link_prediction")["requires_fraction_direction"] is True
     assert nb.describe_method("link_prediction")["supports_directed"] is True

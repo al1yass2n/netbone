@@ -64,7 +64,7 @@ def test_loaders_record_the_weight_meaning(tmp_path) -> None:
     assert network.summary()["weight_meaning"] == "distance"
 
 
-@pytest.mark.parametrize("value", ["cost", "inverse", None, 1])
+@pytest.mark.parametrize("value", ["cost", "inverse", 1])
 def test_loaders_reject_unknown_weight_meanings(tmp_path, value: object) -> None:
     csv_path = tmp_path / "edges.csv"
     pd.DataFrame([{"source": "a", "target": "b", "weight": 2}]).to_csv(
@@ -93,7 +93,7 @@ def test_to_distance_inverts_strengths_and_marks_the_network() -> None:
     converted = nb.to_distance(network)
 
     assert converted.weight_meaning == "distance"
-    assert converted.metadata["distance_conversion"] == {"method": "inverse"}
+    assert converted.metadata["distance_conversions"] == {"weight": "inverse"}
     assert converted.context == "trade"
     assert converted.node_id_to_original == network.node_id_to_original
     assert converted.edge_id_to_endpoints == network.edge_id_to_endpoints
@@ -106,7 +106,7 @@ def test_to_distance_inverts_strengths_and_marks_the_network() -> None:
 def test_to_distance_accepts_a_custom_conversion() -> None:
     converted = nb.to_distance(_strength_graph(), method=lambda w: 10.0 - w)
 
-    assert converted.metadata["distance_conversion"] == {"method": "custom"}
+    assert converted.metadata["distance_conversions"] == {"weight": "custom"}
     assert converted.to_original_graph().edges["a", "b"]["weight"] == 6.0
 
 
@@ -262,3 +262,125 @@ def test_removed_distance_transform_points_to_the_new_way() -> None:
                 }
             }
         )
+
+
+def _metric_distances() -> nb.Network:
+    graph = nx.les_miserables_graph()
+    return nb.from_graph(_inverted(graph), weight_meaning="distance")
+
+
+def test_backbone_graphs_keep_the_weight_meaning() -> None:
+    backbone = (
+        nb.pipeline()
+        .score("metric_distance_backbone")
+        .filter("default")
+        .run(_metric_distances())
+    )
+
+    assert backbone.graph.graph["netbone_weight_meaning"] == "distance"
+    # The metric backbone of a metric backbone is itself.
+    again = nb.score(backbone.graph, "metric_distance_backbone")
+    assert again.parameters["weight_meaning"] == "distance"
+    assert again.statistics["metric_distance_backbone_selected"].sum() == (
+        backbone.graph.number_of_edges()
+    )
+
+
+def test_graphml_files_keep_the_weight_meaning(tmp_path) -> None:
+    path = tmp_path / "backbone.graphml"
+    network = nb.to_distance(nb.from_graph(_strength_graph()))
+    nx.write_graphml(network.to_original_graph(), path)
+
+    loaded = nb.from_graphml(path)
+    assert loaded.weight_meaning == "distance"
+    assert nb.from_graphml(path, weight_meaning="strength").weight_meaning == (
+        "strength"
+    )
+
+
+def test_an_explicit_meaning_wins_over_the_stored_one() -> None:
+    exported = nb.from_graph(_strength_graph(), weight_meaning="distance")
+    graph = exported.to_original_graph()
+
+    assert nb.from_graph(graph).weight_meaning == "distance"
+    assert nb.from_graph(graph, weight_meaning="strength").weight_meaning == (
+        "strength"
+    )
+
+
+def test_results_record_how_the_weights_were_read() -> None:
+    strengths = nb.score(_strength_graph(), "link_salience")
+    distances = nb.score(_metric_distances(), "link_salience")
+    unweighted = nb.score(_strength_graph(), "link_salience", weight=None)
+    ignored = nb.score(_strength_graph(), "gspar")
+
+    assert strengths.parameters["weight_meaning"] == "strength"
+    assert distances.parameters["weight_meaning"] == "distance"
+    assert "weight_meaning" not in unweighted.parameters
+    assert "weight_meaning" not in ignored.parameters
+
+
+def test_replayed_settings_check_the_weight_meaning() -> None:
+    backbone = (
+        nb.pipeline()
+        .score("edge_betweenness")
+        .filter("default")
+        .run(_metric_distances())
+    )
+    config = backbone.pipeline_config
+    assert config["method"]["parameters"]["weight_meaning"] == "distance"
+
+    replay = nb.Pipeline.from_dict(config)
+    assert replay.run(_metric_distances()).selection.selected_ids == (
+        backbone.selection.selected_ids
+    )
+    strengths = nb.from_graph(_inverted(nx.les_miserables_graph()))
+    with pytest.raises(nb.ValidationError, match="weight_meaning='distance'"):
+        replay.run(strengths)
+    with pytest.raises(nb.ConfigurationError, match="'strength' or 'distance'"):
+        nb.score(strengths, "edge_betweenness", weight_meaning="cost")
+
+
+def test_to_distance_marks_only_the_converted_attribute() -> None:
+    graph = _strength_graph()
+    for _, _, attributes in graph.edges(data=True):
+        attributes["flow"] = attributes["weight"] * 2
+
+    converted = nb.to_distance(graph, weight="flow")
+
+    assert converted.meaning_of("flow") == "distance"
+    assert converted.meaning_of("weight") == "strength"
+    assert converted.weight_meaning == "strength"
+    assert converted.metadata["distance_conversions"] == {"flow": "inverse"}
+    assert converted.to_original_graph().edges["a", "b"]["flow"] == 0.125
+    assert converted.to_original_graph().edges["a", "b"]["weight"] == 4.0
+    # Path methods read each attribute with its own meaning.
+    flow = nb.score(converted, "edge_betweenness", weight="flow")
+    weight = nb.score(converted, "edge_betweenness", weight="weight")
+    assert flow.statistics["edge_betweenness"].tolist() == pytest.approx(
+        weight.statistics["edge_betweenness"].tolist()
+    )
+    # Strength methods refuse only the converted attribute.
+    nb.score(converted, "disparity", weight="weight")
+    with pytest.raises(nb.ValidationError, match="'flow' weights"):
+        nb.score(converted, "disparity", weight="flow")
+    with pytest.raises(nb.ValidationError, match="already marked"):
+        nb.to_distance(converted, weight="flow")
+    # The per-attribute meaning survives an export.
+    reloaded = nb.from_graph(converted.to_original_graph())
+    assert reloaded.meaning_of("flow") == "distance"
+    assert reloaded.meaning_of("weight") == "strength"
+
+
+def test_refusal_suggests_only_fixes_the_method_accepts() -> None:
+    network = nb.from_graph(_strength_graph(), weight_meaning="distance")
+
+    with pytest.raises(nb.ValidationError) as required:
+        nb.score(network, "disparity")
+    assert "allow_distance=True" in str(required.value)
+    assert "weight=None" not in str(required.value)
+
+    with pytest.raises(nb.ValidationError) as optional:
+        nb.score(network, "edge_weight")
+    assert "weight=None" in str(optional.value)
+    nb.score(network, "edge_weight", weight=None)

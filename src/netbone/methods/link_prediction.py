@@ -98,7 +98,7 @@ def compute_link_prediction(
     connection_strengths, path_distances = _connection_strengths_and_distances(
         network,
         effective_weights=effective_weights,
-        weight_meaning=network.weight_meaning if weight is not None else "strength",
+        weight_meaning=network.meaning_of(weight),
     )
     graph = _working_graph(network, connection_strengths, path_distances)
     weighted = weight is not None

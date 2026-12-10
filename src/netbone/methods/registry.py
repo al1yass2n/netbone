@@ -81,7 +81,7 @@ from netbone.methods.ultrametric_distance_backbone import (
     ULTRAMETRIC_DISTANCE_BACKBONE_METADATA,
     compute_ultrametric_distance_backbone,
 )
-from netbone.network import AUTO_WEIGHT, CANONICAL_WEIGHT, Network
+from netbone.network import AUTO_WEIGHT, CANONICAL_WEIGHT, WEIGHT_MEANINGS, Network
 from netbone.results import MethodResult
 
 MethodCompute = Callable[[Network, Mapping[str, object]], MethodResult]
@@ -96,9 +96,17 @@ class MethodDefinition:
     compute: MethodCompute
 
     def __post_init__(self) -> None:
-        """Freeze metadata for registry callers."""
+        """Freeze metadata for registry callers.
 
-        object.__setattr__(self, "metadata", MappingProxyType(dict(self.metadata)))
+        ``weight_meanings`` defaults to ``("strength",)`` for methods that read
+        weights and to ``()`` for methods that ignore them.
+        """
+
+        metadata = dict(self.metadata)
+        if "weight_meanings" not in metadata:
+            reads = metadata.get("weight_mode", "ignored") != "ignored"
+            metadata["weight_meanings"] = ("strength",) if reads else ()
+        object.__setattr__(self, "metadata", MappingProxyType(metadata))
 
 
 WEIGHT_MODES = ("ignored", "optional", "required")
@@ -160,9 +168,14 @@ def run_method(
     returned ``MethodResult.parameters``. Validation messages that mention
     internal node ids are rewritten to use the network's original labels.
 
-    Methods that read weights only as strengths refuse a network marked
-    ``weight_meaning="distance"``, unless ``allow_distance=True`` is passed;
-    then they run on the distances as given and say so in a warning.
+    Methods that read weights only as strengths refuse weights marked as
+    distances, unless ``allow_distance=True`` is passed; then they run on the
+    distances as given and say so in a warning.
+
+    When the method reads a weight attribute, its meaning is recorded in
+    ``result.parameters["weight_meaning"]``. Passing ``weight_meaning`` back,
+    as a replayed configuration does, checks that the network still reads the
+    weights the same way.
     """
 
     if "distance_transform" in parameters:
@@ -173,9 +186,20 @@ def run_method(
         raise ConfigurationError(
             f"{definition.name} parameter 'allow_distance' must be a boolean."
         )
+    expected_meaning = resolved_parameters.pop("weight_meaning", None)
     resolved_parameters, warnings = _resolve_weight_parameter(
         definition, network, resolved_parameters
     )
+    resolved_weight = resolved_parameters.get("weight")
+    weight = resolved_weight if isinstance(resolved_weight, str) else None
+    reads_weight = (
+        definition.metadata.get("weight_mode", "ignored") != "ignored"
+        and weight is not None
+    )
+    if expected_meaning is not None:
+        _check_expected_meaning(
+            definition, network, weight if reads_weight else None, expected_meaning
+        )
     distance_warning = _check_weight_meaning(
         definition, network, resolved_parameters, allow_distance=allow_distance
     )
@@ -183,6 +207,14 @@ def run_method(
         result = definition.compute(network, resolved_parameters)
     except ValidationError as exc:
         raise ValidationError(_with_original_labels(str(exc), network)) from exc
+    if reads_weight:
+        result = replace(
+            result,
+            parameters={
+                **result.parameters,
+                "weight_meaning": network.meaning_of(str(weight)),
+            },
+        )
     if distance_warning is not None:
         warnings = (*warnings, distance_warning)
         result = replace(
@@ -191,6 +223,30 @@ def run_method(
     if warnings:
         result = replace(result, warnings=(*warnings, *result.warnings))
     return result
+
+
+def _check_expected_meaning(
+    definition: MethodDefinition,
+    network: Network,
+    weight: str | None,
+    expected: object,
+) -> None:
+    if expected not in WEIGHT_MEANINGS:
+        raise ConfigurationError(
+            f"{definition.name} parameter 'weight_meaning' must be 'strength' or "
+            f"'distance', got {expected!r}."
+        )
+    if weight is None:
+        return
+    actual = network.meaning_of(weight)
+    if actual != expected:
+        raise ValidationError(
+            f"These settings read the {weight!r} weights as {expected}s, but "
+            f"this network marks them as {actual}s. Load the network with "
+            f"weight_meaning={expected!r} to repeat the run, or remove "
+            "'weight_meaning' from the method parameters to use the network's "
+            "meaning."
+        )
 
 
 def reads_weight_meaning(definition: MethodDefinition) -> bool:
@@ -209,21 +265,24 @@ def _check_weight_meaning(
 ) -> str | None:
     """Refuse distance weights for a method that reads weights as strengths."""
 
-    if network.weight_meaning != "distance":
+    weight = parameters.get("weight")
+    mode = definition.metadata.get("weight_mode", "ignored")
+    if mode == "ignored" or not isinstance(weight, str):
         return None
-    if definition.metadata.get("weight_mode", "ignored") == "ignored":
-        return None
-    if parameters.get("weight") is None or reads_weight_meaning(definition):
+    if network.meaning_of(weight) != "distance" or reads_weight_meaning(definition):
         return None
     display_name = definition.metadata.get("display_name", definition.name)
     if not allow_distance:
+        unweighted = (
+            " Pass weight=None to run it without weights." if mode == "optional" else ""
+        )
         raise ValidationError(
             f"{display_name} reads edge weights as strengths, where larger "
-            "means a stronger link, but this network is marked "
-            "weight_meaning='distance'. Convert the weights to strengths "
-            "first, load the network with weight_meaning='strength' if that "
-            "is what they are, pass weight=None to ignore them, or pass "
-            "allow_distance=True to run it on the distances anyway."
+            f"means a stronger link, but the {weight!r} weights are marked as "
+            "distances. Load the network with weight_meaning='strength' if the "
+            "weights are strengths, score a network whose weights are "
+            "strengths, or pass allow_distance=True to run it on the distances "
+            f"anyway.{unweighted}"
         )
     return (
         f"{display_name} read the network's distances as strengths because "
@@ -263,15 +322,14 @@ def _resolve_weight_parameter(
     warnings: tuple[str, ...] = ()
     if (
         weight is not None
-        and network.weight_meaning == "strength"
+        and network.meaning_of(weight) == "strength"
         and _uses_shortest_paths(definition.name, resolved)
     ):
         warnings = (
             f"{definition.metadata.get('display_name', definition.name)} used the "
             f"{weight!r} edge attribute as tie strength, so shortest paths use "
             "1 / weight as length. If larger weights mean longer or costlier "
-            "links, load the network with weight_meaning='distance'; pass "
-            "weight=None to ignore weights.",
+            "links, load the network with weight_meaning='distance'.",
         )
     return resolved, warnings
 

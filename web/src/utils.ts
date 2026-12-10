@@ -61,6 +61,11 @@ export function guessColumn(
   return fallback === null ? "" : headers[fallback] || "";
 }
 
+/** What the scored weights mean. Aggregated temporal weights are always strengths. */
+export function effectiveWeightMeaning(data: DataDraft, context: NetworkContext): NetworkContext["weightSemantics"] {
+  return data.mode === "temporal" ? "strength" : context.weightSemantics;
+}
+
 export function contextSummary(
   data: DataDraft,
   context: NetworkContext,
@@ -73,9 +78,10 @@ export function contextSummary(
       : `Edges represent ${context.edges}.`,
   ];
   if (data.mode === "temporal" || data.weight) {
-    const meaning = context.weightSemantics === "distance"
+    const semantics = effectiveWeightMeaning(data, context);
+    const meaning = semantics === "distance"
       ? "Larger weights mean greater distance or cost."
-      : context.weightSemantics === "strength"
+      : semantics === "strength"
         ? "Larger weights mean stronger or more frequent relationships."
         : "";
     parts.push(`Weight represents ${context.weight}.`);
@@ -161,7 +167,7 @@ export function buildPayload(
     source: data.mode === "graphml" ? null : data.source,
     target: data.mode === "graphml" ? null : data.target,
     weight: data.mode === "temporal" ? null : data.weight || null,
-    weight_meaning: context.weightSemantics === "distance" ? "distance" : "strength",
+    weight_meaning: effectiveWeightMeaning(data, context) === "distance" ? "distance" : "strength",
     delimiter: data.delimiter,
     directed: data.mode === "graphml" ? false : data.directed,
     direction_mode: sourceDirected ? data.directionMode : "preserve",

@@ -131,7 +131,7 @@ def _edge_weights_and_distances(
         source_id, target_id = network.edge_id_to_endpoints[edge_id]
         distances[edge_id] = _distance(
             edge_weight,
-            weight_meaning=network.weight_meaning,
+            weight_meaning=network.meaning_of(weight),
             source_id=source_id,
             target_id=target_id,
         )

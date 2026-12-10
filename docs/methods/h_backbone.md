@@ -20,6 +20,11 @@ the unnormalized edge betweenness divided by the number of nodes, counting every
 tied shortest path as [Edge Betweenness](edge_betweenness.md) does. An edge is
 kept if it meets at least one positive cutoff.
 
+On a distance network, \(h_s\) is taken over `1 / weight`. Like any h-index it
+depends on the unit: the same distances in metres and in kilometres give
+different cutoffs, so pick a unit in which the strongest links have
+`1 / weight` well above 1.
+
 ## Parameters
 
 | Parameter | Default | Meaning |

@@ -280,6 +280,7 @@ def test_link_prediction_weighted_preferential_attachment_uses_strengths() -> No
         "similarity": "preferential_attachment",
         "weight": "weight",
         "weight_alpha": 2.0,
+        "weight_meaning": "strength",
     }
     assert edge["link_prediction_edge_weight"] == 10.0
     assert edge["link_prediction_edge_effective_weight"] == 100.0
@@ -351,6 +352,7 @@ def test_link_prediction_weighted_shortest_path_on_distances_uses_weights() -> N
         "similarity": "shortest_path",
         "weight": "weight",
         "weight_alpha": 1.0,
+        "weight_meaning": "distance",
     }
     assert edge["link_prediction_shortest_path_length"] == 6.0
     assert edge["link_prediction_similarity"] == pytest.approx(1.0 / 6.0)

@@ -68,7 +68,7 @@ def compute_glanb(
                 value,
                 source_id=network.edge_id_to_endpoints[edge_id][0],
                 target_id=network.edge_id_to_endpoints[edge_id][1],
-                weight_meaning=network.weight_meaning,
+                weight_meaning=network.meaning_of(weight),
                 method_name="glanb",
             )
             if weight is not None

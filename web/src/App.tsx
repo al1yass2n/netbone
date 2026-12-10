@@ -65,6 +65,7 @@ import {
   guessColumn,
   initialControlValues,
   methodCompatibilityReason,
+  effectiveWeightMeaning,
   parseHeaders,
 } from "./utils";
 
@@ -182,7 +183,7 @@ export default function App() {
   const weighted = data.mode === "temporal" || Boolean(data.weight);
   const positiveIntegerWeights = preview?.positive_integer_weights;
   const weightSign = preview?.weight_sign;
-  const weightMeaning = context.weightSemantics;
+  const weightMeaning = effectiveWeightMeaning(data, context);
   const methodCompatibility = useCallback((candidate: MethodSpec) => methodCompatibilityReason(
     candidate, { directed: effectiveDirected, weighted, positiveIntegerWeights, weightSign, weightMeaning },
   ), [effectiveDirected, weighted, positiveIntegerWeights, weightSign, weightMeaning]);
@@ -281,7 +282,7 @@ export default function App() {
   }, [result, busy]);
 
   function selectMethod(selected: MethodSpec) {
-    if (!schema || !preview?.can_run || previewBusy || busy || methodCompatibility(selected) || (weighted && !context.weightSemantics)) return;
+    if (!schema || !preview?.can_run || previewBusy || busy || methodCompatibility(selected) || (weighted && !weightMeaning)) return;
     setMethodName(selected.name);
     const controls = initialControlValues(resolvedControls(schema.controls.methods[selected.name] || [], data, effectiveDirected));
     setMethodControls(controls);
@@ -377,7 +378,7 @@ export default function App() {
   }
 
   function computeScores() {
-    if (!method || !preview?.can_run || previewBusy || busy || methodCompatibility(method) || (weighted && !context.weightSemantics)) return;
+    if (!method || !preview?.can_run || previewBusy || busy || methodCompatibility(method) || (weighted && !weightMeaning)) return;
     void scoreMethod(method, currentPayload(), filterName);
   }
 
@@ -772,7 +773,7 @@ function NetworkSettings({ data, context, preview, busy, schema, onData, onConte
           )}
           {!busy && preview && <NetworkReadiness preview={preview} />}
         </section>
-        {(data.mode === "temporal" || data.weight) && (
+        {data.mode !== "temporal" && data.weight && (
           <fieldset className="choice-field weight-meaning" aria-describedby="weight-meaning-description">
             <legend>What do higher weights mean?</legend>
             <p id="weight-meaning-description">Every method reads the weights this way. Methods that only work with strengths are unavailable for distances.</p>
@@ -901,7 +902,7 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
     .sort((left, right) => Number(Boolean(compatibility(left))) - Number(Boolean(compatibility(right))) || left.label.localeCompare(right.label));
   const selectedBlocked = method ? compatibility(method) : "";
   const boundary = filterBoundary(score, filterName, filterControls);
-  const weightMeaningMissing = (data.mode === "temporal" || Boolean(data.weight)) && !context.weightSemantics;
+  const weightMeaningMissing = data.mode !== "temporal" && Boolean(data.weight) && !context.weightSemantics;
   const networkReady = Boolean(preview?.can_run) && !previewBusy && !weightMeaningMissing;
   const waitingForData = previewBusy || !preview;
   useEffect(() => {

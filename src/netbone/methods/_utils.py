@@ -167,7 +167,7 @@ def edge_weights_and_distances(
             edge_weight,
             source_id=source_id,
             target_id=target_id,
-            weight_meaning=network.weight_meaning,
+            weight_meaning=network.meaning_of(weight),
             method_name=method_name,
         )
     return weights, distances

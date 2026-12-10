@@ -47,11 +47,23 @@ roads.weight_meaning  # "distance"
 ```
 
 `weight_meaning` is `"strength"` by default, and `from_edgelist`,
-`from_graphml`, and `from_graph` all accept it. It is kept in
-`network.metadata`, in `network.summary()`, and in the saved results, so a
-backbone records how its weights were read. Aggregated
+`from_graphml`, and `from_graph` all accept it. Aggregated
 [temporal networks](temporal.md) are strengths, since their weights add up
 activity.
+
+The meaning travels with the network and its results:
+
+- It is in `network.metadata`, in `network.summary()`, and in
+  `result.parameters["weight_meaning"]` of every method that read a weight.
+- A backbone's configuration, `backbone.pipeline_config`, records it in the
+  method parameters. Replaying that configuration on a network that reads the
+  weights differently raises an error instead of quietly running on the
+  wrong meaning.
+- Graphs that leave Netbone, such as `backbone.graph`,
+  `network.to_original_graph()`, and GraphML files written from them, carry
+  it in the graph attribute `netbone_weight_meaning`. `from_graph` and
+  `from_graphml` read it back when you do not pass `weight_meaning`, so
+  scoring a backbone again reads its weights the same way.
 
 Methods that follow shortest paths work with both meanings. On a strength
 network they use `1 / weight` as the length of a link, and on a distance
@@ -70,13 +82,17 @@ distance network. `nb.describe_method(name)["weight_meanings"]` lists the
 meanings a method accepts.
 
 Every other method that reads weights treats them as strengths, so it refuses
-a distance network with an error instead of treating long links as strong
-ones. Pass `weight=None` to run it without weights, or `allow_distance=True`
-to run it on the distances anyway. The result then carries a warning and
-records `allow_distance=True` in its parameters.
+distance weights with an error instead of treating long links as strong ones.
+Load the network with `weight_meaning="strength"` if the weights really are
+strengths, score a network whose weights are strengths, or pass
+`allow_distance=True` to run the method on the distances anyway. The result
+then carries a warning and records `allow_distance=True` in its parameters.
+Methods whose weights are optional, such as Edge Weight and the Maximum
+Spanning Forest, also run without weights with `weight=None`.
 
 To turn strengths into distances yourself, use `nb.to_distance`. It returns a
-copy marked as distances and leaves the input as it was:
+copy in which the converted attribute is marked as distances, and leaves the
+input as it was:
 
 ```python
 import networkx as nx
@@ -91,7 +107,10 @@ assert custom.weight_meaning == "distance"
 ```
 
 A custom conversion receives one weight and must return a positive, finite
-distance. The conversion is recorded in `network.metadata["distance_conversion"]`.
+distance. Pass `weight="flow"` to convert another edge attribute. Only that
+attribute becomes distances: `network.meaning_of("flow")` is `"distance"`,
+while `weight` and every other attribute keep their meaning. The conversions
+are recorded in `network.metadata["distance_conversions"]`.
 
 ## Preserve or project directed links
 

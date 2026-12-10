@@ -354,16 +354,16 @@ def from_graphml(
     path: str | Path,
     *,
     context: str | None = None,
-    weight_meaning: WeightMeaning = "strength",
+    weight_meaning: WeightMeaning | None = None,
 ) -> Network:
     """Load a GraphML file into a validated `Network`.
 
     Args:
         path: GraphML file path to read.
         context: Optional user-supplied context retained in result metadata.
-        weight_meaning: What the edges' ``weight`` attribute means:
-            ``"strength"`` (the default) or ``"distance"``. See
-            `from_edgelist`.
+        weight_meaning: What the edge weights mean: ``"strength"`` or
+            ``"distance"``. See `from_edgelist`. When omitted, the meaning a
+            Netbone export stored in the file is used, and strength otherwise.
 
     Raises:
         ValidationError: If the file does not exist, cannot be parsed, or
@@ -372,8 +372,12 @@ def from_graphml(
             release.
     """
 
-    meaning_metadata = weight_meaning_metadata(
-        weight_meaning, function="from_graphml", metadata={"format": "graphml"}
+    meaning_metadata: dict[str, object] = (
+        {"format": "graphml"}
+        if weight_meaning is None
+        else weight_meaning_metadata(
+            weight_meaning, function="from_graphml", metadata={"format": "graphml"}
+        )
     )
     graphml_path = Path(path)
     try:

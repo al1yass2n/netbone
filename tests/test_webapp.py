@@ -903,7 +903,7 @@ def test_webapp_weight_meaning_defaults_to_strength() -> None:
 def test_webapp_strength_methods_refuse_distance_weights() -> None:
     cards = {card["name"]: card for card in _method_cards(ui_schema_payload())}
     assert cards["disparity"]["reads_weights"] is True
-    assert cards["disparity"]["weight_meanings"] == []
+    assert cards["disparity"]["weight_meanings"] == ["strength"]
     assert cards["gspar"]["reads_weights"] is False
 
     with pytest.raises(ValidationError, match="reads edge weights as strengths"):
@@ -915,6 +915,51 @@ def test_webapp_strength_methods_refuse_distance_weights() -> None:
                 "weight_meaning": "distance",
             }
         )
+
+
+def test_webapp_temporal_weights_are_strengths() -> None:
+    result = run_pipeline_from_payload(
+        {**_temporal_guided_payload(method="edge_weight"), "weight_meaning": "strength"}
+    )
+    assert result["status"] == "ok"
+
+    with pytest.raises(ValidationError, match="Temporal weights"):
+        run_pipeline_from_payload(
+            {
+                **_temporal_guided_payload(method="edge_weight"),
+                "weight_meaning": "distance",
+            }
+        )
+
+
+def test_webapp_settings_record_and_replay_the_weight_meaning() -> None:
+    payload = {
+        **_guided_payload(
+            method="metric_distance_backbone", filter_name="default", controls={}
+        ),
+        "weight_meaning": "distance",
+    }
+    result = run_pipeline_from_payload(payload)
+    method = result["resolved_config"]["method"]
+    assert method["parameters"]["weight_meaning"] == "distance"
+
+    score = score_payload(payload)
+    assert score["resolved_config"]["method"]["parameters"]["weight_meaning"] == (
+        "distance"
+    )
+
+    replay = nb.Pipeline.from_dict(result["resolved_config"])
+    graph = nx.Graph()
+    for line in WEIGHTED_CSV.strip().splitlines()[1:]:
+        source, target, weight = line.split(",")
+        graph.add_edge(source, target, weight=float(weight))
+    with pytest.raises(nb.ValidationError, match="weight_meaning='distance'"):
+        replay.run(graph)
+    distances = nb.from_graph(graph, weight_meaning="distance")
+    direct = (
+        nb.pipeline().score("metric_distance_backbone").filter("default").run(distances)
+    )
+    assert sorted(replay.run(distances).graph.edges()) == sorted(direct.graph.edges())
 
 
 def test_webapp_rejects_unknown_weight_meaning() -> None:
