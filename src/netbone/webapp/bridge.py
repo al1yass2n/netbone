@@ -169,9 +169,10 @@ METHOD_SCORE_MEANING_TEMPLATES: dict[str, str] = {
         "outside that skeleton. This is a binary indicator, not a ranking."
     ),
     "modularity_backbone": (
-        "Higher scores mean removing the {nodes} changes the network's community "
-        "structure more, either by weakening its communities or by sharpening them; "
-        "lower scores mean the communities barely change without them."
+        "With absolute scores, higher values mean removing the {nodes} changes the "
+        "communities more, whether they sit inside a community or between "
+        "communities. With signed scores, positive values mean the {nodes} hold "
+        "their community together and negative values mean they link communities."
     ),
     "multiple_linkage": (
         "Values of 1 identify {edges} included in the locally strongest set of one or "
@@ -636,6 +637,38 @@ METHOD_PARAMETER_GUIDANCE: dict[tuple[str, str], dict[str, object]] = {
             "left": "seed 7",
             "center": "run again",
             "right": "same communities",
+        },
+    },
+    ("modularity_backbone", "vitality"): {
+        "description": (
+            "Choose whether the score keeps the sign of the modularity change."
+        ),
+        "options": {
+            "absolute": {
+                "description": (
+                    "Rank by the size of the change. Nodes inside communities and "
+                    "nodes between them both rank high."
+                ),
+                "illustration": {
+                    "kind": "equation",
+                    "left": "+0.04 and -0.03",
+                    "center": "size only",
+                    "right": "both high",
+                    "result": "0.04, 0.03",
+                },
+            },
+            "signed": {
+                "description": (
+                    "Keep the sign. Nodes that hold a community together rank "
+                    "high and nodes that link communities rank low."
+                ),
+                "illustration": {
+                    "kind": "rank",
+                    "active": "high",
+                    "left": "linking nodes",
+                    "right": "community cores",
+                },
+            },
         },
     },
     ("link_prediction_iforest", "bootstrap"): {
@@ -2197,6 +2230,17 @@ def _method_controls(
         )
     if name == "modularity_backbone":
         controls.append(
+            _select_control(
+                "vitality",
+                "Score",
+                "absolute",
+                (
+                    ("absolute", "absolute (both kinds)"),
+                    ("signed", "signed (cores high, links low)"),
+                ),
+            )
+        )
+        controls.append(
             _number_control(
                 "random_state",
                 "Random seed",
@@ -2514,6 +2558,12 @@ def _guided_method_parameters(
                 field="epsilon",
             )
     if method_name == "modularity_backbone":
+        parameters["vitality"] = _option(
+            controls.get("vitality"),
+            allowed={"absolute", "signed"},
+            default="absolute",
+            field="vitality",
+        )
         parameters["random_state"] = _integer_number(
             controls.get("random_state"),
             default=0,

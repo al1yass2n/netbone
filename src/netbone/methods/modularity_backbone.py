@@ -37,6 +37,8 @@ MODULARITY_BACKBONE_METADATA: dict[str, object] = {
     },
     "default_weight": "auto",
     "default_random_state": 0,
+    "default_vitality": "absolute",
+    "vitality_options": ("absolute", "signed"),
     **reference_metadata("modularity_backbone"),
 }
 
@@ -48,23 +50,28 @@ def compute_modularity_backbone(
     *,
     weight: str | None = None,
     random_state: int = 0,
+    vitality: str = "absolute",
 ) -> MethodResult:
-    """Score nodes by the absolute change in modularity when they are removed.
+    """Score nodes by the change in modularity when they are removed.
 
     Louvain finds the communities once. Each node's vitality is the modularity
     of the full network minus the modularity after the node and its edges are
-    removed, with the other nodes keeping their communities. The score is the
-    absolute vitality, so hubs that hold communities together and nodes that
-    blur them both rank high.
+    removed, with the other nodes keeping their communities. A positive
+    vitality marks a node that holds its community together, and a negative
+    one marks a node that links communities.
 
     Args:
         network: Normalized simple undirected network to score.
         weight: Edge attribute with positive weights, or `None` to count each
             edge once.
         random_state: Seed for the Louvain community search.
+        vitality: `absolute` (default) scores by the size of the change, so
+            both kinds of node rank high. `signed` keeps the sign, so nodes
+            inside communities rank high and nodes between them rank low.
 
     Raises:
-        ConfigurationError: If `random_state` is not an integer.
+        ConfigurationError: If `random_state` is not an integer or
+            `vitality` is not `absolute` or `signed`.
         ValidationError: If a configured weight is missing, not positive, or
             not finite.
     """
@@ -72,6 +79,10 @@ def compute_modularity_backbone(
     if not isinstance(random_state, int) or isinstance(random_state, bool):
         raise ConfigurationError(
             "modularity_backbone parameter 'random_state' must be an integer."
+        )
+    if vitality not in {"absolute", "signed"}:
+        raise ConfigurationError(
+            "modularity_backbone parameter 'vitality' must be 'absolute' or 'signed'."
         )
     weights = edge_weights(
         network,
@@ -98,14 +109,16 @@ def compute_modularity_backbone(
 
     rows: list[dict[str, Any]] = []
     for node_id in sorted(network.graph.nodes):
-        vitality = vitalities[node_id]
+        value = vitalities[node_id]
         rows.append(
             {
                 "node_id": node_id,
                 "node": network.node_id_to_original[node_id],
                 "modularity_backbone_community": membership[node_id],
-                "modularity_backbone_vitality": vitality,
-                "modularity_backbone_score": abs(vitality),
+                "modularity_backbone_vitality": value,
+                "modularity_backbone_score": (
+                    value if vitality == "signed" else abs(value)
+                ),
             }
         )
 
@@ -126,7 +139,11 @@ def compute_modularity_backbone(
         primary_statistic="modularity_backbone_score",
         output_type="score",
         preferred_direction="higher",
-        parameters={"weight": weight, "random_state": random_state},
+        parameters={
+            "weight": weight,
+            "random_state": random_state,
+            "vitality": vitality,
+        },
         metadata={
             **MODULARITY_BACKBONE_METADATA,
             "modularity": modularity,

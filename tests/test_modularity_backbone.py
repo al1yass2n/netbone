@@ -74,6 +74,26 @@ def test_bridge_between_communities_has_negative_vitality() -> None:
     assert all(vitality[node] > 0.0 for node in range(4))
 
 
+def test_signed_vitality_separates_cores_from_linking_nodes() -> None:
+    graph = nx.barbell_graph(5, 1)
+
+    absolute = nb.score(graph, method="modularity_backbone").statistics
+    signed = nb.score(graph, method="modularity_backbone", vitality="signed")
+
+    assert signed.parameters["vitality"] == "signed"
+    scores = signed.statistics["modularity_backbone_score"]
+    assert scores.tolist() == signed.statistics["modularity_backbone_vitality"].tolist()
+    assert absolute["modularity_backbone_score"].tolist() == scores.abs().tolist()
+    linking = (
+        nb.pipeline()
+        .score("modularity_backbone", vitality="signed")
+        .filter("threshold", value=0, operator="less")
+        .run(graph)
+    )
+    assert 5 in linking.graph
+    assert 0 not in linking.graph
+
+
 def test_random_state_makes_runs_repeatable() -> None:
     graph = nx.les_miserables_graph()
 
@@ -81,7 +101,11 @@ def test_random_state_makes_runs_repeatable() -> None:
     second = nb.score(graph, method="modularity_backbone", random_state=3)
 
     assert first.statistics.equals(second.statistics)
-    assert first.parameters == {"weight": "weight", "random_state": 3}
+    assert first.parameters == {
+        "weight": "weight",
+        "random_state": 3,
+        "vitality": "absolute",
+    }
 
 
 def test_default_filter_keeps_top_fraction_of_nodes() -> None:
@@ -110,5 +134,7 @@ def test_rejects_bad_weights_and_parameters() -> None:
         nb.score(graph, method="modularity_backbone")
     with pytest.raises(ConfigurationError, match="random_state"):
         nb.score(graph, method="modularity_backbone", weight=None, random_state=1.5)
+    with pytest.raises(ConfigurationError, match="vitality"):
+        nb.score(graph, method="modularity_backbone", weight=None, vitality="raw")
     with pytest.raises(ConfigurationError, match="does not accept"):
         nb.score(graph, method="modularity_backbone", resolution=2)

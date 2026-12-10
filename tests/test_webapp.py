@@ -844,17 +844,20 @@ def test_webapp_guided_run_modularity_backbone_passes_the_seed() -> None:
     )
     assert controls["random_state"]["default"] == 0
     assert controls["random_state"]["advanced"] is True
+    assert controls["vitality"]["default"] == "absolute"
+    assert _option_values(controls["vitality"]) == {"absolute", "signed"}
 
     result = run_pipeline_from_payload(
         _guided_payload(
             method="modularity_backbone",
             filter_name="fraction",
-            controls={"fraction": 0.5, "random_state": 4},
+            controls={"fraction": 0.5, "random_state": 4, "vitality": "signed"},
         )
     )
 
     assert result["status"] == "ok"
     assert result["pipeline"]["method"]["parameters"]["random_state"] == 4
+    assert result["pipeline"]["method"]["parameters"]["vitality"] == "signed"
     assert result["summary"]["selected_node_count"] > 0
 
 

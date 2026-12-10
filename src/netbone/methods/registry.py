@@ -716,10 +716,11 @@ def _compute_modularity_backbone(
     parameters: Mapping[str, object],
 ) -> MethodResult:
     _reject_unknown_parameters(
-        "modularity_backbone", parameters, {"random_state", "weight"}
+        "modularity_backbone", parameters, {"random_state", "vitality", "weight"}
     )
     weight = parameters.get("weight")
     random_state = parameters.get("random_state", 0)
+    vitality = parameters.get("vitality", "absolute")
     if weight is not None and not isinstance(weight, str):
         raise ConfigurationError(
             "modularity_backbone parameter 'weight' must be a string or None."
@@ -728,8 +729,12 @@ def _compute_modularity_backbone(
         raise ConfigurationError(
             "modularity_backbone parameter 'random_state' must be an integer."
         )
+    if not isinstance(vitality, str):
+        raise ConfigurationError(
+            "modularity_backbone parameter 'vitality' must be a string."
+        )
     return compute_modularity_backbone(
-        network, weight=weight, random_state=random_state
+        network, weight=weight, random_state=random_state, vitality=vitality
     )
 
 

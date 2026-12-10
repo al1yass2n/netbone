@@ -25,9 +25,17 @@ $$
 
 The vitality of node \(v\) is \(Q - Q_{-v}\), where \(Q_{-v}\) is the
 modularity after removing \(v\) and its edges while the other nodes keep their
-communities. The score is the absolute vitality. A positive vitality marks a
-node that holds its community together, and a negative one marks a node that
-links communities to each other. Both rank high.
+communities. A positive vitality marks a node that holds its community
+together. A negative one marks a node that links communities.
+
+The `vitality` parameter sets how the score treats the sign:
+
+- `"absolute"` (default) scores by the size of the change, so both kinds of
+  node rank high. Use it to find every node that shapes the communities.
+- `"signed"` keeps the sign. Nodes inside communities rank high and nodes
+  between communities rank low. Use it to tell the two kinds apart. Keep the
+  top fraction for community cores, or filter for scores below 0 for the
+  nodes that link communities.
 
 Louvain is randomized, so `random_state` fixes the communities and makes runs
 repeatable. The backbone keeps the links among the selected nodes.
@@ -37,6 +45,7 @@ repeatable. The backbone keeps the links among the selected nodes.
 | Parameter | Default | Meaning |
 | --- | --- | --- |
 | `weight` | `"auto"` | Edge attribute to read. `"auto"` uses `weight` when every edge has it and runs unweighted otherwise; `None` always runs unweighted. See [how weights are chosen](../reference/methods.md#how-weights-are-chosen). |
+| `vitality` | `"absolute"` | `"absolute"` scores by the size of the change. `"signed"` keeps its sign. |
 | `random_state` | `0` | Seed for the Louvain community search. |
 
 ## Output columns
@@ -45,7 +54,7 @@ repeatable. The backbone keeps the links among the selected nodes.
 | --- | --- |
 | `modularity_backbone_community` | The node's Louvain community, numbered from 0. |
 | `modularity_backbone_vitality` | \(Q - Q_{-v}\), with its sign. |
-| `modularity_backbone_score` | The absolute vitality. |
+| `modularity_backbone_score` | The vitality, absolute or signed as `vitality` sets. |
 
 Every row also has `node_id` and the original `node` label. The result's
 `metadata` records the full `modularity` and the `community_count`.
@@ -63,6 +72,15 @@ compatible graph of your own.
 ```python
 pipeline = nb.pipeline().score("modularity_backbone")
 pipeline = pipeline.filter("fraction", fraction=0.5)
+backbone = pipeline.run(graph)
+print(backbone.summary())
+```
+
+Keep only the nodes that link communities:
+
+```python
+pipeline = nb.pipeline().score("modularity_backbone", vitality="signed")
+pipeline = pipeline.filter("threshold", value=0, operator="less")
 backbone = pipeline.run(graph)
 print(backbone.summary())
 ```
