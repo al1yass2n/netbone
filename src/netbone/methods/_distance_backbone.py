@@ -29,18 +29,13 @@ from typing import Any, Literal
 
 import pandas as pd
 
+from netbone._tolerance import is_tie
 from netbone.methods._utils import edge_weights_and_distances
 from netbone.network import EDGE_ID_ATTR, Network
 from netbone.results import MethodResult
 
 DistanceKind = Literal["metric", "ultrametric"]
 Algorithm = Literal["auto", "stlp", "union_find"]
-
-# Relative and absolute tolerance for metric ties, matching the shortest-path
-# tie checks in link_salience and glanb. Sums of floating-point distances can
-# differ from a direct distance in the last digits even when the two are equal.
-_REL_TOL = 1e-12
-_ABS_TOL = 1e-12
 
 # Adjacency entry: (neighbor id, edge id, distance).
 _Arc = tuple[int, int, float]
@@ -160,15 +155,14 @@ def _is_kept(distance: float, shortest_distance: float, *, tolerant: bool) -> bo
     """Keep an edge unless a detour is strictly shorter.
 
     Metric path lengths are sums, so ``tolerant`` treats values that differ
-    only by rounding as ties. Ultrametric path lengths are edge distances
+    only by rounding as ties, using the shared tolerance in
+    ``netbone._tolerance``. Ultrametric path lengths are edge distances
     themselves, so they are compared exactly.
     """
 
     if distance <= shortest_distance:
         return True
-    return tolerant and math.isclose(
-        distance, shortest_distance, rel_tol=_REL_TOL, abs_tol=_ABS_TOL
-    )
+    return tolerant and is_tie(distance, shortest_distance)
 
 
 def _stlp_shortest(

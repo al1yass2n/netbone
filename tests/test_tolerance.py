@@ -150,6 +150,8 @@ def test_betweenness_matches_exact_arithmetic_on_karate_club() -> None:
         ("node_betweenness", {}),
         ("link_salience", {}),
         ("glanb", {"c": 1.0}),
+        ("metric_distance_backbone", {}),
+        ("ultrametric_distance_backbone", {}),
     ],
 )
 @pytest.mark.parametrize("factor", [1e-12, 1e12])

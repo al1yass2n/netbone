@@ -24,9 +24,9 @@ $$
 d(u, v) \le d^*(u, v)
 $$
 
-An edge that ties with a detour is kept. Sums are compared with a relative
-tolerance of \(10^{-12}\), so a tie that floating-point rounding makes look
-slightly shorter, such as \(0.1 + 0.7\) against \(0.8\), still counts as a
+An edge that ties with a detour is kept. Sums are compared with netbone's
+shared relative tolerance of \(10^{-9}\), so a tie that floating-point
+rounding makes look slightly shorter, such as \(0.1 + 0.7\) against \(0.8\), still counts as a
 tie. Removing the dropped edges leaves every shortest-path distance
 unchanged.
 
