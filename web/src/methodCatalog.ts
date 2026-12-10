@@ -5,6 +5,7 @@ export const METHOD_FAMILIES = ["Statistical methods", "Structural selections", 
 // Family and short source label for each method, matching the docs catalog.
 const methodCatalog: Record<string, [family: (typeof METHOD_FAMILIES)[number], source: string]> = {
   disparity: ["Statistical methods", "Serrano et al. 2009"],
+  ecm: ["Statistical methods", "Gemmetto et al. 2017"],
   glanb: ["Statistical methods", "Zhang et al. 2014"],
   lans: ["Statistical methods", "Foti et al. 2011"],
   marginal_likelihood: ["Statistical methods", "Dianati 2016"],
@@ -12,6 +13,7 @@ const methodCatalog: Record<string, [family: (typeof METHOD_FAMILIES)[number], s
   doubly_stochastic: ["Structural selections", "Slater 2009"],
   h_backbone: ["Structural selections", "Zhang et al. 2018"],
   maximum_spanning_forest: ["Structural selections", "Kruskal 1956"],
+  modularity_backbone: ["Node measures", "Rajeh et al. 2022"],
   multiple_linkage: ["Structural selections", "Van Nuffel 2007"],
   planar_maximally_filtered_graph: ["Structural selections", "Tumminello et al. 2005"],
   primary_linkage: ["Structural selections", "Nystuen & Dacey 1961"],

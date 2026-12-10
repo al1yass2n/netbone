@@ -183,6 +183,32 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
             "a network with many leaves keeps many edges for that reason alone.",
         ],
     },
+    "ecm": {
+        "summary": "Keeps the edges heavier than a random network that keeps each "
+        "node's number of edges and total weight.",
+        "score": (
+            "Netbone fits a random network that keeps, on average, the number of "
+            "{edges} and the total {weight} of each of the {nodes} (the enhanced "
+            "configuration model). The p-value is the chance that this model gives "
+            "a pair of {nodes} at least its observed {weight}. Lower means stronger "
+            "evidence."
+        ),
+        "score_name": "p",
+        "filters": _PVALUE_FILTERS,
+        "meaning": {
+            "edges": "Kept {edges} carry more {weight} than a random network with "
+            "the same number of {edges} and total {weight} at each of the {nodes} "
+            "would give them.",
+            "nodes": "Kept {nodes} have at least one of these {edges}.",
+            "left_alone": ("have no {edges} heavier than the model expects"),
+        },
+        "options": {},
+        "watch_out": [
+            "Weights must be whole-number counts, and the network must be undirected.",
+            "Busy nodes are expected to have heavy edges, so their edges need "
+            "more weight to pass than the same edges between quiet nodes.",
+        ],
+    },
     "lans": {
         "summary": "Keeps the edges that take one of the largest shares of a "
         "node's weight, compared with that node's own other edges.",
@@ -686,6 +712,49 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
         ],
     },
     # Node measures
+    "modularity_backbone": {
+        "summary": "Keeps the nodes whose removal changes the network's "
+        "communities the most.",
+        "score": (
+            "Netbone finds communities once (Louvain). It then removes each of the "
+            "{nodes} with its {edges}, keeps everyone else in their community, and "
+            "measures how much modularity changes. Score picks the size of that "
+            "change or its sign."
+        ),
+        "score_name": "modularity change",
+        "filters": _ranking_filters("{nodes}"),
+        "meaning": {
+            "nodes": "Kept {nodes} {vitality}.",
+            "edges": "The backbone keeps all original {edges} among the kept {nodes}.",
+            "left_alone": ("change the communities less when removed"),
+        },
+        "options": {
+            "vitality": {
+                "label": "Score",
+                "slot": "vitality",
+                "values": {
+                    "absolute": {
+                        "slot": "change the communities most when removed, "
+                        "whether they hold a community together or link "
+                        "communities",
+                        "text": "Ranks by the size of the change, so community "
+                        "cores and links between communities both rank high.",
+                    },
+                    "signed": {
+                        "slot": "hold their community together the most",
+                        "text": "Keeps the sign, so community cores rank high and "
+                        "links between communities rank low.",
+                    },
+                },
+            },
+        },
+        "watch_out": [
+            "The communities come from one Louvain run: Random seed fixes it, and "
+            "another seed can change the scores.",
+            "With the default score, the kept nodes mix community cores and the "
+            "links between communities; the signed score tells them apart.",
+        ],
+    },
     "node_betweenness": {
         "summary": "Keeps the nodes that lie on the most shortest routes between "
         "other nodes.",
@@ -815,6 +884,7 @@ _GUIDES: Final[dict[str, dict[str, object]]] = {
 
 _LABELS: Final = {
     "disparity": "Disparity",
+    "ecm": "Enhanced Configuration Model",
     "lans": "LANS",
     "marginal_likelihood": "Marginal Likelihood",
     "noise_corrected": "Noise Corrected",
@@ -833,6 +903,7 @@ _LABELS: Final = {
     "node_betweenness": "Node Betweenness",
     "node_degree": "Node Degree",
     "node_strength": "Node Strength",
+    "modularity_backbone": "Modularity Backbone",
     "edge_weight": "Edge Weight",
 }
 """Short method names, as the web app shows them."""
@@ -840,6 +911,7 @@ _LABELS: Final = {
 _FAMILIES: Final = {
     "statistical": (
         "disparity",
+        "ecm",
         "lans",
         "marginal_likelihood",
         "noise_corrected",
@@ -860,7 +932,12 @@ _FAMILIES: Final = {
         "link_prediction_iforest",
         "link_salience",
     ),
-    "nodes": ("node_betweenness", "node_degree", "node_strength"),
+    "nodes": (
+        "modularity_backbone",
+        "node_betweenness",
+        "node_degree",
+        "node_strength",
+    ),
     "baselines": ("edge_weight",),
 }
 FAMILY_LABELS: Final = {

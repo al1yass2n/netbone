@@ -68,6 +68,7 @@ METHOD_APPROACHES: dict[str, tuple[str, ...]] = {
     "disparity": ("statistical",),
     "doubly_stochastic": ("structural",),
     "edge_betweenness": ("structural", "shortest_paths"),
+    "ecm": ("statistical",),
     "edge_weight": ("direct_measure",),
     "glanb": ("statistical", "shortest_paths"),
     "gspar": ("structural",),
@@ -79,6 +80,7 @@ METHOD_APPROACHES: dict[str, tuple[str, ...]] = {
     "marginal_likelihood": ("statistical",),
     "noise_corrected": ("statistical",),
     "maximum_spanning_forest": ("structural",),
+    "modularity_backbone": ("structural",),
     "multiple_linkage": ("structural",),
     "node_betweenness": ("structural", "shortest_paths"),
     "node_degree": ("direct_measure",),
@@ -99,6 +101,7 @@ METHOD_APPROACH_OPTIONS = (
 WEIGHT_PARAMETER_METHODS = {
     "disparity",
     "doubly_stochastic",
+    "ecm",
     "edge_betweenness",
     "edge_weight",
     "glanb",
@@ -110,6 +113,7 @@ WEIGHT_PARAMETER_METHODS = {
     "marginal_likelihood",
     "noise_corrected",
     "maximum_spanning_forest",
+    "modularity_backbone",
     "multiple_linkage",
     "node_betweenness",
     "node_strength",
@@ -464,6 +468,49 @@ METHOD_PARAMETER_GUIDANCE: dict[tuple[str, str], dict[str, object]] = {
             "left": "seed 7",
             "center": "run again",
             "right": "same scores",
+        },
+    },
+    ("modularity_backbone", "random_state"): {
+        "description": (
+            "Use the same seed to find the same communities, and so the same scores."
+        ),
+        "illustration": {
+            "kind": "repeat",
+            "left": "seed 7",
+            "center": "run again",
+            "right": "same communities",
+        },
+    },
+    ("modularity_backbone", "vitality"): {
+        "description": (
+            "Choose whether the score keeps the sign of the modularity change."
+        ),
+        "options": {
+            "absolute": {
+                "description": (
+                    "Rank by the size of the change. Nodes inside communities and "
+                    "nodes between them both rank high."
+                ),
+                "illustration": {
+                    "kind": "equation",
+                    "left": "+0.04 and -0.03",
+                    "center": "size only",
+                    "right": "both high",
+                    "result": "0.04, 0.03",
+                },
+            },
+            "signed": {
+                "description": (
+                    "Keep the sign. Nodes that hold a community together rank "
+                    "high and nodes that link communities rank low."
+                ),
+                "illustration": {
+                    "kind": "rank",
+                    "active": "high",
+                    "left": "linking nodes",
+                    "right": "community cores",
+                },
+            },
         },
     },
     ("link_prediction_iforest", "bootstrap"): {
@@ -2073,6 +2120,28 @@ def _method_controls(
                 ),
             ]
         )
+    if name == "modularity_backbone":
+        controls.append(
+            _select_control(
+                "vitality",
+                "Score",
+                "absolute",
+                (
+                    ("absolute", "absolute (both kinds)"),
+                    ("signed", "signed (cores high, links low)"),
+                ),
+            )
+        )
+        controls.append(
+            _number_control(
+                "random_state",
+                "Random seed",
+                0,
+                minimum=0.0,
+                step=1.0,
+                advanced=True,
+            )
+        )
     if name in DISTANCE_TRANSFORM_METHODS:
         controls.append(
             _select_control(
@@ -2380,6 +2449,18 @@ def _guided_method_parameters(
                 default=1.0,
                 field="epsilon",
             )
+    if method_name == "modularity_backbone":
+        parameters["vitality"] = _option(
+            controls.get("vitality"),
+            allowed={"absolute", "signed"},
+            default="absolute",
+            field="vitality",
+        )
+        parameters["random_state"] = _integer_number(
+            controls.get("random_state"),
+            default=0,
+            field="random_state",
+        )
     if method_name in DISTANCE_TRANSFORM_METHODS and weight_column is not None:
         parameters["distance_transform"] = _option(
             controls.get("distance_transform"),
@@ -3394,6 +3475,7 @@ def _default_threshold_operator(metadata: Mapping[str, object]) -> str:
 
 def _friendly_label(name: str) -> str:
     overrides = {
+        "ecm": "ECM",
         "glanb": "GLANB",
         "gspar": "GSPAR",
         "h_backbone": "h-Backbone",

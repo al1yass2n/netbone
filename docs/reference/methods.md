@@ -30,6 +30,7 @@ induced subgraph after filtering. The other methods select edges.
 | [Marginal Likelihood](../methods/marginal_likelihood.md) | Positive integer counts | No | Significance | [Dianati 2016](https://doi.org/10.1103/PhysRevE.93.012304) |
 | [Noise Corrected](../methods/noise_corrected.md) | Positive integer counts | Yes | Score > 1.64 | [Coscia & Neffke 2017](https://doi.org/10.1109/ICDE.2017.100) |
 | [Globally and Locally Adaptive Network Backbone](../methods/glanb.md) | Positive when weighted | No | Significance | [Zhang et al. 2014](https://doi.org/10.1371/journal.pone.0100428) |
+| [Enhanced Configuration Model](../methods/ecm.md) | Positive integer counts | No | Significance | [Gemmetto et al. 2017](https://doi.org/10.48550/arXiv.1706.00230) |
 
 ## Structural selections
 
@@ -49,6 +50,7 @@ induced subgraph after filtering. The other methods select edges.
 | [Node Degree](../methods/node_degree.md) | Weights ignored | No | 10% fraction | [Freeman 1978](https://doi.org/10.1016/0378-8733(78)90021-7) |
 | [Node Strength](../methods/node_strength.md) | Finite numeric | Yes | 10% fraction | [Barrat et al. 2004](https://doi.org/10.1073/pnas.0400087101) |
 | [Node Betweenness](../methods/node_betweenness.md) | Positive when weighted | No | 10% fraction | [Freeman 1977](https://doi.org/10.2307/3033543) |
+| [Modularity Backbone](../methods/modularity_backbone.md) | Positive when weighted | No | 10% fraction | [Rajeh et al. 2022](https://doi.org/10.1007/978-3-030-97240-0_6) |
 
 ## How weights are chosen
 

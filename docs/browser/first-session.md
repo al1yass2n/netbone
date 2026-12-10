@@ -16,7 +16,7 @@ try extraction and export without preparing a file.
    finish scoring. **How it works** on the method card explains how the
    score is computed, in the words you gave for your nodes, edges and weight.
 
-    [![The Choose a scoring method dialog listing Disparity, Doubly Stochastic, Edge Betweenness, and Edge Weight](../assets/screens/app-choose-method.png){ .docs-shot loading=lazy }](../assets/screens/app-choose-method.png){ .docs-shot-link title="Open the full-size screenshot" }
+    [![The Choose a scoring method dialog listing the statistical methods Disparity, ECM, GLANB, and LANS](../assets/screens/app-choose-method.png){ .docs-shot loading=lazy }](../assets/screens/app-choose-method.png){ .docs-shot-link title="Open the full-size screenshot" }
 
 4. Under **Filter**, the filter recommended for the method is already
    selected, and the line below the switch says why it fits. Switch to

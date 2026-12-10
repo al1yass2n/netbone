@@ -74,6 +74,7 @@ def test_public_discovery_api_lists_methods_and_filters() -> None:
     assert nb.list_methods() == (
         "disparity",
         "doubly_stochastic",
+        "ecm",
         "edge_betweenness",
         "edge_weight",
         "glanb",
@@ -85,6 +86,7 @@ def test_public_discovery_api_lists_methods_and_filters() -> None:
         "link_salience",
         "marginal_likelihood",
         "maximum_spanning_forest",
+        "modularity_backbone",
         "multiple_linkage",
         "node_betweenness",
         "node_degree",
