@@ -42,6 +42,8 @@ induced subgraph after filtering. The other methods select edges.
 | [Planar Maximally Filtered Graph](../methods/planar_maximally_filtered_graph.md) | Finite numeric or unit weights | No | Selection flag = 1 | [Tumminello et al. 2005](https://doi.org/10.1073/pnas.0500298102) |
 | [H-Backbone](../methods/h_backbone.md) | Positive | No | Selection flag = 1 | [Zhang et al. 2018](https://doi.org/10.1038/s41598-018-32430-1) |
 | [Doubly Stochastic](../methods/doubly_stochastic.md) | Positive | No | Connected-selection flag = 1 | [Slater 2009](https://doi.org/10.1073/pnas.0904725106) |
+| [Metric Distance Backbone](../methods/metric_distance_backbone.md) | Positive | Yes | Selection flag = 1 | [Simas et al. 2021](https://doi.org/10.1093/comnet/cnab021) |
+| [Ultrametric Distance Backbone](../methods/ultrametric_distance_backbone.md) | Positive | Yes | Selection flag = 1 | [Simas et al. 2021](https://doi.org/10.1093/comnet/cnab021) |
 
 ## Node measures
 

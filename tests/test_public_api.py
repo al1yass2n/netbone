@@ -85,6 +85,7 @@ def test_public_discovery_api_lists_methods_and_filters() -> None:
         "link_salience",
         "marginal_likelihood",
         "maximum_spanning_forest",
+        "metric_distance_backbone",
         "modularity_backbone",
         "multiple_linkage",
         "node_betweenness",
@@ -93,6 +94,7 @@ def test_public_discovery_api_lists_methods_and_filters() -> None:
         "noise_corrected",
         "planar_maximally_filtered_graph",
         "primary_linkage",
+        "ultrametric_distance_backbone",
     )
     assert nb.describe_method("doubly_stochastic")["default_filter"] == "threshold"
     assert nb.describe_method("doubly_stochastic")["default_epsilon_mode"] == (

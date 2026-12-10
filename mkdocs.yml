@@ -44,6 +44,8 @@ nav:
       - PMFG: methods/planar_maximally_filtered_graph.md
       - H-Backbone: methods/h_backbone.md
       - Doubly Stochastic: methods/doubly_stochastic.md
+      - Metric Distance Backbone: methods/metric_distance_backbone.md
+      - Ultrametric Distance Backbone: methods/ultrametric_distance_backbone.md
       - Marginal Likelihood: methods/marginal_likelihood.md
       - Noise Corrected: methods/noise_corrected.md
       - GLANB: methods/glanb.md
