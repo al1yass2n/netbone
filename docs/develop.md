@@ -79,10 +79,13 @@ differ from a fresh build.
 
 ## Publish the static site
 
-Every push to `main` publishes the site to GitHub Pages automatically. The
-Documentation workflow builds the demo and the site, and once that build
-passes, it runs `mkdocs gh-deploy` to update the `gh-pages` branch. Use the
-manual steps below to publish from a fork or to another host.
+Publishing a GitHub release also publishes the site to GitHub Pages, so the
+site always matches the latest release on PyPI. The Documentation workflow
+builds the demo and the site from the release tag, and once that build passes,
+it runs `mkdocs gh-deploy` to update the `gh-pages` branch. To publish between
+releases, for example to fix a typo, open **Actions → Documentation → Run
+workflow** on GitHub and pick `main` or a release tag. Use the manual steps
+below to publish from a fork or to another host.
 
 From a clean checkout of the revision to publish, follow the demo and site
 build steps above and review the generated site.
@@ -109,7 +112,7 @@ The command builds the site and pushes the generated files to `gh-pages`.
 For the first deployment, open **Settings → Pages** in the GitHub repository
 after the branch has been pushed. Select **Deploy from a branch** and set
 the source to `gh-pages` and `/(root)`. The Documentation workflow builds
-the site on every push and pull request.
+the site on every push and pull request as a check, without publishing it.
 [GitHub Pages deployment in MkDocs](https://www.mkdocs.org/user-guide/deploying-your-docs/#project-pages)
 
 ## Release to PyPI
@@ -123,7 +126,9 @@ token is stored anywhere.
 2. On GitHub, create a release with a tag named after the version, such as
    `v0.3.0`, and publish it.
 
-The **Publish to PyPI** workflow checks that the tag matches the version in
-`pyproject.toml`, runs the tests, builds the sdist and wheel, checks them
-with `twine check --strict`, and uploads them from the `pypi` environment.
-A version can be uploaded to PyPI only once.
+Publishing the release starts two workflows. The **Publish to PyPI**
+workflow checks that the tag matches the version in `pyproject.toml`, runs
+the tests, builds the sdist and wheel, checks them with
+`twine check --strict`, and uploads them from the `pypi` environment.
+A version can be uploaded to PyPI only once. The **Documentation** workflow
+rebuilds the site from the same tag and publishes it to GitHub Pages.
