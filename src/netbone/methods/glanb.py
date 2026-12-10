@@ -8,6 +8,7 @@ from typing import Any
 import networkx as nx
 import pandas as pd
 
+from netbone._tolerance import is_tie
 from netbone.exceptions import ConfigurationError, ValidationError
 from netbone.methods._references import reference_metadata
 from netbone.methods._utils import edge_weights
@@ -184,12 +185,7 @@ def _first_hop_shortest_path_ratios(
             predecessor_distance = distances.get(predecessor_id)
             if predecessor_distance is None:
                 continue
-            if not math.isclose(
-                predecessor_distance + edge_distance,
-                distances[node_id],
-                rel_tol=1e-12,
-                abs_tol=1e-12,
-            ):
+            if not is_tie(predecessor_distance + edge_distance, distances[node_id]):
                 continue
 
             predecessor_paths = path_counts.get(predecessor_id, 0.0)

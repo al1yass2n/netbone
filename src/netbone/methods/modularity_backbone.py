@@ -11,6 +11,7 @@ from typing import Any
 import networkx as nx
 import pandas as pd
 
+from netbone._tolerance import is_tie
 from netbone.exceptions import ConfigurationError
 from netbone.methods._references import reference_metadata
 from netbone.methods._utils import edge_weights
@@ -201,7 +202,7 @@ def _modularity_vitalities(
         )
         remaining = total - strengths[node_id]
         # Rounding can leave a tiny total when every edge touched the node.
-        if remaining <= 1e-12 * total:
+        if is_tie(remaining, 0.0, scale=total):
             remaining = 0.0
         without = _modularity(
             internal_sum - links.get(own, 0.0), reduced_squared_sum, remaining

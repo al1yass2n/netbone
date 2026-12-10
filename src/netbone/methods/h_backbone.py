@@ -6,6 +6,7 @@ from typing import Any
 
 import pandas as pd
 
+from netbone._tolerance import at_least
 from netbone.methods._references import reference_metadata
 from netbone.methods._utils import (
     DISTANCE_TRANSFORMS,
@@ -15,8 +16,6 @@ from netbone.methods._utils import (
 )
 from netbone.network import EDGE_ID_ATTR, Network
 from netbone.results import MethodResult
-
-H_BACKBONE_DISTANCE_ATTR = "_netbone_h_backbone_distance"
 
 H_BACKBONE_METADATA: dict[str, object] = {
     "name": "h_backbone",
@@ -63,7 +62,6 @@ def compute_h_backbone(
         distances=distances,
         weighted=True,
         normalized=False,
-        distance_attr=H_BACKBONE_DISTANCE_ATTR,
     )
     node_count = network.graph.number_of_nodes()
     bridges = {
@@ -80,8 +78,9 @@ def compute_h_backbone(
     ):
         edge_id = int(attributes[EDGE_ID_ATTR])
         selected = (
-            h_strength_threshold > 0 and weights[edge_id] >= h_strength_threshold
-        ) or (h_bridge_threshold > 0 and bridges[edge_id] >= h_bridge_threshold)
+            h_strength_threshold > 0
+            and at_least(weights[edge_id], h_strength_threshold)
+        ) or (h_bridge_threshold > 0 and at_least(bridges[edge_id], h_bridge_threshold))
         rows.append(
             {
                 "edge_id": edge_id,

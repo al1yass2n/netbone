@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import math
 from collections.abc import Mapping
+from heapq import heappop, heappush
+from itertools import count
 from numbers import Real
 
-import networkx as nx
-
+from netbone._tolerance import at_least, is_tie
 from netbone.exceptions import ConfigurationError, ValidationError
 from netbone.network import EDGE_ID_ATTR, Network
 
@@ -192,36 +193,164 @@ def edge_betweenness_by_edge_id(
     distances: Mapping[int, float],
     weighted: bool,
     normalized: bool,
-    distance_attr: str,
 ) -> dict[int, float]:
-    """Compute NetworkX edge betweenness and return values by stable edge id."""
+    """Return shortest-path edge betweenness by stable edge id.
 
-    graph = nx.Graph()
-    graph.add_nodes_from(network.graph.nodes)
-    for edge_id, (source_id, target_id) in network.edge_id_to_endpoints.items():
-        graph.add_edge(source_id, target_id, **{distance_attr: distances[edge_id]})
+    Paths whose lengths tie up to rounding all count as shortest paths (see
+    `netbone._tolerance`). Scaling matches `networkx.edge_betweenness_centrality`
+    on an undirected graph.
+    """
 
-    centrality = nx.edge_betweenness_centrality(
-        graph,
-        normalized=normalized,
-        weight=distance_attr if weighted else None,
+    adjacency, pair_by_edge_id = _undirected_adjacency(
+        network, distances=distances, weighted=weighted
     )
-    values: dict[int, float] = {}
+    raw: dict[tuple[int, int], float] = {pair: 0.0 for pair in pair_by_edge_id.values()}
+    for source_id in adjacency:
+        order, predecessors, path_counts = _shortest_path_dag(adjacency, source_id)
+        dependency = dict.fromkeys(order, 0.0)
+        while order:
+            node_id = order.pop()
+            coefficient = (1.0 + dependency[node_id]) / path_counts[node_id]
+            for predecessor_id in predecessors[node_id]:
+                share = path_counts[predecessor_id] * coefficient
+                raw[_pair(predecessor_id, node_id)] += share
+                dependency[predecessor_id] += share
+
+    node_count = len(adjacency)
+    scale = _betweenness_scale(node_count, normalized=normalized, pairs=node_count)
+    return {
+        edge_id: raw[pair] * scale if scale is not None else raw[pair]
+        for edge_id, pair in pair_by_edge_id.items()
+    }
+
+
+def node_betweenness_by_node_id(
+    network: Network,
+    *,
+    distances: Mapping[int, float],
+    weighted: bool,
+    normalized: bool,
+    endpoints: bool,
+) -> dict[int, float]:
+    """Return shortest-path node betweenness by node id.
+
+    Paths whose lengths tie up to rounding all count as shortest paths (see
+    `netbone._tolerance`). Scaling matches `networkx.betweenness_centrality`
+    on an undirected graph.
+    """
+
+    adjacency, _pairs = _undirected_adjacency(
+        network, distances=distances, weighted=weighted
+    )
+    raw = dict.fromkeys(adjacency, 0.0)
+    for source_id in adjacency:
+        order, predecessors, path_counts = _shortest_path_dag(adjacency, source_id)
+        if endpoints:
+            raw[source_id] += len(order) - 1
+        dependency = dict.fromkeys(order, 0.0)
+        while order:
+            node_id = order.pop()
+            coefficient = (1.0 + dependency[node_id]) / path_counts[node_id]
+            for predecessor_id in predecessors[node_id]:
+                dependency[predecessor_id] += path_counts[predecessor_id] * coefficient
+            if node_id != source_id:
+                raw[node_id] += dependency[node_id] + (1.0 if endpoints else 0.0)
+
+    node_count = len(adjacency)
+    pairs = node_count if endpoints else node_count - 1
+    scale = _betweenness_scale(node_count, normalized=normalized, pairs=pairs)
+    return {
+        node_id: value * scale if scale is not None else value
+        for node_id, value in raw.items()
+    }
+
+
+def _pair(left: int, right: int) -> tuple[int, int]:
+    return (left, right) if left <= right else (right, left)
+
+
+def _undirected_adjacency(
+    network: Network,
+    *,
+    distances: Mapping[int, float],
+    weighted: bool,
+) -> tuple[dict[int, dict[int, float]], dict[int, tuple[int, int]]]:
+    # Reciprocal directed edges share one undirected edge, and the distance of
+    # the later edge id wins, as it did when this was a networkx.Graph.
+    adjacency: dict[int, dict[int, float]] = {
+        node_id: {} for node_id in network.graph.nodes
+    }
+    pair_by_edge_id: dict[int, tuple[int, int]] = {}
     for edge_id, (source_id, target_id) in network.edge_id_to_endpoints.items():
-        edge_key = (source_id, target_id)
-        reverse_key = (target_id, source_id)
-        values[edge_id] = float(
-            centrality[edge_key] if edge_key in centrality else centrality[reverse_key]
-        )
-    return values
+        distance = float(distances[edge_id]) if weighted else 1.0
+        adjacency[source_id][target_id] = distance
+        adjacency[target_id][source_id] = distance
+        pair_by_edge_id[edge_id] = _pair(source_id, target_id)
+    return adjacency, pair_by_edge_id
+
+
+def _shortest_path_dag(
+    adjacency: Mapping[int, Mapping[int, float]],
+    source_id: int,
+) -> tuple[list[int], dict[int, list[int]], dict[int, float]]:
+    """Run Dijkstra from one source and keep every tied shortest path.
+
+    Returns the nodes in the order they were settled, the predecessors of each
+    node on its shortest paths, and the number of shortest paths to each node.
+    """
+
+    order: list[int] = []
+    predecessors: dict[int, list[int]] = {node_id: [] for node_id in adjacency}
+    path_counts = dict.fromkeys(adjacency, 0.0)
+    path_counts[source_id] = 1.0
+    settled: dict[int, float] = {}
+    tentative: dict[int, float] = {source_id: 0.0}
+    sequence = count()
+    queue: list[tuple[float, int, int, int]] = [
+        (0.0, next(sequence), source_id, source_id)
+    ]
+    while queue:
+        distance, _, predecessor_id, node_id = heappop(queue)
+        if node_id in settled:
+            continue
+        path_counts[node_id] += path_counts[predecessor_id]
+        order.append(node_id)
+        settled[node_id] = distance
+        for neighbor_id, edge_length in adjacency[node_id].items():
+            if neighbor_id in settled:
+                continue
+            candidate = distance + edge_length
+            known = tentative.get(neighbor_id)
+            if known is None or (candidate < known and not is_tie(candidate, known)):
+                tentative[neighbor_id] = candidate
+                heappush(queue, (candidate, next(sequence), node_id, neighbor_id))
+                path_counts[neighbor_id] = 0.0
+                predecessors[neighbor_id] = [node_id]
+            elif is_tie(candidate, known):
+                path_counts[neighbor_id] += path_counts[node_id]
+                predecessors[neighbor_id].append(node_id)
+    return order, predecessors, path_counts
+
+
+def _betweenness_scale(
+    node_count: int, *, normalized: bool, pairs: int
+) -> float | None:
+    # `pairs` counts the nodes a path through v can end at: every node when
+    # endpoints count, one fewer otherwise. Matches networkx's _rescale for an
+    # undirected graph with every node as a source.
+    if pairs < 2:
+        return None
+    if normalized:
+        return 1.0 / (pairs * (pairs - 1))
+    return 0.5
 
 
 def h_index(values: list[float]) -> int:
-    """Return the largest h such that at least h values are >= h."""
+    """Return the largest h such that at least h values are >= h, ties included."""
 
     threshold = 0
     for rank, value in enumerate(sorted(values, reverse=True), start=1):
-        if value >= rank:
+        if at_least(value, rank):
             threshold = rank
         else:
             break

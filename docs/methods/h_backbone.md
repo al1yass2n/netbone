@@ -16,7 +16,8 @@ Combines strong links and bridging links, each chosen by an h-index cutoff.
 
 Two h-index cutoffs are computed. \(h_s\) is the largest \(h\) such that \(h\)
 edges have weight at least \(h\). \(h_b\) is the same over the bridging score,
-the unnormalized edge betweenness divided by the number of nodes. An edge is
+the unnormalized edge betweenness divided by the number of nodes, counting every
+tied shortest path as [Edge Betweenness](edge_betweenness.md) does. An edge is
 kept if it meets at least one positive cutoff.
 
 ## Parameters

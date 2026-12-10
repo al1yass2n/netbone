@@ -23,7 +23,8 @@ $$
 S(e) = \frac{1}{n} \sum_{r} \mathbf{1}\left[\, e \in T(r) \,\right]
 $$
 
-When two shortest paths tie, both are kept. A directed arc follows outgoing
+When two shortest paths tie, both are kept. Paths tie when their lengths
+differ by less than one part in a billion, whatever the size of the weights. A directed arc follows outgoing
 paths and is still divided by all \(n\) roots, including those that cannot
 reach it.
 

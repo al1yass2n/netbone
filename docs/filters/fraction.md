@@ -20,6 +20,10 @@ requires an explicit direction.
 | `raise_on_tie` | Raise an error if the cutoff splits a tie. |
 | `random_seeded` | Choose the remaining items from the tied group using the required integer `random_seed`. |
 
+Two scores tie when they differ by less than one part in a billion. Scores that
+are equal on paper but differ in the last digit after rounding, such as
+`0.1 + 0.2` and `0.3`, count as a tie.
+
 In the web app, these rules are under **Advanced filter options** as **Tie
 policy**. Choosing **random, seeded** shows a **Random seed** box, and the same
 seed always keeps the same tied items.

@@ -7,6 +7,7 @@ import random
 
 import pandas as pd
 
+from netbone._tolerance import is_tie, tie_mask
 from netbone.exceptions import ConfigurationError, ValidationError
 from netbone.filters._utils import id_column, numeric_parameter, numeric_statistic
 from netbone.results import VALID_DIRECTIONS, MethodResult, Selection
@@ -78,7 +79,10 @@ def apply_fraction(
     elif tie_policy == "include_all_ties":
         cutoff = float(sorted_rows.iloc[requested_count - 1]["value"])
         affected_tied_ids = _cutoff_tied_ids(sorted_rows, cutoff)
-        mask = series <= cutoff if resolved_direction == "lower" else series >= cutoff
+        if resolved_direction == "lower":
+            mask = (series < cutoff) | tie_mask(series, cutoff)
+        else:
+            mask = (series > cutoff) | tie_mask(series, cutoff)
         actual_count = int(mask.sum())
         if actual_count != requested_count:
             warnings = (
@@ -189,11 +193,11 @@ def _tie_crosses_cutoff(sorted_rows: pd.DataFrame, requested_count: int) -> bool
         return False
     cutoff = float(sorted_rows.iloc[requested_count - 1]["value"])
     next_value = float(sorted_rows.iloc[requested_count]["value"])
-    return cutoff == next_value
+    return is_tie(cutoff, next_value)
 
 
 def _cutoff_tied_ids(sorted_rows: pd.DataFrame, cutoff: float) -> list[int]:
-    tied_rows = sorted_rows[sorted_rows["value"] == cutoff]
+    tied_rows = sorted_rows[tie_mask(sorted_rows["value"], cutoff)]
     if len(tied_rows) <= 1:
         return []
     return [int(identifier) for identifier in tied_rows["id"].tolist()]
@@ -209,17 +213,16 @@ def _random_seeded_mask(
     random_seed: int,
 ) -> pd.Series:
     identifier_column = id_column(method_result)
-    better_mask = series < cutoff if direction == "lower" else series > cutoff
-    tied_rows = method_result.statistics.loc[
-        series == cutoff, [identifier_column]
-    ].copy()
+    tied = tie_mask(series, cutoff)
+    better_mask = (series < cutoff if direction == "lower" else series > cutoff) & ~tied
+    tied_rows = method_result.statistics.loc[tied, [identifier_column]].copy()
     tied_rows[identifier_column] = tied_rows[identifier_column].astype(int)
     tied_ids = sorted(tied_rows[identifier_column].tolist())
     needed_from_ties = requested_count - int(better_mask.sum())
     chosen_tie_ids = set(random.Random(random_seed).sample(tied_ids, needed_from_ties))
-    chosen_tie_mask = (series == cutoff) & method_result.statistics[
-        identifier_column
-    ].astype(int).isin(chosen_tie_ids)
+    chosen_tie_mask = tied & method_result.statistics[identifier_column].astype(
+        int
+    ).isin(chosen_tie_ids)
     return better_mask | chosen_tie_mask
 
 

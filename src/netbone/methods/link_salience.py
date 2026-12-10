@@ -10,6 +10,7 @@ from typing import Any
 import networkx as nx
 import pandas as pd
 
+from netbone._tolerance import is_tie
 from netbone.exceptions import ConfigurationError, ValidationError
 from netbone.methods._references import reference_metadata
 from netbone.network import EDGE_ID_ATTR, Network
@@ -253,20 +254,10 @@ def _is_shortest_path_edge(
     target_distance = root_distances.get(target_id)
     if source_distance is None or target_distance is None:
         return False
-    forward = math.isclose(
-        source_distance + distance,
-        target_distance,
-        rel_tol=1e-12,
-        abs_tol=1e-12,
-    )
+    forward = is_tie(source_distance + distance, target_distance)
     if directed:
         return forward
-    return forward or math.isclose(
-        target_distance + distance,
-        source_distance,
-        rel_tol=1e-12,
-        abs_tol=1e-12,
-    )
+    return forward or is_tie(target_distance + distance, source_distance)
 
 
 def _warnings(network: Network) -> tuple[str, ...]:

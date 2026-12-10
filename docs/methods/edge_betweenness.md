@@ -24,7 +24,9 @@ $$
 
 With `normalized=True` the sum is divided by the number of node pairs.
 Weighted paths use the distance chosen by `distance_transform`; unweighted
-paths count hops.
+paths count hops. Every tied shortest path counts. Paths tie when their lengths
+differ by less than one part in a billion, so rounding in the last digit never
+drops a tied path.
 
 ## Parameters
 

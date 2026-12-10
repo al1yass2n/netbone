@@ -18,6 +18,20 @@
 ### Changed
 
 - NumPy is now a declared dependency. It was already installed with pandas.
+- Every method and filter now uses one tie tolerance: two computed values tie
+  when they differ by less than one part in a billion. Results no longer
+  depend on rounding in the last digit or on the size of the weights.
+- [Edge Betweenness](methods/edge_betweenness.md),
+  [Node Betweenness](methods/node_betweenness.md) and
+  [H-Backbone](methods/h_backbone.md) now count every tied shortest path.
+  Before, a path whose length was equal on paper but differed in the last
+  digit was dropped, so weighted scores could be off. Scores on weighted
+  graphs can change; unweighted graphs are unaffected.
+- [Link Salience](methods/link_salience.md) and [GLANB](methods/glanb.md) no
+  longer treat paths as tied when the weights are very large. With weights
+  around a trillion, every edge used to look salient.
+- The [Fraction filter](filters/fraction.md) treats scores that differ only by
+  rounding as tied at the cutoff.
 
 ## 0.3.0 (2026-12-03)
 
