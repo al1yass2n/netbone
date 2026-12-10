@@ -30,6 +30,8 @@ DEFAULT_WEIGHT_MEANING = "strength"
 WEIGHT_MEANING_METADATA_KEY = "weight_meaning"
 ATTRIBUTE_MEANINGS_METADATA_KEY = "attribute_weight_meanings"
 WEIGHT_MEANING_GRAPH_ATTR = "netbone_weight_meaning"
+WEIGHT_MEANING_EXPLICIT_METADATA_KEY = "weight_meaning_explicit"
+WEIGHT_MEANING_EXPLICIT_GRAPH_ATTR = "netbone_weight_meaning_explicit"
 ATTRIBUTE_MEANINGS_GRAPH_ATTR = "netbone_attribute_weight_meanings"
 """Graph attributes that carry the weight meaning into NetworkX graphs and files.
 
@@ -115,6 +117,12 @@ class Network:
             return str(overrides[attribute])
         value = self.metadata.get(WEIGHT_MEANING_METADATA_KEY, DEFAULT_WEIGHT_MEANING)
         return str(value)
+
+    @property
+    def weight_meaning_explicit(self) -> bool:
+        """Return whether the weight meaning was chosen rather than defaulted."""
+
+        return bool(self.metadata.get(WEIGHT_MEANING_EXPLICIT_METADATA_KEY, False))
 
     def summary(self) -> dict[str, object]:
         """Return a small JSON-compatible summary of the network."""
@@ -288,6 +296,7 @@ def weight_meaning_metadata(
     )
     # An explicit meaning covers every attribute.
     combined[ATTRIBUTE_MEANINGS_METADATA_KEY] = {}
+    combined[WEIGHT_MEANING_EXPLICIT_METADATA_KEY] = True
     return combined
 
 
@@ -300,6 +309,9 @@ def _resolve_meanings(
     if WEIGHT_MEANING_METADATA_KEY not in resolved:
         stored = graph.graph.get(WEIGHT_MEANING_GRAPH_ATTR, DEFAULT_WEIGHT_MEANING)
         resolved[WEIGHT_MEANING_METADATA_KEY] = stored
+        resolved[WEIGHT_MEANING_EXPLICIT_METADATA_KEY] = graph.graph.get(
+            WEIGHT_MEANING_EXPLICIT_GRAPH_ATTR, False
+        )
         if ATTRIBUTE_MEANINGS_METADATA_KEY not in resolved:
             resolved[ATTRIBUTE_MEANINGS_METADATA_KEY] = _stored_attribute_meanings(
                 graph.graph.get(ATTRIBUTE_MEANINGS_GRAPH_ATTR)
@@ -307,6 +319,12 @@ def _resolve_meanings(
     resolved[WEIGHT_MEANING_METADATA_KEY] = validate_weight_meaning(
         resolved[WEIGHT_MEANING_METADATA_KEY], function="Network"
     )
+    # Recorded only when someone chose the meaning, so default networks keep
+    # their metadata unchanged.
+    if _is_true(resolved.get(WEIGHT_MEANING_EXPLICIT_METADATA_KEY)):
+        resolved[WEIGHT_MEANING_EXPLICIT_METADATA_KEY] = True
+    else:
+        resolved.pop(WEIGHT_MEANING_EXPLICIT_METADATA_KEY, None)
     overrides = resolved.get(ATTRIBUTE_MEANINGS_METADATA_KEY) or {}
     if not isinstance(overrides, Mapping):
         raise ValidationError(
@@ -345,8 +363,17 @@ def _stored_attribute_meanings(value: object) -> dict[str, object]:
     return dict(value)
 
 
+def _is_true(value: object) -> bool:
+    # GraphML can return a stored boolean as a string.
+    return value is True or (isinstance(value, str) and value.lower() == "true")
+
+
 def _store_meanings(graph: nx.Graph, metadata: Mapping[str, object]) -> None:
     graph.graph[WEIGHT_MEANING_GRAPH_ATTR] = metadata[WEIGHT_MEANING_METADATA_KEY]
+    if metadata.get(WEIGHT_MEANING_EXPLICIT_METADATA_KEY):
+        graph.graph[WEIGHT_MEANING_EXPLICIT_GRAPH_ATTR] = True
+    else:
+        graph.graph.pop(WEIGHT_MEANING_EXPLICIT_GRAPH_ATTR, None)
     overrides = metadata.get(ATTRIBUTE_MEANINGS_METADATA_KEY) or {}
     if overrides:
         graph.graph[ATTRIBUTE_MEANINGS_GRAPH_ATTR] = json.dumps(

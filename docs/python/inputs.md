@@ -87,6 +87,8 @@ Load the network with `weight_meaning="strength"` if the weights really are
 strengths, score a network whose weights are strengths, or pass
 `allow_distance=True` to run the method on the distances anyway. The result
 then carries a warning and records `allow_distance=True` in its parameters.
+Passed anywhere else, `allow_distance=True` changes nothing and the result
+carries a warning saying so.
 Methods whose weights are optional, such as Edge Weight and the Maximum
 Spanning Forest, also run without weights with `weight=None`.
 
@@ -133,7 +135,10 @@ assert projected.to_original_graph()["north"]["south"]["weight"] == 7
 The default `weight="auto"` follows the same rule as scoring: weights are
 merged when every arc has a `weight`, the projection is unweighted when none
 do, and an error names the count when only some do. Choose the merge with
-`reciprocal_merge`: `sum` (default), `mean`, `max`, or `min`. Pass
+`reciprocal_merge`: `sum` (default), `mean`, `max`, or `min`. The rule
+applies to the weights as they are, whatever they mean, and the projection
+keeps the network's weight meaning. For distances, `min` keeps the shorter
+direction and `mean` the average one. Pass
 `weight=None` for an unweighted projection; it removes `weight` from every
 edge, so the result is never partially weighted. Other reciprocal attribute
 conflicts are recorded as directional provenance.

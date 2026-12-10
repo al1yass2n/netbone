@@ -217,22 +217,21 @@ def test_allow_distance_survives_a_pipeline_round_trip() -> None:
     )
 
 
-def test_allow_distance_is_a_no_op_where_it_does_not_apply() -> None:
-    strengths = nb.score(_strength_graph(), "disparity", allow_distance=True)
-    path = nb.score(
-        nb.from_graph(_strength_graph(), weight_meaning="distance"),
-        "edge_betweenness",
-        allow_distance=True,
-    )
-    unweighted = nb.score(
-        nb.from_graph(_strength_graph(), weight_meaning="distance"),
-        "edge_betweenness",
-        weight=None,
-    )
+def test_allow_distance_warns_where_it_has_no_effect() -> None:
+    distances = nb.from_graph(_strength_graph(), weight_meaning="distance")
+    no_effect = [
+        nb.score(_strength_graph(), "disparity", allow_distance=True),
+        nb.score(distances, "edge_betweenness", allow_distance=True),
+        nb.score(distances, "edge_weight", weight=None, allow_distance=True),
+        nb.score(distances, "gspar", allow_distance=True),
+    ]
+    used = nb.score(distances, "disparity", allow_distance=True)
 
-    for result in (strengths, path, unweighted):
+    for result in no_effect:
         assert "allow_distance" not in result.parameters
-        assert not any("allow_distance" in warning for warning in result.warnings)
+        assert any("did not need allow_distance" in w for w in result.warnings)
+    assert not any("did not need" in warning for warning in used.warnings)
+    assert "allow_distance" not in nb.score(distances, "edge_betweenness").warnings
 
 
 def test_allow_distance_must_be_boolean() -> None:
@@ -384,3 +383,44 @@ def test_refusal_suggests_only_fixes_the_method_accepts() -> None:
         nb.score(network, "edge_weight")
     assert "weight=None" in str(optional.value)
     nb.score(network, "edge_weight", weight=None)
+
+
+def test_tie_strength_warning_only_when_the_meaning_was_not_chosen(tmp_path) -> None:
+    def warned(network: object) -> bool:
+        result = nb.score(network, "link_salience")
+        return any("tie strength" in warning for warning in result.warnings)
+
+    csv_path = tmp_path / "edges.csv"
+    pd.DataFrame([{"source": "a", "target": "b", "weight": 2}]).to_csv(
+        csv_path, index=False
+    )
+    chosen = nb.from_graph(_strength_graph(), weight_meaning="strength")
+
+    assert warned(_strength_graph())
+    assert warned(nb.from_edgelist(csv_path))
+    assert not warned(chosen)
+    assert not warned(nb.from_edgelist(csv_path, weight_meaning="strength"))
+    # The choice travels with exported graphs and GraphML files.
+    assert not warned(chosen.to_original_graph())
+    graphml_path = tmp_path / "chosen.graphml"
+    nx.write_graphml(chosen.to_original_graph(), graphml_path)
+    assert not warned(nb.from_graphml(graphml_path))
+
+
+def test_reciprocal_merge_choice_works_for_distances() -> None:
+    graph = nx.DiGraph()
+    graph.add_edge("a", "b", weight=0.5)
+    graph.add_edge("b", "a", weight=0.125)
+    network = nb.from_graph(graph, weight_meaning="distance")
+
+    merged = {
+        rule: nb.to_undirected(network, reciprocal_merge=rule)
+        for rule in ("sum", "mean", "max", "min")
+    }
+
+    assert {
+        rule: projected.to_original_graph()["a"]["b"]["weight"]
+        for rule, projected in merged.items()
+    } == {"sum": 0.625, "mean": 0.3125, "max": 0.5, "min": 0.125}
+    assert all(p.weight_meaning == "distance" for p in merged.values())
+    assert nb.to_undirected(network).to_original_graph()["a"]["b"]["weight"] == 0.625

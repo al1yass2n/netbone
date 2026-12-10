@@ -68,7 +68,8 @@ Pass `weight=None` to ignore weights, or `weight="duration"` to use another
 attribute. The resolved value is recorded in `result.parameters["weight"]`, so
 saved results show what was used. When auto picks weights for a shortest-path
 method on a strength network, a warning reminds you that larger weights are
-read as stronger, closer ties. If larger weights mean longer or costlier links,
+read as stronger, closer ties. The warning is left out when you chose
+`weight_meaning="strength"` when loading the network. If larger weights mean longer or costlier links,
 load the network with `weight_meaning="distance"`; see
 [what the weights mean](../python/inputs.md#say-what-the-weights-mean).
 Methods that read weights only as strengths refuse a distance network unless

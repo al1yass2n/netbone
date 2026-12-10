@@ -35,7 +35,8 @@
   weights as strengths only.
 - Methods that read weights only as strengths, such as the
   [Disparity Filter](methods/disparity.md), refuse weights marked as
-  distances. Pass `allow_distance=True` to run them anyway. In the web app
+  distances. Pass `allow_distance=True` to run them anyway. Passed where it
+  changes nothing, it adds a warning that says so. In the web app
   these methods are unavailable when the weights are distances, and temporal
   input is always read as strengths.
 

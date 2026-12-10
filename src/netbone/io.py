@@ -209,7 +209,7 @@ def from_edgelist(
     delimiter: str = ",",
     context: str | None = None,
     directed: bool = False,
-    weight_meaning: WeightMeaning = "strength",
+    weight_meaning: WeightMeaning | None = None,
 ) -> Network:
     """Load a CSV or delimiter-separated edge list into a `Network`.
 
@@ -238,7 +238,11 @@ def from_edgelist(
             `weight_meaning` is unknown.
     """
 
-    meaning_metadata = weight_meaning_metadata(weight_meaning, function="from_edgelist")
+    meaning_metadata: dict[str, object] = (
+        {"weight_meaning": "strength"}
+        if weight_meaning is None
+        else weight_meaning_metadata(weight_meaning, function="from_edgelist")
+    )
     edge_path = Path(path)
     try:
         table = _read_table(

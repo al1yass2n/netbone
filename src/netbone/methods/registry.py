@@ -220,6 +220,13 @@ def run_method(
         result = replace(
             result, parameters={**result.parameters, "allow_distance": True}
         )
+    elif allow_distance:
+        warnings = (
+            *warnings,
+            f"{definition.metadata.get('display_name', definition.name)} did not "
+            "need allow_distance=True: it applies only to methods that read "
+            "weights as strengths, on weights marked as distances.",
+        )
     if warnings:
         result = replace(result, warnings=(*warnings, *result.warnings))
     return result
@@ -323,6 +330,7 @@ def _resolve_weight_parameter(
     if (
         weight is not None
         and network.meaning_of(weight) == "strength"
+        and not network.weight_meaning_explicit
         and _uses_shortest_paths(definition.name, resolved)
     ):
         warnings = (
