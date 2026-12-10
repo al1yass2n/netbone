@@ -17,6 +17,7 @@ const methodGoals = {
   marginal_likelihood: ["Keep ties with more activity than expected from their endpoints’ totals", "Edges carrying more activity than expected given the total activity at their endpoints."],
   noise_corrected: ["Keep unexpectedly strong ties after accounting for uncertainty", "Edges whose excess interaction counts stand out relative to their estimated uncertainty."],
   maximum_spanning_forest: ["Preserve connectivity without redundant cycles", "The strongest available links that form a cycle-free skeleton of each original connected component, with the recommended filter."],
+  metric_distance_backbone: ["Keep every edge that is its own shortest path", "Edges that no detour through other edges beats, so every shortest-path distance in the network is preserved."],
   modularity_backbone: ["Keep nodes that shape the network’s communities", "Nodes whose removal changes modularity the most, whether they hold communities together or link them to each other."],
   multiple_linkage: ["Keep several of each node’s strongest ties", "Edges included in the locally strongest set of at least one endpoint, as determined by the method’s settings."],
   node_betweenness: ["Keep nodes that lie on many shortest routes between other nodes", "Nodes that lie on a large share of shortest routes between other node pairs."],
@@ -24,6 +25,7 @@ const methodGoals = {
   node_strength: ["Keep nodes with the greatest total weight across their ties", "Nodes with high total weight across their direct connections in the original network."],
   planar_maximally_filtered_graph: ["Keep strong ties in a network that can be drawn without crossings", "High-weight edges accepted while the retained graph can still be drawn without crossings, with the recommended filter."],
   primary_linkage: ["Keep each node’s strongest tie", "Edges chosen as the strongest tie by at least one endpoint. Each node chooses one edge, with ties broken in a stable order."],
+  ultrametric_distance_backbone: ["Keep edges that no path of shorter links can replace", "Edges whose endpoints are not joined by any path whose longest link is shorter, so tied alternatives are all kept."],
 } as const;
 
 export function methodGoalDetails(method: MethodSpec) {
@@ -47,10 +49,12 @@ const methodCatalog: Record<string, [family: (typeof METHOD_FAMILIES)[number], s
   doubly_stochastic: ["Structural selections", "Slater 2009"],
   h_backbone: ["Structural selections", "Zhang et al. 2018"],
   maximum_spanning_forest: ["Structural selections", "Kruskal 1956"],
+  metric_distance_backbone: ["Structural selections", "Simas et al. 2021"],
   modularity_backbone: ["Node measures", "Rajeh et al. 2022"],
   multiple_linkage: ["Structural selections", "Van Nuffel 2007"],
   planar_maximally_filtered_graph: ["Structural selections", "Tumminello et al. 2005"],
   primary_linkage: ["Structural selections", "Nystuen & Dacey 1961"],
+  ultrametric_distance_backbone: ["Structural selections", "Simas et al. 2021"],
   edge_betweenness: ["Paths and neighborhoods", "Girvan & Newman 2002"],
   gspar: ["Paths and neighborhoods", "Satuluri et al. 2011"],
   link_prediction: ["Paths and neighborhoods", "Yassin et al. 2025"],

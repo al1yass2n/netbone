@@ -43,6 +43,10 @@ from netbone.methods.maximum_spanning_forest import (
     MAXIMUM_SPANNING_FOREST_METADATA,
     compute_maximum_spanning_forest,
 )
+from netbone.methods.metric_distance_backbone import (
+    METRIC_DISTANCE_BACKBONE_METADATA,
+    compute_metric_distance_backbone,
+)
 from netbone.methods.modularity_backbone import (
     MODULARITY_BACKBONE_METADATA,
     compute_modularity_backbone,
@@ -72,6 +76,10 @@ from netbone.methods.primary_linkage import (
     PRIMARY_LINKAGE_METADATA,
     compute_primary_linkage,
 )
+from netbone.methods.ultrametric_distance_backbone import (
+    ULTRAMETRIC_DISTANCE_BACKBONE_METADATA,
+    compute_ultrametric_distance_backbone,
+)
 from netbone.network import AUTO_WEIGHT, CANONICAL_WEIGHT, Network
 from netbone.results import MethodResult
 
@@ -100,7 +108,9 @@ _DISTANCE_METHODS = frozenset(
         "link_prediction",
         "link_prediction_iforest",
         "link_salience",
+        "metric_distance_backbone",
         "node_betweenness",
+        "ultrametric_distance_backbone",
     }
 )
 _EDGE_REFERENCE = re.compile(r"\b(edge|Edge|arc|Arc) \((\d+), (\d+)\)")
@@ -405,6 +415,50 @@ def _compute_glanb(
     if not isinstance(c, float | int) or isinstance(c, bool):
         raise ConfigurationError("glanb parameter 'c' must be numeric.")
     return compute_glanb(network, weight=weight, c=float(c))
+
+
+def _distance_backbone_parameters(
+    method_name: str,
+    parameters: Mapping[str, object],
+) -> tuple[str, str]:
+    _reject_unknown_parameters(
+        method_name,
+        parameters,
+        {"distance_transform", "weight"},
+    )
+    weight = parameters.get("weight")
+    distance_transform = parameters.get("distance_transform", "inverse")
+    if not isinstance(weight, str):
+        raise ConfigurationError(f"{method_name} parameter 'weight' must be a string.")
+    if not isinstance(distance_transform, str):
+        raise ConfigurationError(
+            f"{method_name} parameter 'distance_transform' must be a string."
+        )
+    return weight, distance_transform
+
+
+def _compute_metric_distance_backbone(
+    network: Network,
+    parameters: Mapping[str, object],
+) -> MethodResult:
+    weight, distance_transform = _distance_backbone_parameters(
+        "metric_distance_backbone", parameters
+    )
+    return compute_metric_distance_backbone(
+        network, weight=weight, distance_transform=distance_transform
+    )
+
+
+def _compute_ultrametric_distance_backbone(
+    network: Network,
+    parameters: Mapping[str, object],
+) -> MethodResult:
+    weight, distance_transform = _distance_backbone_parameters(
+        "ultrametric_distance_backbone", parameters
+    )
+    return compute_ultrametric_distance_backbone(
+        network, weight=weight, distance_transform=distance_transform
+    )
 
 
 def _compute_gspar(
@@ -930,6 +984,16 @@ _METHODS: dict[str, MethodDefinition] = {
         name="noise_corrected",
         metadata=NOISE_CORRECTED_METADATA,
         compute=_compute_noise_corrected,
+    ),
+    "metric_distance_backbone": MethodDefinition(
+        name="metric_distance_backbone",
+        metadata=METRIC_DISTANCE_BACKBONE_METADATA,
+        compute=_compute_metric_distance_backbone,
+    ),
+    "ultrametric_distance_backbone": MethodDefinition(
+        name="ultrametric_distance_backbone",
+        metadata=ULTRAMETRIC_DISTANCE_BACKBONE_METADATA,
+        compute=_compute_ultrametric_distance_backbone,
     ),
     "modularity_backbone": MethodDefinition(
         name="modularity_backbone",

@@ -81,8 +81,12 @@ METHOD_DESCRIPTIONS: dict[str, str] = {
     "marginal_likelihood": "Marginal-likelihood statistical backbone.",
     "noise_corrected": "Find edges that carry more interactions than expected.",
     "maximum_spanning_forest": "Keeps a maximum spanning forest per component.",
+    "metric_distance_backbone": "Keeps edges that are their own shortest path.",
     "modularity_backbone": "Scores nodes by how much they change modularity.",
     "multiple_linkage": "Selects globally strongest linkage levels by COD.",
+    "ultrametric_distance_backbone": (
+        "Keeps edges no path of shorter links can replace."
+    ),
     "node_betweenness": "Scores nodes by shortest-path betweenness.",
     "node_degree": "Scores nodes by incident edge count.",
     "node_strength": "Scores nodes by incident edge weight.",
@@ -168,6 +172,18 @@ METHOD_SCORE_MEANING_TEMPLATES: dict[str, str] = {
         "available links and without redundant cycles; values of 0 identify those "
         "outside that skeleton. This is a binary indicator, not a ranking."
     ),
+    "metric_distance_backbone": (
+        "Values of 1 identify {edges} that are themselves a shortest path between "
+        "their {nodes}; values of 0 mean a detour through other {edges} is "
+        "shorter. This is a binary selection indicator; the distortion column "
+        "ranks how much shorter the detour is."
+    ),
+    "ultrametric_distance_backbone": (
+        "Values of 1 identify {edges} that no path of shorter links can replace; "
+        "values of 0 mean the {nodes} are already joined by a path whose longest "
+        "link is shorter. This is a binary selection indicator; the distortion "
+        "column ranks how much shorter that path is."
+    ),
     "modularity_backbone": (
         "With absolute scores, higher values mean removing the {nodes} changes the "
         "communities more, whether they sit inside a community or between "
@@ -221,6 +237,8 @@ METHOD_APPROACHES: dict[str, tuple[str, ...]] = {
     "marginal_likelihood": ("statistical",),
     "noise_corrected": ("statistical",),
     "maximum_spanning_forest": ("structural",),
+    "metric_distance_backbone": ("structural", "shortest_paths"),
+    "ultrametric_distance_backbone": ("structural", "shortest_paths"),
     "modularity_backbone": ("structural",),
     "multiple_linkage": ("structural",),
     "node_betweenness": ("structural", "shortest_paths"),
@@ -241,6 +259,8 @@ METHOD_APPROACH_OPTIONS = (
 
 STRUCTURAL_DEFAULT_METHODS = {
     "doubly_stochastic",
+    "metric_distance_backbone",
+    "ultrametric_distance_backbone",
     "maximum_spanning_forest",
     "primary_linkage",
     "multiple_linkage",
@@ -251,9 +271,11 @@ STRUCTURAL_DEFAULT_METHODS = {
 BINARY_SELECTION_METHODS = {
     "h_backbone",
     "maximum_spanning_forest",
+    "metric_distance_backbone",
     "multiple_linkage",
     "planar_maximally_filtered_graph",
     "primary_linkage",
+    "ultrametric_distance_backbone",
 }
 
 WEIGHT_PARAMETER_METHODS = {
@@ -271,12 +293,14 @@ WEIGHT_PARAMETER_METHODS = {
     "marginal_likelihood",
     "noise_corrected",
     "maximum_spanning_forest",
+    "metric_distance_backbone",
     "modularity_backbone",
     "multiple_linkage",
     "node_betweenness",
     "node_strength",
     "planar_maximally_filtered_graph",
     "primary_linkage",
+    "ultrametric_distance_backbone",
 }
 
 DISTANCE_TRANSFORM_METHODS = {
@@ -285,7 +309,9 @@ DISTANCE_TRANSFORM_METHODS = {
     "link_prediction",
     "link_prediction_iforest",
     "link_salience",
+    "metric_distance_backbone",
     "node_betweenness",
+    "ultrametric_distance_backbone",
 }
 
 P_VALUE_AGGREGATION_METHODS = {"disparity", "lans"}

@@ -861,6 +861,32 @@ def test_webapp_guided_run_modularity_backbone_passes_the_seed() -> None:
     assert result["summary"]["selected_node_count"] > 0
 
 
+@pytest.mark.parametrize(
+    "method", ["metric_distance_backbone", "ultrametric_distance_backbone"]
+)
+def test_webapp_guided_run_distance_backbones(method: str) -> None:
+    cards = {card["name"]: card for card in _method_cards(ui_schema_payload())}
+    assert cards[method]["supports_directed"] is True
+    controls = _controls_by_name(ui_schema_payload()["controls"]["methods"][method])
+    assert _option_values(controls["distance_transform"]) == {"identity", "inverse"}
+
+    for directed in (False, True):
+        result = run_pipeline_from_payload(
+            _guided_payload(
+                method=method,
+                filter_name="default",
+                controls={"distance_transform": "identity"},
+                directed=directed,
+            )
+        )
+
+        assert result["status"] == "ok"
+        assert f"{method}_distortion" in result["statistics"][0]
+        assert result["pipeline"]["method"]["parameters"]["distance_transform"] == (
+            "identity"
+        )
+
+
 def test_webapp_guided_run_ecm_defaults_to_significance() -> None:
     cards = {card["name"]: card for card in _method_cards(ui_schema_payload())}
     assert cards["ecm"]["requires_integer_weights"] is True

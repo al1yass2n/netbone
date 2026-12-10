@@ -14,6 +14,16 @@
   strength. It needs whole-number weights and reports p-values.
 - Both methods were in 0.2.3 and are now rewritten for the pipeline API. Both
   are in the web app, with method pages in the docs.
+- [Metric Distance Backbone](methods/metric_distance_backbone.md)
+  (`metric_distance_backbone`) and
+  [Ultrametric Distance Backbone](methods/ultrametric_distance_backbone.md)
+  (`ultrametric_distance_backbone`) keep every edge that no other path beats.
+  A path's length is the sum of its edge distances (metric) or its largest
+  edge distance (ultrametric). Both were in 0.2.3 and are rewritten without
+  the copy of distanceclosure that 0.2.3 shipped. They now support directed
+  graphs and report each edge's distortion, which can be filtered with a
+  threshold to keep more than the backbone. Ties are kept, including metric
+  ties hidden by floating-point rounding.
 
 ### Changed
 
