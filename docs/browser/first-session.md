@@ -15,7 +15,7 @@ try extraction and export without preparing a file.
    **Edge Weight**. If **Compute scores** is available, select it to
    finish scoring.
 
-    [![The Choose a scoring method dialog listing Disparity, Doubly Stochastic, Edge Betweenness, and Edge Weight](../assets/screens/app-choose-method.png){ .docs-shot loading=lazy }](../assets/screens/app-choose-method.png){ .docs-shot-link title="Open the full-size screenshot" }
+    [![The Choose a scoring method dialog listing the statistical methods Disparity, ECM, GLANB, and LANS](../assets/screens/app-choose-method.png){ .docs-shot loading=lazy }](../assets/screens/app-choose-method.png){ .docs-shot-link title="Open the full-size screenshot" }
 
 4. Under **Filter**, the filter recommended for the method is already
    selected. Switch to **Keep a fraction** and set **Retained fraction** to

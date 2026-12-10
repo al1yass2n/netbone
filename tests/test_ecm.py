@@ -41,6 +41,30 @@ def test_fitted_model_keeps_degrees_and_strengths() -> None:
     ]
 
 
+def test_triangle_pvalues_match_hand_calculation() -> None:
+    graph = nx.Graph()
+    graph.add_edge("a", "b", weight=1)
+    graph.add_edge("b", "c", weight=2)
+    graph.add_edge("a", "c", weight=3)
+
+    statistics = nb.score(graph, method="ecm").statistics
+    pvalues = {
+        (source, target): pvalue
+        for source, target, pvalue in zip(
+            statistics["source"],
+            statistics["target"],
+            statistics["ecm_pvalue"],
+            strict=True,
+        )
+    }
+
+    # Every pair is surely linked, so each p-value is (y_i y_j)^(w - 1), with
+    # y_i y_j = 1 - 1 / w fixed by each pair's mean weight.
+    assert pvalues == pytest.approx(
+        {("a", "b"): 1.0, ("b", "c"): 1 / 2, ("a", "c"): 4 / 9}
+    )
+
+
 def test_star_pvalues_match_closed_form() -> None:
     graph = nx.star_graph(5)
     nx.set_edge_attributes(graph, 2, "weight")
