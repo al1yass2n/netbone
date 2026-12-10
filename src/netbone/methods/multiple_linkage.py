@@ -7,6 +7,7 @@ from typing import Any
 
 import pandas as pd
 
+from netbone._tolerance import exceeds, is_tie
 from netbone.methods._references import reference_metadata
 from netbone.methods._utils import edge_weights
 from netbone.network import EDGE_ID_ATTR, Network
@@ -36,10 +37,6 @@ MULTIPLE_LINKAGE_METADATA: dict[str, object] = {
     "tie_policy": "stable_edge_id",
     **reference_metadata("multiple_linkage"),
 }
-
-
-_COD_TOLERANCE = 1e-9
-_VARIANCE_TOLERANCE = 1e-9
 
 
 def compute_multiple_linkage(
@@ -144,7 +141,7 @@ def _cutoff_index(sorted_weights: list[float]) -> int:
         )
         # Treat values within floating-point noise as ties and keep the
         # smallest cutoff, so rescaling weights cannot change the selection.
-        if cod > best_cod + _COD_TOLERANCE:
+        if exceeds(cod, best_cod, scale=1.0):
             best_cod = cod
             best_index = index
     return best_index
@@ -162,8 +159,10 @@ def _coefficient_of_determination(left: list[float], right: list[float]) -> floa
     right_offsets = [value - right_mean for value in right]
     left_variance = sum(value * value for value in left_offsets)
     right_variance = sum(value * value for value in right_offsets)
-    left_constant = left_variance <= _VARIANCE_TOLERANCE
-    right_constant = right_variance <= _VARIANCE_TOLERANCE
+    # Both distributions are percentages summing to 100, so a fixed scale of
+    # one keeps this test independent of the original weights.
+    left_constant = is_tie(left_variance, 0.0, scale=1.0)
+    right_constant = is_tie(right_variance, 0.0, scale=1.0)
     if left_constant and right_constant:
         return 1.0
     if left_constant or right_constant:

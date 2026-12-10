@@ -7,16 +7,15 @@ from collections.abc import Mapping
 from numbers import Real
 from typing import Any
 
-import networkx as nx
 import pandas as pd
 
 from netbone.exceptions import ConfigurationError, ValidationError
 from netbone.methods._references import reference_metadata
+from netbone.methods._utils import node_betweenness_by_node_id
 from netbone.network import EDGE_ID_ATTR, Network
 from netbone.results import MethodResult
 
 DISTANCE_TRANSFORMS = frozenset({"identity", "inverse"})
-DISTANCE_ATTR = "_netbone_node_betweenness_distance"
 
 NODE_BETWEENNESS_METADATA: dict[str, object] = {
     "name": "node_betweenness",
@@ -82,7 +81,7 @@ def compute_node_betweenness(
         weight=weight,
         distance_transform=distance_transform,
     )
-    centrality = _centrality_by_node_id(
+    centrality = node_betweenness_by_node_id(
         network,
         distances=distances,
         weighted=weight is not None,
@@ -200,25 +199,3 @@ def _distance(
             "distance for node_betweenness with distance_transform='identity'."
         )
     return edge_weight
-
-
-def _centrality_by_node_id(
-    network: Network,
-    *,
-    distances: Mapping[int, float],
-    weighted: bool,
-    normalized: bool,
-    endpoints: bool,
-) -> dict[int, float]:
-    graph = nx.Graph()
-    graph.add_nodes_from(network.graph.nodes)
-    for edge_id, (source_id, target_id) in network.edge_id_to_endpoints.items():
-        graph.add_edge(source_id, target_id, **{DISTANCE_ATTR: distances[edge_id]})
-
-    centrality = nx.betweenness_centrality(
-        graph,
-        normalized=normalized,
-        weight=DISTANCE_ATTR if weighted else None,
-        endpoints=endpoints,
-    )
-    return {node_id: float(value) for node_id, value in centrality.items()}

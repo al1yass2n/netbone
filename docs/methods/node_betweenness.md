@@ -25,7 +25,9 @@ $$
 With `normalized=True` the sum is divided by the number of pairs that exclude
 \(v\). Set `endpoints=True` to also count paths that start or end at \(v\). The
 backbone keeps the links among the selected nodes, so paths through omitted
-nodes can disappear.
+nodes can disappear. Every tied shortest path counts. Paths tie when their
+lengths differ by less than one part in a billion, so rounding in the last
+digit never drops a tied path.
 
 ## Parameters
 
@@ -63,8 +65,7 @@ print(backbone.summary())
 
 ## References
 
-Freeman defined the measure. Netbone computes it with Brandes's algorithm
-through NetworkX.
+Freeman defined the measure. Netbone computes it with Brandes's algorithm.
 
 <div class="method-references" markdown="1">
 

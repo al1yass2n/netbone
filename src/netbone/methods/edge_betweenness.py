@@ -7,16 +7,15 @@ from collections.abc import Mapping
 from numbers import Real
 from typing import Any
 
-import networkx as nx
 import pandas as pd
 
 from netbone.exceptions import ConfigurationError, ValidationError
 from netbone.methods._references import reference_metadata
+from netbone.methods._utils import edge_betweenness_by_edge_id
 from netbone.network import EDGE_ID_ATTR, Network
 from netbone.results import MethodResult
 
 DISTANCE_TRANSFORMS = frozenset({"identity", "inverse"})
-DISTANCE_ATTR = "_netbone_edge_betweenness_distance"
 
 EDGE_BETWEENNESS_METADATA: dict[str, object] = {
     "name": "edge_betweenness",
@@ -85,7 +84,7 @@ def compute_edge_betweenness(
         weight=weight,
         distance_transform=distance_transform,
     )
-    centrality = _centrality_by_edge_id(
+    centrality = edge_betweenness_by_edge_id(
         network,
         distances=distances,
         weighted=weight is not None,
@@ -219,31 +218,3 @@ def _distance(
             "distance for edge_betweenness with distance_transform='identity'."
         )
     return edge_weight
-
-
-def _centrality_by_edge_id(
-    network: Network,
-    *,
-    distances: Mapping[int, float],
-    weighted: bool,
-    normalized: bool,
-) -> dict[int, float]:
-    graph = nx.Graph()
-    graph.add_nodes_from(network.graph.nodes)
-    for edge_id, (source_id, target_id) in network.edge_id_to_endpoints.items():
-        graph.add_edge(source_id, target_id, **{DISTANCE_ATTR: distances[edge_id]})
-
-    centrality = nx.edge_betweenness_centrality(
-        graph,
-        normalized=normalized,
-        weight=DISTANCE_ATTR if weighted else None,
-    )
-    by_edge_id: dict[int, float] = {}
-    for edge_id, endpoints in network.edge_id_to_endpoints.items():
-        source_id, target_id = endpoints
-        edge_key = (source_id, target_id)
-        reverse_key = (target_id, source_id)
-        by_edge_id[edge_id] = float(
-            centrality[edge_key] if edge_key in centrality else centrality[reverse_key]
-        )
-    return by_edge_id
