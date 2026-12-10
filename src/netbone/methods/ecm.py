@@ -1,6 +1,7 @@
 # Implements the Enhanced Configuration Model filter of Gemmetto, Cardillo, and
 # Garlaschelli (2017). The null model is the enhanced configuration model of
-# Mastrandrea, Squartini, Fagiolo, and Garlaschelli (2014).
+# Mastrandrea, Squartini, Fagiolo, and Garlaschelli (2014). Earlier Netbone
+# versions used deklanw's maxent_graph (https://github.com/deklanw/maxent_graph).
 """Enhanced Configuration Model statistical backbone scoring method."""
 
 from __future__ import annotations
