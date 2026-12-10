@@ -9,3 +9,4 @@ input labels.
 ::: netbone.from_edgelist
 ::: netbone.from_graphml
 ::: netbone.to_undirected
+::: netbone.to_distance

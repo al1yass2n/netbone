@@ -62,7 +62,6 @@ def compute_distance_backbone(
     method_name: str,
     metadata: Mapping[str, object],
     weight: str,
-    distance_transform: str,
     algorithm: Algorithm = "auto",
 ) -> MethodResult:
     """Score every edge against the metric or ultrametric distance backbone.
@@ -73,8 +72,8 @@ def compute_distance_backbone(
             takes the largest edge distance on a path.
         method_name: Registered method name, also the column prefix.
         metadata: Method metadata attached to the result.
-        weight: Edge attribute to read.
-        distance_transform: ``"inverse"`` or ``"identity"``.
+        weight: Edge attribute to read. Its values become distances
+            according to the network's `weight_meaning`.
         algorithm: Internal switch for tests. ``"auto"`` uses union-find for
             undirected ultrametric backbones and STLP otherwise.
     """
@@ -82,7 +81,6 @@ def compute_distance_backbone(
     weights, distances = edge_weights_and_distances(
         network,
         weight=weight,
-        distance_transform=distance_transform,
         method_name=method_name,
     )
     if algorithm == "auto":
@@ -145,7 +143,7 @@ def compute_distance_backbone(
         primary_statistic=f"{method_name}_selected",
         output_type="score",
         preferred_direction="higher",
-        parameters={"weight": weight, "distance_transform": distance_transform},
+        parameters={"weight": weight},
         metadata=metadata,
         warnings=(),
     )

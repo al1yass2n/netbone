@@ -32,7 +32,7 @@ explicitly and record it when you compare results.
 | Parameter | Default | Meaning |
 | --- | --- | --- |
 | `c` | required | Non-negative exponent on the degree term. |
-| `weight` | `"auto"` | Edge attribute to read. `"auto"` uses `weight` when every edge has it and runs unweighted otherwise; `None` always runs unweighted. See [how weights are chosen](../reference/methods.md#how-weights-are-chosen). Weights are read as strengths and inverted for path lengths. |
+| `weight` | `"auto"` | Edge attribute to read. `"auto"` uses `weight` when every edge has it and runs unweighted otherwise; `None` always runs unweighted. See [how weights are chosen](../reference/methods.md#how-weights-are-chosen). Path lengths follow the network's [weight meaning](../python/inputs.md#say-what-the-weights-mean): `1 / weight` for strengths, the weight itself for distances. |
 
 ## Output columns
 

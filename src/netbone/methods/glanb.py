@@ -11,7 +11,11 @@ import pandas as pd
 from netbone._tolerance import is_tie
 from netbone.exceptions import ConfigurationError, ValidationError
 from netbone.methods._references import reference_metadata
-from netbone.methods._utils import edge_weights
+from netbone.methods._utils import (
+    WEIGHT_MEANING_AWARE,
+    edge_distance,
+    edge_weights,
+)
 from netbone.network import EDGE_ID_ATTR, Network
 from netbone.results import MethodResult
 
@@ -33,6 +37,7 @@ GLANB_METADATA: dict[str, object] = {
     "supports_self_loops": False,
     "default_filter": "significance",
     "default_weight": "auto",
+    "weight_meanings": WEIGHT_MEANING_AWARE,
     "requires_parameter": ("c",),
     **reference_metadata("glanb"),
 }
@@ -44,7 +49,11 @@ def compute_glanb(
     weight: str | None = None,
     c: float,
 ) -> MethodResult:
-    """Compute GLANB edge significance values."""
+    """Compute GLANB edge significance values.
+
+    Shortest-path lengths follow the network's `weight_meaning`:
+    ``1 / weight`` for strengths and the weight itself for distances.
+    """
 
     c_value = _validate_c(c)
     weights = edge_weights(
@@ -54,7 +63,17 @@ def compute_glanb(
         require_positive=True,
     )
     distances = {
-        edge_id: 1.0 / value if weight is not None else 1.0
+        edge_id: (
+            edge_distance(
+                value,
+                source_id=network.edge_id_to_endpoints[edge_id][0],
+                target_id=network.edge_id_to_endpoints[edge_id][1],
+                weight_meaning=network.weight_meaning,
+                method_name="glanb",
+            )
+            if weight is not None
+            else 1.0
+        )
         for edge_id, value in weights.items()
     }
     involvement = _endpoint_involvement(network, distances)

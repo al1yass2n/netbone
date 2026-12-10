@@ -32,7 +32,6 @@ def test_node_betweenness_computes_unweighted_scores() -> None:
     assert result.preferred_direction == "higher"
     assert result.parameters == {
         "weight": None,
-        "distance_transform": "inverse",
         "normalized": True,
         "endpoints": False,
     }
@@ -64,7 +63,7 @@ def test_node_betweenness_filter_extracts_node_induced_subgraph() -> None:
     assert sorted(result.graph.edges()) == [("b", "c")]
 
 
-def test_node_betweenness_inverse_transform_treats_weights_as_strengths() -> None:
+def test_node_betweenness_strength_network_uses_inverse_weights() -> None:
     graph = nx.Graph()
     graph.add_edge("a", "b", weight=10.0)
     graph.add_edge("b", "c", weight=10.0)
@@ -81,17 +80,16 @@ def test_node_betweenness_inverse_transform_treats_weights_as_strengths() -> Non
     )
 
 
-def test_node_betweenness_identity_transform_uses_weights_as_distances() -> None:
+def test_node_betweenness_distance_network_uses_weights_as_distances() -> None:
     graph = nx.Graph()
     graph.add_edge("a", "b", weight=1.0)
     graph.add_edge("b", "c", weight=1.0)
     graph.add_edge("a", "c", weight=3.0)
 
     result = nb.score(
-        graph,
+        nb.from_graph(graph, weight_meaning="distance"),
         method="node_betweenness",
         weight="weight",
-        distance_transform="identity",
     )
 
     assert _betweenness_by_node(result) == pytest.approx(
@@ -130,10 +128,9 @@ def test_node_betweenness_rejects_missing_and_non_positive_weights() -> None:
 
     with pytest.raises(nb.ValidationError, match="positive distance"):
         nb.score(
-            graph,
+            nb.from_graph(graph, weight_meaning="distance"),
             method="node_betweenness",
             weight="weight",
-            distance_transform="identity",
         )
 
 
@@ -141,8 +138,8 @@ def test_node_betweenness_rejects_bad_parameters() -> None:
     graph = nx.Graph()
     graph.add_edge("a", "b")
 
-    with pytest.raises(nb.ConfigurationError, match="distance_transform"):
-        nb.score(graph, method="node_betweenness", distance_transform="unknown")
+    with pytest.raises(nb.ConfigurationError, match="removed in netbone 0.4.0"):
+        nb.score(graph, method="node_betweenness", distance_transform="identity")
 
     with pytest.raises(nb.ConfigurationError, match="normalized"):
         nb.score(graph, method="node_betweenness", normalized="yes")

@@ -25,8 +25,9 @@ run of spaces or tabs separates two values.
 Repeated static rows for the same edge are duplicates. Use a temporal event
 list if each row is a distinct time-stamped event. If a file carries weights,
 choose the appropriate numeric column and indicate whether larger values
-represent **Strength** or **Distance**. This choice guides path-based method
-settings. It does not change the imported values.
+represent **Strength** or **Distance**. Every method reads the weights this
+way, and methods that only work with strengths are unavailable for distances.
+It does not change the imported values.
 
 ## Analyze directed inputs
 

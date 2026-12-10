@@ -445,15 +445,12 @@ def test_webapp_ui_schema_method_choices_match_registered_implementations() -> N
         option["illustration"]["kind"] == "endpoint"
         for option in link_prediction["similarity"]["options"]
     )
-    distance_options = {
-        option["value"]: option
-        for option in link_prediction["distance_transform"]["options"]
-    }
-    assert distance_options["inverse"]["illustration"]["result"] == ("distance = 0.20")
-    assert distance_options["identity"]["illustration"]["result"] == "distance = 5"
+    assert all(
+        "distance_transform" not in _controls_by_name(method_controls)
+        for method_controls in controls.values()
+    )
     assert doubly_stochastic["epsilon"]["default"] == 1e-4
     assert link_prediction["epsilon"]["default"] == 1.0
-    assert "distance_transform" not in _controls_by_name(controls["glanb"])
 
 
 def test_webapp_react_entrypoint_is_built_into_package_assets() -> None:
@@ -867,23 +864,68 @@ def test_webapp_guided_run_modularity_backbone_passes_the_seed() -> None:
 def test_webapp_guided_run_distance_backbones(method: str) -> None:
     cards = {card["name"]: card for card in _method_cards(ui_schema_payload())}
     assert cards[method]["supports_directed"] is True
-    controls = _controls_by_name(ui_schema_payload()["controls"]["methods"][method])
-    assert _option_values(controls["distance_transform"]) == {"identity", "inverse"}
+    assert "distance" in cards[method]["weight_meanings"]
 
     for directed in (False, True):
         result = run_pipeline_from_payload(
-            _guided_payload(
-                method=method,
-                filter_name="default",
-                controls={"distance_transform": "identity"},
-                directed=directed,
-            )
+            {
+                **_guided_payload(
+                    method=method,
+                    filter_name="default",
+                    controls={},
+                    directed=directed,
+                ),
+                "weight_meaning": "distance",
+            }
         )
 
         assert result["status"] == "ok"
         assert f"{method}_distortion" in result["statistics"][0]
-        assert result["pipeline"]["method"]["parameters"]["distance_transform"] == (
-            "identity"
+        assert "distance_transform" not in result["pipeline"]["method"]["parameters"]
+        for row in result["statistics"]:
+            assert row[f"{method}_distance"] == row[f"{method}_weight"]
+
+
+def test_webapp_weight_meaning_defaults_to_strength() -> None:
+    result = run_pipeline_from_payload(
+        _guided_payload(
+            method="metric_distance_backbone", filter_name="default", controls={}
+        )
+    )
+
+    assert result["status"] == "ok"
+    for row in result["statistics"]:
+        assert row["metric_distance_backbone_distance"] == pytest.approx(
+            1.0 / row["metric_distance_backbone_weight"]
+        )
+
+
+def test_webapp_strength_methods_refuse_distance_weights() -> None:
+    cards = {card["name"]: card for card in _method_cards(ui_schema_payload())}
+    assert cards["disparity"]["reads_weights"] is True
+    assert cards["disparity"]["weight_meanings"] == []
+    assert cards["gspar"]["reads_weights"] is False
+
+    with pytest.raises(ValidationError, match="reads edge weights as strengths"):
+        run_pipeline_from_payload(
+            {
+                **_guided_payload(
+                    method="disparity", filter_name="significance", controls={}
+                ),
+                "weight_meaning": "distance",
+            }
+        )
+
+
+def test_webapp_rejects_unknown_weight_meaning() -> None:
+    with pytest.raises(ValidationError, match="weight_meaning"):
+        run_pipeline_from_payload(
+            {
+                **_guided_payload(
+                    method="edge_weight", filter_name="fraction", controls={}
+                ),
+                "weight_meaning": "cost",
+            }
         )
 
 

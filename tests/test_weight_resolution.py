@@ -100,12 +100,15 @@ def test_weight_none_still_forces_unweighted_scoring() -> None:
 
 def test_auto_weight_warns_how_shortest_path_methods_read_weights() -> None:
     result = nb.score(_weighted_graph(), "link_salience")
-    explicit = nb.score(
-        _weighted_graph(), "link_salience", distance_transform="inverse"
+    explicit = nb.score(_weighted_graph(), "link_salience", weight="weight")
+    distances = nb.score(
+        nb.from_graph(_weighted_graph(), weight_meaning="distance"), "link_salience"
     )
 
     assert any("tie strength" in warning for warning in result.warnings)
+    assert any("weight_meaning='distance'" in warning for warning in result.warnings)
     assert not any("tie strength" in warning for warning in explicit.warnings)
+    assert not any("tie strength" in warning for warning in distances.warnings)
 
 
 def test_ignored_weight_methods_accept_weighted_graphs() -> None:

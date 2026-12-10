@@ -9,10 +9,8 @@ from itertools import count
 from numbers import Real
 
 from netbone._tolerance import at_least, is_tie
-from netbone.exceptions import ConfigurationError, ValidationError
+from netbone.exceptions import ValidationError
 from netbone.network import EDGE_ID_ATTR, Network
-
-DISTANCE_TRANSFORMS = frozenset({"identity", "inverse"})
 
 
 def edge_weights(
@@ -129,26 +127,39 @@ def validate_weight_constraints(
         )
 
 
+WEIGHT_MEANING_AWARE: tuple[str, ...] = ("distance", "strength")
+"""``weight_meanings`` metadata for methods that read the network's meaning."""
+
+REMOVED_DISTANCE_TRANSFORM = (
+    "The 'distance_transform' parameter was removed in netbone 0.4.0. What the "
+    "weights mean is now set once on the network: load it with "
+    "weight_meaning='distance' when larger weights mean longer or costlier "
+    "links (the old distance_transform='identity'), or keep the default "
+    "weight_meaning='strength' (the old distance_transform='inverse'). To turn "
+    "strengths into distances yourself, use netbone.to_distance(network)."
+)
+
+
 def edge_weights_and_distances(
     network: Network,
     *,
     weight: str | None,
-    distance_transform: str,
     method_name: str,
 ) -> tuple[dict[int, float], dict[int, float]]:
-    """Return edge weights and shortest-path distances by edge id."""
+    """Return edge weights and shortest-path lengths by edge id.
 
-    if distance_transform not in DISTANCE_TRANSFORMS:
-        allowed = ", ".join(sorted(DISTANCE_TRANSFORMS))
-        raise ConfigurationError(
-            f"{method_name} parameter 'distance_transform' must be one of: {allowed}."
-        )
+    Path lengths follow the network's weight meaning: ``1 / weight`` for
+    strengths and the weight itself for distances. Unweighted runs use length
+    one for every edge.
+    """
 
     weights = edge_weights(
         network,
         weight=weight,
         method_name=method_name,
     )
+    if weight is None:
+        return weights, dict.fromkeys(weights, 1.0)
     distances: dict[int, float] = {}
     for edge_id, edge_weight in weights.items():
         source_id, target_id = network.edge_id_to_endpoints[edge_id]
@@ -156,7 +167,7 @@ def edge_weights_and_distances(
             edge_weight,
             source_id=source_id,
             target_id=target_id,
-            distance_transform=distance_transform,
+            weight_meaning=network.weight_meaning,
             method_name=method_name,
         )
     return weights, distances
@@ -167,23 +178,37 @@ def edge_distance(
     *,
     source_id: int,
     target_id: int,
-    distance_transform: str,
+    weight_meaning: str,
     method_name: str,
 ) -> float:
-    """Convert a method weight into a shortest-path distance."""
+    """Convert one edge weight into a shortest-path length."""
 
-    if distance_transform == "inverse":
+    if weight_meaning == "distance":
         if edge_weight <= 0.0:
             raise ValidationError(
-                f"Weight on edge ({source_id}, {target_id}) must be positive "
-                f"for {method_name} with distance_transform='inverse'."
+                f"Weight on edge ({source_id}, {target_id}) must be a positive "
+                f"distance for {method_name}, because the network's weights "
+                "are distances."
             )
-        return 1.0 / edge_weight
+        return edge_weight
     if edge_weight <= 0.0:
         raise ValidationError(
-            f"Weight on edge ({source_id}, {target_id}) must define a positive "
-            f"distance for {method_name} with distance_transform='identity'."
+            f"Weight on edge ({source_id}, {target_id}) must be positive for "
+            f"{method_name}, because the network's weights are strengths and "
+            "shortest paths use 1 / weight as length."
         )
+    return 1.0 / edge_weight
+
+
+def edge_strength(
+    edge_weight: float,
+    *,
+    weight_meaning: str,
+) -> float:
+    """Return how strong an edge is: the weight, or ``1 / weight`` for distances."""
+
+    if weight_meaning == "distance":
+        return 1.0 / edge_weight
     return edge_weight
 
 

@@ -105,11 +105,12 @@ export function initialControlValues(controls: ControlSpec[]): Record<string, Co
 
 export function methodCompatibilityReason(
   method: MethodSpec,
-  { directed, weighted, positiveIntegerWeights, weightSign }: {
+  { directed, weighted, positiveIntegerWeights, weightSign, weightMeaning }: {
     directed: boolean;
     weighted: boolean;
     positiveIntegerWeights?: boolean;
     weightSign?: WeightSign | null;
+    weightMeaning?: NetworkContext["weightSemantics"];
   },
 ): string {
   if (directed && !method.supports_directed) return "Not available for directed networks";
@@ -122,6 +123,10 @@ export function methodCompatibilityReason(
   }
   if (weighted && method.requires_nonnegative_weights && weightSign === "mixed") {
     return "Requires non-negative weights";
+  }
+  if (weighted && weightMeaning === "distance" && method.reads_weights
+    && !(method.weight_meanings || []).includes("distance")) {
+    return "Reads weights as strengths, not distances";
   }
   return "";
 }
@@ -156,6 +161,7 @@ export function buildPayload(
     source: data.mode === "graphml" ? null : data.source,
     target: data.mode === "graphml" ? null : data.target,
     weight: data.mode === "temporal" ? null : data.weight || null,
+    weight_meaning: context.weightSemantics === "distance" ? "distance" : "strength",
     delimiter: data.delimiter,
     directed: data.mode === "graphml" ? false : data.directed,
     direction_mode: sourceDirected ? data.directionMode : "preserve",

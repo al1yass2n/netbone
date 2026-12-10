@@ -23,8 +23,8 @@ b(e) = \sum_{s \neq t} \frac{\sigma_{st}(e)}{\sigma_{st}}
 $$
 
 With `normalized=True` the sum is divided by the number of node pairs.
-Weighted paths use the distance chosen by `distance_transform`; unweighted
-paths count hops. Every tied shortest path counts. Paths tie when their lengths
+Weighted paths take their lengths from the network's weight meaning;
+unweighted paths count hops. Every tied shortest path counts. Paths tie when their lengths
 differ by less than one part in a billion, so rounding in the last digit never
 drops a tied path.
 
@@ -32,8 +32,7 @@ drops a tied path.
 
 | Parameter | Default | Meaning |
 | --- | --- | --- |
-| `weight` | `"auto"` | Edge attribute to read. `"auto"` uses `weight` when every edge has it and runs unweighted otherwise; `None` always runs unweighted. See [how weights are chosen](../reference/methods.md#how-weights-are-chosen). |
-| `distance_transform` | `"inverse"` | `"inverse"` reads larger weights as stronger, closer ties and uses `1 / weight` as path length. `"identity"` reads the weight as a length. |
+| `weight` | `"auto"` | Edge attribute to read. `"auto"` uses `weight` when every edge has it and runs unweighted otherwise; `None` always runs unweighted. See [how weights are chosen](../reference/methods.md#how-weights-are-chosen). Path lengths follow the network's [weight meaning](../python/inputs.md#say-what-the-weights-mean): `1 / weight` for strengths, the weight itself for distances. |
 | `normalized` | `True` | Divide by the number of node pairs. |
 
 ## Output columns

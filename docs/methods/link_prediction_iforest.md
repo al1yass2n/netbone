@@ -32,9 +32,8 @@ features are identical across edges.
 | --- | --- | --- |
 | `similarities` | required | One similarity name or a list of them, from [Link Prediction](link_prediction.md). |
 | `epsilon` | `1.0` | Weight of three-step paths in `"local_path"`. |
-| `weight` | `"auto"` | Edge attribute to read. `"auto"` uses `weight` when every edge has it and runs unweighted otherwise; `None` always runs unweighted. See [how weights are chosen](../reference/methods.md#how-weights-are-chosen). |
+| `weight` | `"auto"` | Edge attribute to read. `"auto"` uses `weight` when every edge has it and runs unweighted otherwise; `None` always runs unweighted. See [how weights are chosen](../reference/methods.md#how-weights-are-chosen). Path lengths follow the network's [weight meaning](../python/inputs.md#say-what-the-weights-mean): `1 / weight` for strengths, the weight itself for distances. |
 | `weight_alpha` | `1.0` | Exponent applied to each weight before scoring. |
-| `distance_transform` | `"inverse"` | `"inverse"` reads larger weights as stronger, closer ties and uses `1 / weight` as path length. `"identity"` reads the weight as a length. |
 | `n_estimators` | `100` | Number of isolation trees. |
 | `max_samples` | `"auto"` | Edges drawn to fit each tree, as in scikit-learn. |
 | `max_features` | `1.0` | Features drawn for each tree, as in scikit-learn. |

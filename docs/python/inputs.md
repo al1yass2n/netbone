@@ -34,6 +34,65 @@ not line up. Weights must be finite numbers (`true` and `false` are rejected),
 and a self-loop row is rejected with its row number. GraphML or a NetworkX
 graph can represent isolated nodes explicitly.
 
+## Say what the weights mean
+
+Weights mean different things in different data. In a trade or contact
+network, a larger weight is a stronger link. In a road or travel-time network,
+a larger weight is a longer, costlier link. Tell Netbone which one you have
+when you load the network, and every method reads the weights that way:
+
+```python
+roads = nb.from_edgelist("roads.csv", weight="minutes", weight_meaning="distance")
+roads.weight_meaning  # "distance"
+```
+
+`weight_meaning` is `"strength"` by default, and `from_edgelist`,
+`from_graphml`, and `from_graph` all accept it. It is kept in
+`network.metadata`, in `network.summary()`, and in the saved results, so a
+backbone records how its weights were read. Aggregated
+[temporal networks](temporal.md) are strengths, since their weights add up
+activity.
+
+Methods that follow shortest paths work with both meanings. On a strength
+network they use `1 / weight` as the length of a link, and on a distance
+network they use the weight itself. These are
+[Edge Betweenness](../methods/edge_betweenness.md),
+[Node Betweenness](../methods/node_betweenness.md),
+[Link Salience](../methods/link_salience.md),
+[H-Backbone](../methods/h_backbone.md), [GLANB](../methods/glanb.md),
+[Link Prediction](../methods/link_prediction.md),
+[Link Prediction Isolation Forest](../methods/link_prediction_iforest.md),
+and the [Metric](../methods/metric_distance_backbone.md) and
+[Ultrametric](../methods/ultrametric_distance_backbone.md) distance
+backbones. Where one of them also needs a strength, such as H-Backbone's
+\(h_s\) or the link prediction similarities, it uses `1 / weight` on a
+distance network. `nb.describe_method(name)["weight_meanings"]` lists the
+meanings a method accepts.
+
+Every other method that reads weights treats them as strengths, so it refuses
+a distance network with an error instead of treating long links as strong
+ones. Pass `weight=None` to run it without weights, or `allow_distance=True`
+to run it on the distances anyway. The result then carries a warning and
+records `allow_distance=True` in its parameters.
+
+To turn strengths into distances yourself, use `nb.to_distance`. It returns a
+copy marked as distances and leaves the input as it was:
+
+```python
+import networkx as nx
+import netbone as nb
+
+trade = nx.Graph()
+trade.add_weighted_edges_from([("A", "B", 4.0), ("B", "C", 2.0)])
+distances = nb.to_distance(trade)  # 1 / weight
+assert distances.to_original_graph()["A"]["B"]["weight"] == 0.25
+custom = nb.to_distance(trade, method=lambda w: 10 - w)
+assert custom.weight_meaning == "distance"
+```
+
+A custom conversion receives one weight and must return a positive, finite
+distance. The conversion is recorded in `network.metadata["distance_conversion"]`.
+
 ## Preserve or project directed links
 
 Use `directed=True` for a CSV containing source-to-target arcs. A directed

@@ -20,7 +20,7 @@ def test_from_graph_assigns_internal_ids_and_preserves_original_ids() -> None:
     assert network.edge_id_to_endpoints == {0: (0, 1)}
     assert network.graph.nodes[0][NODE_ORIGINAL_ATTR] == "a"
     assert network.context == "example"
-    assert network.metadata == {}
+    assert network.metadata == {"weight_meaning": "strength"}
 
     original = network.to_original_graph()
     assert sorted(original.nodes(data=True)) == [("a", {"color": "red"}), ("b", {})]
@@ -189,6 +189,7 @@ def test_from_edgelist_loads_csv_and_preserves_ids(tmp_path) -> None:
     assert network.metadata == {
         "edge_weight_original_column": "weight",
         "canonical_weight_attribute": "weight",
+        "weight_meaning": "strength",
     }
     assert network.node_id_to_original == {0: "a", 1: "b", 2: "c"}
     assert network.to_original_graph().edges["a", "b"]["weight"] == 2.0
@@ -209,6 +210,7 @@ def test_from_edgelist_canonicalizes_custom_weight_column(tmp_path) -> None:
     assert network.metadata == {
         "edge_weight_original_column": "strength",
         "canonical_weight_attribute": "weight",
+        "weight_meaning": "strength",
     }
     assert network.to_original_graph().edges["a", "b"] == {"weight": 2.0}
 
@@ -220,7 +222,7 @@ def test_from_edgelist_can_load_explicitly_unweighted_csv(tmp_path) -> None:
     network = nb.from_edgelist(path, weight=None)
 
     assert network.weighted is False
-    assert network.metadata == {}
+    assert network.metadata == {"weight_meaning": "strength"}
     assert sorted(network.to_original_graph().edges()) == [("a", "b")]
 
 
@@ -274,7 +276,7 @@ def test_from_graphml_loads_graph_and_uses_shared_validation(tmp_path) -> None:
 
     assert network.source == str(path)
     assert network.context == "graphml example"
-    assert network.metadata == {"format": "graphml"}
+    assert network.metadata == {"format": "graphml", "weight_meaning": "strength"}
     assert network.node_id_to_original == {0: "alice", 1: "bob"}
     assert network.to_original_graph().nodes["alice"]["color"] == "red"
     assert network.to_original_graph().edges["alice", "bob"]["weight"] == 2.0

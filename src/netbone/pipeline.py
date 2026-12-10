@@ -13,6 +13,7 @@ import networkx as nx
 from netbone._version import __version__
 from netbone.exceptions import CompatibilityError, ConfigurationError, ValidationError
 from netbone.filters.registry import get_filter
+from netbone.methods._utils import REMOVED_DISTANCE_TRANSFORM
 from netbone.methods.registry import get_method, run_method
 from netbone.network import Network, ensure_network
 from netbone.results import BackboneResult, MethodResult, Selection
@@ -136,10 +137,13 @@ class Pipeline:
             **parameters: Method-specific parameters.
 
         Raises:
-            ConfigurationError: If the method is unknown.
+            ConfigurationError: If the method is unknown, or the removed
+                ``distance_transform`` parameter is passed.
         """
 
         get_method(method)
+        if "distance_transform" in parameters:
+            raise ConfigurationError(REMOVED_DISTANCE_TRANSFORM)
         return Pipeline(
             method_name=method,
             method_parameters=parameters,

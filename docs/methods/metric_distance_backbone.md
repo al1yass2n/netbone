@@ -49,8 +49,7 @@ In a directed graph, paths follow edge directions, and \(u \to v\) and
 
 | Parameter | Default | Meaning |
 | --- | --- | --- |
-| `weight` | `"auto"` | Edge attribute to read. `"auto"` uses `weight` when every edge has it; see [how weights are chosen](../reference/methods.md#how-weights-are-chosen). |
-| `distance_transform` | `"inverse"` | `"inverse"` reads larger weights as stronger, closer ties and uses `1 / weight` as path length. `"identity"` reads the weight as a length. |
+| `weight` | `"auto"` | Edge attribute to read. `"auto"` uses `weight` when every edge has it; see [how weights are chosen](../reference/methods.md#how-weights-are-chosen). Path lengths follow the network's [weight meaning](../python/inputs.md#say-what-the-weights-mean): `1 / weight` for strengths, the weight itself for distances. |
 
 ## Output columns
 

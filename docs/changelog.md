@@ -2,7 +2,39 @@
 
 ## Unreleased
 
+### Breaking changes
+
+- The `distance_transform` parameter is gone. What the weights mean is now set
+  once, when the network is loaded, with `weight_meaning="strength"` (the
+  default) or `weight_meaning="distance"`. Every method reads it from the
+  network, so the methods can no longer disagree about the same weights.
+  Passing `distance_transform` raises an error that says what to use instead.
+  Results pinned to 0.3.0 stay reproducible with
+  `python -m pip install "netbone==0.3.0"`.
+
+  | 0.3.0 | Now |
+  | --- | --- |
+  | `nb.score(net, "link_salience")` | Unchanged: strengths are the default. |
+  | `nb.score(net, "link_salience", distance_transform="inverse")` | `nb.score(net, "link_salience")` |
+  | `nb.score(net, "link_salience", distance_transform="identity")` | Load with `nb.from_edgelist(path, weight_meaning="distance")`, then `nb.score(net, "link_salience")` |
+
+  See [what the weights mean](python/inputs.md#say-what-the-weights-mean).
+- [H-Backbone](methods/h_backbone.md) on distance weights now takes its
+  strength cutoff over `1 / weight`. With `distance_transform="identity"` it
+  used the distances as strengths, so the longest links counted as the
+  strongest.
+- [GLANB](methods/glanb.md) follows the weight meaning too. It used to read
+  weights as strengths only.
+- Methods that read weights only as strengths, such as the
+  [Disparity Filter](methods/disparity.md), refuse a network marked as
+  distances. Pass `allow_distance=True` to run them anyway, or `weight=None`
+  to ignore the weights. In the web app these methods are unavailable when the
+  weights are distances.
+
 ### Added
+
+- `nb.to_distance(network)` turns strengths into distances, with `1 / weight`
+  or a function of your own, and marks the copy as distances.
 
 - [Modularity Backbone](methods/modularity_backbone.md)
   (`modularity_backbone`) ranks nodes by how much modularity changes when

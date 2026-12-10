@@ -14,7 +14,7 @@ from netbone.filters.registry import describe_filter, list_filters
 from netbone.io import from_edgelist, from_graphml, from_temporal_edgelist
 from netbone.methods.registry import describe_method, list_methods
 from netbone.metrics.registry import describe_metric, list_metrics
-from netbone.network import Network, from_graph, to_undirected
+from netbone.network import Network, from_graph, to_distance, to_undirected
 from netbone.pipeline import Pipeline, filter_scores, pipeline, score
 from netbone.report import Report, report
 from netbone.results import BackboneResult, MethodResult, Selection
@@ -65,5 +65,6 @@ __all__ = [
     "score",
     "save_experiment",
     "sweep",
+    "to_distance",
     "to_undirected",
 ]

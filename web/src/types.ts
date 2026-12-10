@@ -58,6 +58,8 @@ export interface MethodSpec {
   requires_nonnegative_weights?: boolean;
   supports_directed: boolean;
   supports_weighted: boolean;
+  reads_weights?: boolean;
+  weight_meanings?: string[];
   approaches: string[];
   meaning_template?: string;
   score_meaning_template?: string;

@@ -8,6 +8,7 @@ from dataclasses import dataclass, replace
 from types import MappingProxyType
 
 from netbone.exceptions import ConfigurationError, ValidationError
+from netbone.methods._utils import REMOVED_DISTANCE_TRANSFORM
 from netbone.methods.disparity import DISPARITY_METADATA, compute_disparity
 from netbone.methods.doubly_stochastic import (
     DOUBLY_STOCHASTIC_METADATA,
@@ -104,6 +105,7 @@ WEIGHT_MODES = ("ignored", "optional", "required")
 _DISTANCE_METHODS = frozenset(
     {
         "edge_betweenness",
+        "glanb",
         "h_backbone",
         "link_prediction",
         "link_prediction_iforest",
@@ -157,18 +159,76 @@ def run_method(
     unweighted when no edge has it. The resolved value is recorded in the
     returned ``MethodResult.parameters``. Validation messages that mention
     internal node ids are rewritten to use the network's original labels.
+
+    Methods that read weights only as strengths refuse a network marked
+    ``weight_meaning="distance"``, unless ``allow_distance=True`` is passed;
+    then they run on the distances as given and say so in a warning.
     """
 
+    if "distance_transform" in parameters:
+        raise ConfigurationError(REMOVED_DISTANCE_TRANSFORM)
+    resolved_parameters = dict(parameters)
+    allow_distance = resolved_parameters.pop("allow_distance", False)
+    if not isinstance(allow_distance, bool):
+        raise ConfigurationError(
+            f"{definition.name} parameter 'allow_distance' must be a boolean."
+        )
     resolved_parameters, warnings = _resolve_weight_parameter(
-        definition, network, parameters
+        definition, network, resolved_parameters
+    )
+    distance_warning = _check_weight_meaning(
+        definition, network, resolved_parameters, allow_distance=allow_distance
     )
     try:
         result = definition.compute(network, resolved_parameters)
     except ValidationError as exc:
         raise ValidationError(_with_original_labels(str(exc), network)) from exc
+    if distance_warning is not None:
+        warnings = (*warnings, distance_warning)
+        result = replace(
+            result, parameters={**result.parameters, "allow_distance": True}
+        )
     if warnings:
         result = replace(result, warnings=(*warnings, *result.warnings))
     return result
+
+
+def reads_weight_meaning(definition: MethodDefinition) -> bool:
+    """Return whether a method follows the network's weight meaning."""
+
+    meanings = definition.metadata.get("weight_meanings", ())
+    return isinstance(meanings, tuple | list) and "distance" in meanings
+
+
+def _check_weight_meaning(
+    definition: MethodDefinition,
+    network: Network,
+    parameters: Mapping[str, object],
+    *,
+    allow_distance: bool,
+) -> str | None:
+    """Refuse distance weights for a method that reads weights as strengths."""
+
+    if network.weight_meaning != "distance":
+        return None
+    if definition.metadata.get("weight_mode", "ignored") == "ignored":
+        return None
+    if parameters.get("weight") is None or reads_weight_meaning(definition):
+        return None
+    display_name = definition.metadata.get("display_name", definition.name)
+    if not allow_distance:
+        raise ValidationError(
+            f"{display_name} reads edge weights as strengths, where larger "
+            "means a stronger link, but this network is marked "
+            "weight_meaning='distance'. Convert the weights to strengths "
+            "first, load the network with weight_meaning='strength' if that "
+            "is what they are, pass weight=None to ignore them, or pass "
+            "allow_distance=True to run it on the distances anyway."
+        )
+    return (
+        f"{display_name} read the network's distances as strengths because "
+        "allow_distance=True was passed, so longer links count as stronger ones."
+    )
 
 
 def _resolve_weight_parameter(
@@ -203,15 +263,15 @@ def _resolve_weight_parameter(
     warnings: tuple[str, ...] = ()
     if (
         weight is not None
+        and network.weight_meaning == "strength"
         and _uses_shortest_paths(definition.name, resolved)
-        and "distance_transform" not in resolved
     ):
         warnings = (
             f"{definition.metadata.get('display_name', definition.name)} used the "
-            f"{weight!r} edge attribute as tie strength "
-            "(distance_transform='inverse'). Pass distance_transform='identity' "
-            "if larger weights mean longer or costlier links, or weight=None to "
-            "ignore weights.",
+            f"{weight!r} edge attribute as tie strength, so shortest paths use "
+            "1 / weight as length. If larger weights mean longer or costlier "
+            "links, load the network with weight_meaning='distance'; pass "
+            "weight=None to ignore weights.",
         )
     return resolved, warnings
 
@@ -332,18 +392,13 @@ def _compute_edge_betweenness(
     _reject_unknown_parameters(
         "edge_betweenness",
         parameters,
-        {"distance_transform", "normalized", "weight"},
+        {"normalized", "weight"},
     )
     weight = parameters.get("weight")
-    distance_transform = parameters.get("distance_transform", "inverse")
     normalized = parameters.get("normalized", True)
     if weight is not None and not isinstance(weight, str):
         raise ConfigurationError(
             "edge_betweenness parameter 'weight' must be a string or None."
-        )
-    if not isinstance(distance_transform, str):
-        raise ConfigurationError(
-            "edge_betweenness parameter 'distance_transform' must be a string."
         )
     if not isinstance(normalized, bool):
         raise ConfigurationError(
@@ -352,7 +407,6 @@ def _compute_edge_betweenness(
     return compute_edge_betweenness(
         network,
         weight=weight,
-        distance_transform=distance_transform,
         normalized=normalized,
     )
 
@@ -420,45 +474,32 @@ def _compute_glanb(
 def _distance_backbone_parameters(
     method_name: str,
     parameters: Mapping[str, object],
-) -> tuple[str, str]:
+) -> str:
     _reject_unknown_parameters(
         method_name,
         parameters,
-        {"distance_transform", "weight"},
+        {"weight"},
     )
     weight = parameters.get("weight")
-    distance_transform = parameters.get("distance_transform", "inverse")
     if not isinstance(weight, str):
         raise ConfigurationError(f"{method_name} parameter 'weight' must be a string.")
-    if not isinstance(distance_transform, str):
-        raise ConfigurationError(
-            f"{method_name} parameter 'distance_transform' must be a string."
-        )
-    return weight, distance_transform
+    return weight
 
 
 def _compute_metric_distance_backbone(
     network: Network,
     parameters: Mapping[str, object],
 ) -> MethodResult:
-    weight, distance_transform = _distance_backbone_parameters(
-        "metric_distance_backbone", parameters
-    )
-    return compute_metric_distance_backbone(
-        network, weight=weight, distance_transform=distance_transform
-    )
+    weight = _distance_backbone_parameters("metric_distance_backbone", parameters)
+    return compute_metric_distance_backbone(network, weight=weight)
 
 
 def _compute_ultrametric_distance_backbone(
     network: Network,
     parameters: Mapping[str, object],
 ) -> MethodResult:
-    weight, distance_transform = _distance_backbone_parameters(
-        "ultrametric_distance_backbone", parameters
-    )
-    return compute_ultrametric_distance_backbone(
-        network, weight=weight, distance_transform=distance_transform
-    )
+    weight = _distance_backbone_parameters("ultrametric_distance_backbone", parameters)
+    return compute_ultrametric_distance_backbone(network, weight=weight)
 
 
 def _compute_gspar(
@@ -476,20 +517,14 @@ def _compute_h_backbone(
     _reject_unknown_parameters(
         "h_backbone",
         parameters,
-        {"distance_transform", "weight"},
+        {"weight"},
     )
     weight = parameters.get("weight")
-    distance_transform = parameters.get("distance_transform", "inverse")
     if not isinstance(weight, str):
         raise ConfigurationError("h_backbone parameter 'weight' must be a string.")
-    if not isinstance(distance_transform, str):
-        raise ConfigurationError(
-            "h_backbone parameter 'distance_transform' must be a string."
-        )
     return compute_h_backbone(
         network,
         weight=weight,
-        distance_transform=distance_transform,
     )
 
 
@@ -500,20 +535,14 @@ def _compute_link_salience(
     _reject_unknown_parameters(
         "link_salience",
         parameters,
-        {"distance_transform", "weight"},
+        {"weight"},
     )
     weight = parameters.get("weight")
-    distance_transform = parameters.get("distance_transform", "inverse")
     if weight is not None and not isinstance(weight, str):
         raise ConfigurationError("link_salience parameter 'weight' must be a string.")
-    if not isinstance(distance_transform, str):
-        raise ConfigurationError(
-            "link_salience parameter 'distance_transform' must be a string."
-        )
     return compute_link_salience(
         network,
         weight=weight,
-        distance_transform=distance_transform,
     )
 
 
@@ -524,7 +553,7 @@ def _compute_link_prediction(
     _reject_unknown_parameters(
         "link_prediction",
         parameters,
-        {"distance_transform", "epsilon", "similarity", "weight", "weight_alpha"},
+        {"epsilon", "similarity", "weight", "weight_alpha"},
     )
 
     similarity = parameters.get("similarity")
@@ -555,23 +584,12 @@ def _compute_link_prediction(
             "link_prediction parameter 'weight_alpha' only applies when "
             "parameter 'weight' is provided."
         )
-    distance_transform = parameters.get("distance_transform", "inverse")
-    if not isinstance(distance_transform, str):
-        raise ConfigurationError(
-            "link_prediction parameter 'distance_transform' must be a string."
-        )
-    if weight is None and "distance_transform" in parameters:
-        raise ConfigurationError(
-            "link_prediction parameter 'distance_transform' only applies when "
-            "parameter 'weight' is provided."
-        )
     return compute_link_prediction(
         network,
         similarity=similarity,
         epsilon=float(epsilon),
         weight=weight,
         weight_alpha=float(weight_alpha),
-        distance_transform=distance_transform,
     )
 
 
@@ -584,7 +602,6 @@ def _compute_link_prediction_iforest(
         parameters,
         {
             "bootstrap",
-            "distance_transform",
             "epsilon",
             "max_features",
             "max_samples",
@@ -638,16 +655,6 @@ def _compute_link_prediction_iforest(
             "link_prediction_iforest parameter 'weight_alpha' only applies when "
             "parameter 'weight' is provided."
         )
-    distance_transform = parameters.get("distance_transform", "inverse")
-    if not isinstance(distance_transform, str):
-        raise ConfigurationError(
-            "link_prediction_iforest parameter 'distance_transform' must be a string."
-        )
-    if weight is None and "distance_transform" in parameters:
-        raise ConfigurationError(
-            "link_prediction_iforest parameter 'distance_transform' only applies "
-            "when parameter 'weight' is provided."
-        )
 
     n_estimators = parameters.get("n_estimators", 100)
     if not isinstance(n_estimators, int) or isinstance(n_estimators, bool):
@@ -681,7 +688,6 @@ def _compute_link_prediction_iforest(
         epsilon=float(epsilon),
         weight=weight,
         weight_alpha=float(weight_alpha),
-        distance_transform=distance_transform,
         n_estimators=n_estimators,
         max_samples=max_samples,
         max_features=max_features,
@@ -849,19 +855,14 @@ def _compute_node_betweenness(
     _reject_unknown_parameters(
         "node_betweenness",
         parameters,
-        {"distance_transform", "endpoints", "normalized", "weight"},
+        {"endpoints", "normalized", "weight"},
     )
     weight = parameters.get("weight")
-    distance_transform = parameters.get("distance_transform", "inverse")
     normalized = parameters.get("normalized", True)
     endpoints = parameters.get("endpoints", False)
     if weight is not None and not isinstance(weight, str):
         raise ConfigurationError(
             "node_betweenness parameter 'weight' must be a string or None."
-        )
-    if not isinstance(distance_transform, str):
-        raise ConfigurationError(
-            "node_betweenness parameter 'distance_transform' must be a string."
         )
     if not isinstance(normalized, bool):
         raise ConfigurationError(
@@ -874,7 +875,6 @@ def _compute_node_betweenness(
     return compute_node_betweenness(
         network,
         weight=weight,
-        distance_transform=distance_transform,
         normalized=normalized,
         endpoints=endpoints,
     )

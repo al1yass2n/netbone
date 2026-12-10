@@ -9,8 +9,9 @@ import pandas as pd
 from netbone._tolerance import at_least
 from netbone.methods._references import reference_metadata
 from netbone.methods._utils import (
-    DISTANCE_TRANSFORMS,
+    WEIGHT_MEANING_AWARE,
     edge_betweenness_by_edge_id,
+    edge_strength,
     edge_weights_and_distances,
     h_index,
 )
@@ -37,8 +38,7 @@ H_BACKBONE_METADATA: dict[str, object] = {
         "operator": "equal",
     },
     "default_weight": "auto",
-    "default_distance_transform": "inverse",
-    "distance_transform_options": tuple(sorted(DISTANCE_TRANSFORMS)),
+    "weight_meanings": WEIGHT_MEANING_AWARE,
     **reference_metadata("h_backbone"),
 }
 
@@ -47,16 +47,25 @@ def compute_h_backbone(
     network: Network,
     *,
     weight: str = "weight",
-    distance_transform: str = "inverse",
 ) -> MethodResult:
-    """Mark edges passing the h-strength or h-bridge threshold."""
+    """Mark edges passing the h-strength or h-bridge threshold.
+
+    The h-strength threshold is taken over edge strengths and the h-bridge
+    threshold over shortest-path betweenness. Both follow the network's
+    `weight_meaning`: on a strength network the strength is the weight and
+    path length is ``1 / weight``; on a distance network the path length is
+    the weight and the strength is ``1 / weight``.
+    """
 
     weights, distances = edge_weights_and_distances(
         network,
         weight=weight,
-        distance_transform=distance_transform,
         method_name="h_backbone",
     )
+    strengths = {
+        edge_id: edge_strength(value, weight_meaning=network.weight_meaning)
+        for edge_id, value in weights.items()
+    }
     betweenness = edge_betweenness_by_edge_id(
         network,
         distances=distances,
@@ -68,7 +77,7 @@ def compute_h_backbone(
         edge_id: value / node_count if node_count else 0.0
         for edge_id, value in betweenness.items()
     }
-    h_strength_threshold = h_index(list(weights.values()))
+    h_strength_threshold = h_index(list(strengths.values()))
     h_bridge_threshold = h_index(list(bridges.values()))
 
     rows: list[dict[str, Any]] = []
@@ -79,7 +88,7 @@ def compute_h_backbone(
         edge_id = int(attributes[EDGE_ID_ATTR])
         selected = (
             h_strength_threshold > 0
-            and at_least(weights[edge_id], h_strength_threshold)
+            and at_least(strengths[edge_id], h_strength_threshold)
         ) or (h_bridge_threshold > 0 and at_least(bridges[edge_id], h_bridge_threshold))
         rows.append(
             {
@@ -89,6 +98,7 @@ def compute_h_backbone(
                 "source": network.node_id_to_original[source_id],
                 "target": network.node_id_to_original[target_id],
                 "h_backbone_weight": weights[edge_id],
+                "h_backbone_strength": strengths[edge_id],
                 "h_backbone_bridge": bridges[edge_id],
                 "h_backbone_h_strength": h_strength_threshold,
                 "h_backbone_h_bridge": h_bridge_threshold,
@@ -105,6 +115,7 @@ def compute_h_backbone(
             "source",
             "target",
             "h_backbone_weight",
+            "h_backbone_strength",
             "h_backbone_bridge",
             "h_backbone_h_strength",
             "h_backbone_h_bridge",
@@ -118,10 +129,7 @@ def compute_h_backbone(
         primary_statistic="h_backbone_selected",
         output_type="score",
         preferred_direction="higher",
-        parameters={
-            "weight": weight,
-            "distance_transform": distance_transform,
-        },
+        parameters={"weight": weight},
         metadata=H_BACKBONE_METADATA,
         warnings=(),
     )

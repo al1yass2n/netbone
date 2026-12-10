@@ -4,15 +4,15 @@ from __future__ import annotations
 
 import json
 import math
-from collections.abc import Hashable, Iterable, Mapping
-from dataclasses import dataclass
+from collections.abc import Callable, Hashable, Iterable, Mapping
+from dataclasses import dataclass, replace
 from pathlib import Path
 from types import MappingProxyType
 from typing import Any, Literal, TypeGuard
 
 import networkx as nx
 
-from netbone.exceptions import CompatibilityError, ValidationError
+from netbone.exceptions import CompatibilityError, ConfigurationError, ValidationError
 
 AUTO_WEIGHT = "auto"
 CANONICAL_WEIGHT = "weight"
@@ -24,6 +24,10 @@ RESERVED_EDGE_ATTRIBUTES = frozenset({EDGE_ID_ATTR})
 ReciprocalMerge = Literal["sum", "mean", "max", "min"]
 RECIPROCAL_MERGES = frozenset({"sum", "mean", "max", "min"})
 DIRECTIONAL_CONFLICTS_ATTR = "netbone_directional_conflicts"
+WeightMeaning = Literal["strength", "distance"]
+WEIGHT_MEANINGS: tuple[str, ...] = ("strength", "distance")
+DEFAULT_WEIGHT_MEANING = "strength"
+WEIGHT_MEANING_METADATA_KEY = "weight_meaning"
 
 
 @dataclass(frozen=True)
@@ -73,6 +77,20 @@ class Network:
 
         return any("weight" in data for _, _, data in self.graph.edges(data=True))
 
+    @property
+    def weight_meaning(self) -> str:
+        """Return what the edge weights mean: ``"strength"`` or ``"distance"``.
+
+        Strength weights grow with how strong or important a link is, such as
+        trade volume or contact counts. Distance weights grow with how long or
+        costly a link is, such as travel time. Methods that follow shortest
+        paths read this value: they use ``1 / weight`` as path length for
+        strengths and the weight itself for distances.
+        """
+
+        value = self.metadata.get(WEIGHT_MEANING_METADATA_KEY, DEFAULT_WEIGHT_MEANING)
+        return str(value)
+
     def summary(self) -> dict[str, object]:
         """Return a small JSON-compatible summary of the network."""
 
@@ -82,6 +100,7 @@ class Network:
             "directed": self.directed,
             "multigraph": self.multigraph,
             "weighted": self.weighted,
+            "weight_meaning": self.weight_meaning,
             "source": self.source,
             "metadata": dict(self.metadata),
             "has_context": self.context is not None,
@@ -167,16 +186,25 @@ class Network:
         return self.summary()
 
 
-def from_graph(graph: nx.Graph, *, context: str | None = None) -> Network:
+def from_graph(
+    graph: nx.Graph,
+    *,
+    context: str | None = None,
+    weight_meaning: WeightMeaning = "strength",
+) -> Network:
     """Normalize a simple NetworkX graph into a `Network`.
 
     Args:
         graph: A simple `networkx.Graph` or `networkx.DiGraph`.
         context: Optional user-supplied context retained in result metadata.
+        weight_meaning: What the edge weights mean. ``"strength"`` (the
+            default) when larger weights mean stronger links, ``"distance"``
+            when larger weights mean longer or costlier links.
 
     Raises:
         CompatibilityError: If the graph type is unsupported.
-        ValidationError: If reserved internal attributes are present.
+        ValidationError: If reserved internal attributes are present or
+            `weight_meaning` is unknown.
     """
 
     if not isinstance(graph, nx.Graph):
@@ -185,7 +213,48 @@ def from_graph(graph: nx.Graph, *, context: str | None = None) -> Network:
         )
     _validate_supported_graph(graph)
     _validate_reserved_attributes(graph)
-    return _normalize_graph(graph, context=context, source=None, metadata=None)
+    return _normalize_graph(
+        graph,
+        context=context,
+        source=None,
+        metadata=weight_meaning_metadata(weight_meaning, function="from_graph"),
+    )
+
+
+def validate_weight_meaning(value: object, *, function: str) -> str:
+    """Return a valid weight meaning or raise a clear error."""
+
+    if value not in WEIGHT_MEANINGS:
+        raise ValidationError(
+            f"{function}() parameter 'weight_meaning' must be 'strength' (larger "
+            "weights mean stronger links) or 'distance' (larger weights mean "
+            f"longer or costlier links), got {value!r}."
+        )
+    return str(value)
+
+
+def with_weight_meaning(network: Network, weight_meaning: object) -> Network:
+    """Return the network marked with a weight meaning; weights are unchanged."""
+
+    metadata = weight_meaning_metadata(
+        weight_meaning, function="with_weight_meaning", metadata=network.metadata
+    )
+    return replace(network, metadata=MappingProxyType(metadata))
+
+
+def weight_meaning_metadata(
+    value: object,
+    *,
+    function: str,
+    metadata: Mapping[str, object] | None = None,
+) -> dict[str, object]:
+    """Return network metadata with a validated weight meaning recorded."""
+
+    combined = dict(metadata or {})
+    combined[WEIGHT_MEANING_METADATA_KEY] = validate_weight_meaning(
+        value, function=function
+    )
+    return combined
 
 
 def ensure_network(graph_or_network: nx.Graph | Network) -> Network:
@@ -346,6 +415,97 @@ def to_undirected(
         source=network.source,
         metadata=metadata,
     )
+
+
+DISTANCE_CONVERSIONS: tuple[str, ...] = ("inverse",)
+
+
+def to_distance(
+    graph_or_network: nx.Graph | Network,
+    method: str | Callable[[float], float] = "inverse",
+) -> Network:
+    """Return a copy whose strength weights are converted into distances.
+
+    The result is marked ``weight_meaning="distance"``, so methods that follow
+    shortest paths use its weights as path lengths. Methods that read weights
+    as strengths refuse it unless they are run with ``allow_distance=True``.
+
+    Args:
+        graph_or_network: A network whose weights are strengths. A NetworkX
+            graph is read as strengths.
+        method: ``"inverse"`` (the default) turns a strength ``w`` into the
+            distance ``1 / w``, the conversion shortest-path methods apply to
+            strength networks themselves. Pass a function to use another
+            conversion; it receives one weight and must return a positive
+            finite distance.
+
+    Raises:
+        ValidationError: If the network is already marked as distances, an
+            edge has no finite numeric ``weight``, or a converted distance is
+            not positive and finite.
+        ConfigurationError: If `method` is unknown.
+    """
+
+    network = ensure_network(graph_or_network)
+    if network.weight_meaning == "distance":
+        raise ValidationError(
+            "to_distance() needs a network whose weights are strengths, but "
+            "this network is already marked weight_meaning='distance'."
+        )
+    if isinstance(method, str):
+        if method not in DISTANCE_CONVERSIONS:
+            allowed = ", ".join(repr(name) for name in DISTANCE_CONVERSIONS)
+            raise ConfigurationError(
+                f"to_distance() parameter 'method' must be {allowed} or a "
+                f"function, got {method!r}."
+            )
+        method_name = method
+        convert: Callable[[float], float] = _inverse_distance
+    elif callable(method):
+        method_name = "custom"
+        convert = method
+    else:
+        raise ConfigurationError(
+            "to_distance() parameter 'method' must be 'inverse' or a function."
+        )
+
+    graph = network.to_original_graph()
+    for source, target, attributes in graph.edges(data=True):
+        value = attributes.get(CANONICAL_WEIGHT)
+        if not _is_finite_numeric(value):
+            raise ValidationError(
+                f"to_distance() needs a finite numeric {CANONICAL_WEIGHT!r} on "
+                f"every edge; edge ({source!r}, {target!r}) has "
+                f"{'none' if value is None else repr(value)}."
+            )
+        strength = float(value)
+        if method_name == "inverse" and strength <= 0.0:
+            raise ValidationError(
+                f"to_distance(method='inverse') needs positive weights; edge "
+                f"({source!r}, {target!r}) has {value!r}."
+            )
+        distance = convert(strength)
+        if not _is_finite_numeric(distance) or float(distance) <= 0.0:
+            raise ValidationError(
+                f"to_distance() turned the weight {value!r} on edge "
+                f"({source!r}, {target!r}) into {distance!r}; distances must "
+                "be positive finite numbers."
+            )
+        attributes[CANONICAL_WEIGHT] = float(distance)
+
+    metadata = dict(network.metadata)
+    metadata[WEIGHT_MEANING_METADATA_KEY] = "distance"
+    metadata["distance_conversion"] = {"method": method_name}
+    return _normalize_graph(
+        graph,
+        context=network.context,
+        source=network.source,
+        metadata=metadata,
+    )
+
+
+def _inverse_distance(strength: float) -> float:
+    return 1.0 / strength
 
 
 def _auto_projection_weight(network: Network) -> str | None:

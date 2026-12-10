@@ -2,21 +2,18 @@
 
 from __future__ import annotations
 
-import math
 from collections.abc import Mapping
-from numbers import Real
 from typing import Any
 
 import networkx as nx
 import pandas as pd
 
 from netbone._tolerance import is_tie
-from netbone.exceptions import ConfigurationError, ValidationError
+from netbone.exceptions import ValidationError
 from netbone.methods._references import reference_metadata
+from netbone.methods._utils import WEIGHT_MEANING_AWARE, edge_distance, edge_weights
 from netbone.network import EDGE_ID_ATTR, Network
 from netbone.results import MethodResult
-
-DISTANCE_TRANSFORMS = frozenset({"identity", "inverse"})
 
 LINK_SALIENCE_METADATA: dict[str, object] = {
     "name": "link_salience",
@@ -39,8 +36,7 @@ LINK_SALIENCE_METADATA: dict[str, object] = {
         "operator": "greater_equal",
     },
     "default_weight": "auto",
-    "default_distance_transform": "inverse",
-    "distance_transform_options": tuple(sorted(DISTANCE_TRANSFORMS)),
+    "weight_meanings": WEIGHT_MEANING_AWARE,
     **reference_metadata("link_salience"),
 }
 
@@ -49,40 +45,26 @@ def compute_link_salience(
     network: Network,
     *,
     weight: str | None = "weight",
-    distance_transform: str = "inverse",
 ) -> MethodResult:
     """Compute edge link salience from shortest-path trees rooted at each node.
 
     Link salience is the fraction of root nodes whose shortest-path tree or
-    shortest-path directed acyclic graph contains an edge. The default
-    `distance_transform="inverse"` treats input weights as coupling strengths
-    and uses `1 / weight` as the shortest-path distance.
+    shortest-path directed acyclic graph contains an edge. Path lengths follow
+    the network's `weight_meaning`: ``1 / weight`` for strengths and the
+    weight itself for distances.
 
     Args:
         network: Normalized simple graph to score. Directed graphs use
             outgoing shortest paths from each root and preserve arc direction.
         weight: Edge attribute containing numeric weights. Pass `None` for
             unweighted unit-distance salience.
-        distance_transform: `inverse` for strength weights or `identity` when
-            weights are already shortest-path distances.
 
     Raises:
-        ConfigurationError: If `distance_transform` is unknown.
         ValidationError: If a configured weight is missing, non-numeric,
-            non-finite, non-positive for `inverse`, or negative for `identity`.
+            non-finite, non-positive for strengths, or negative for distances.
     """
 
-    if distance_transform not in DISTANCE_TRANSFORMS:
-        allowed = ", ".join(sorted(DISTANCE_TRANSFORMS))
-        raise ConfigurationError(
-            f"link_salience parameter 'distance_transform' must be one of: {allowed}."
-        )
-
-    weights, distances = _edge_weights_and_distances(
-        network,
-        weight=weight,
-        distance_transform=distance_transform,
-    )
+    weights, distances = _edge_weights_and_distances(network, weight=weight)
     salience_counts = _salience_counts(network, distances)
     node_count = network.graph.number_of_nodes()
 
@@ -130,7 +112,6 @@ def compute_link_salience(
         preferred_direction="higher",
         parameters={
             "weight": weight,
-            "distance_transform": distance_transform,
         },
         metadata=LINK_SALIENCE_METADATA,
         warnings=_warnings(network),
@@ -141,79 +122,45 @@ def _edge_weights_and_distances(
     network: Network,
     *,
     weight: str | None,
-    distance_transform: str,
 ) -> tuple[dict[int, float], dict[int, float]]:
-    weights: dict[int, float] = {}
+    weights = edge_weights(network, weight=weight, method_name="link_salience")
+    if weight is None:
+        return weights, dict.fromkeys(weights, 1.0)
     distances: dict[int, float] = {}
-    for source_id, target_id, attributes in network.graph.edges(data=True):
-        edge_id = int(attributes[EDGE_ID_ATTR])
-        edge_weight = (
-            1.0
-            if weight is None
-            else _numeric_edge_weight(
-                attributes,
-                weight=weight,
-                source_id=source_id,
-                target_id=target_id,
-            )
-        )
-        weights[edge_id] = edge_weight
+    for edge_id, edge_weight in weights.items():
+        source_id, target_id = network.edge_id_to_endpoints[edge_id]
         distances[edge_id] = _distance(
             edge_weight,
-            distance_transform=distance_transform,
+            weight_meaning=network.weight_meaning,
             source_id=source_id,
             target_id=target_id,
         )
     return weights, distances
 
 
-def _numeric_edge_weight(
-    attributes: Mapping[str, object],
-    *,
-    weight: str,
-    source_id: int,
-    target_id: int,
-) -> float:
-    if weight not in attributes:
-        raise ValidationError(
-            f"Edge ({source_id}, {target_id}) is missing required weight "
-            f"attribute {weight!r}."
-        )
-    value = attributes[weight]
-    if isinstance(value, bool) or not isinstance(value, Real):
-        raise ValidationError(
-            f"Weight attribute {weight!r} on edge ({source_id}, {target_id}) "
-            "must be numeric."
-        )
-    edge_weight = float(value)
-    if not math.isfinite(edge_weight):
-        raise ValidationError(
-            f"Weight attribute {weight!r} on edge ({source_id}, {target_id}) "
-            "must be finite."
-        )
-    return edge_weight
-
-
 def _distance(
     edge_weight: float,
     *,
-    distance_transform: str,
+    weight_meaning: str,
     source_id: int,
     target_id: int,
 ) -> float:
-    if distance_transform == "inverse":
-        if edge_weight <= 0.0:
+    if weight_meaning == "distance":
+        # Zero-length links are allowed: they join nodes at the same place.
+        if edge_weight < 0.0:
             raise ValidationError(
-                f"Weight on edge ({source_id}, {target_id}) must be positive "
-                "for link_salience with distance_transform='inverse'."
+                f"Weight on edge ({source_id}, {target_id}) must be a "
+                "non-negative distance for link_salience, because the "
+                "network's weights are distances."
             )
-        return 1.0 / edge_weight
-    if edge_weight < 0.0:
-        raise ValidationError(
-            f"Weight on edge ({source_id}, {target_id}) must be non-negative "
-            "for link_salience with distance_transform='identity'."
-        )
-    return edge_weight
+        return edge_weight
+    return edge_distance(
+        edge_weight,
+        source_id=source_id,
+        target_id=target_id,
+        weight_meaning=weight_meaning,
+        method_name="link_salience",
+    )
 
 
 def _salience_counts(

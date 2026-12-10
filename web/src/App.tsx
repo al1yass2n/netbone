@@ -182,9 +182,10 @@ export default function App() {
   const weighted = data.mode === "temporal" || Boolean(data.weight);
   const positiveIntegerWeights = preview?.positive_integer_weights;
   const weightSign = preview?.weight_sign;
+  const weightMeaning = context.weightSemantics;
   const methodCompatibility = useCallback((candidate: MethodSpec) => methodCompatibilityReason(
-    candidate, { directed: effectiveDirected, weighted, positiveIntegerWeights, weightSign },
-  ), [effectiveDirected, weighted, positiveIntegerWeights, weightSign]);
+    candidate, { directed: effectiveDirected, weighted, positiveIntegerWeights, weightSign, weightMeaning },
+  ), [effectiveDirected, weighted, positiveIntegerWeights, weightSign, weightMeaning]);
 
   useEffect(() => {
     // Outgoing- or incoming-only choices have no meaning once the network is undirected.
@@ -282,7 +283,7 @@ export default function App() {
   function selectMethod(selected: MethodSpec) {
     if (!schema || !preview?.can_run || previewBusy || busy || methodCompatibility(selected) || (weighted && !context.weightSemantics)) return;
     setMethodName(selected.name);
-    const controls = initialControlValues(resolvedControls(schema.controls.methods[selected.name] || [], data, effectiveDirected, context));
+    const controls = initialControlValues(resolvedControls(schema.controls.methods[selected.name] || [], data, effectiveDirected));
     setMethodControls(controls);
     // The recommended filter starts selected; the on-page switch changes it.
     setFilterName(selected.recommended_filter);
@@ -369,11 +370,6 @@ export default function App() {
   }
 
   function updateContext(patch: Partial<NetworkContext>) {
-    const semantics = patch.weightSemantics;
-    if (semantics && semantics !== context.weightSemantics && method
-      && schema?.controls.methods[method.name]?.some((control) => control.name === "distance_transform")) {
-      setMethodControls((current) => ({ ...current, distance_transform: semantics === "distance" ? "identity" : "inverse" }));
-    }
     setContext((current) => ({ ...current, ...patch }));
     setScore(null);
     setFilterPreview(null);
@@ -551,6 +547,7 @@ export default function App() {
           weighted={weighted}
           positiveIntegerWeights={positiveIntegerWeights}
           weightSign={weightSign}
+          weightMeaning={weightMeaning}
           basePayload={currentPayload()}
           initialConfiguration={result?.resolved_config ?? filterPreview?.resolved_config}
           onBack={backToAnalysis}
@@ -778,7 +775,7 @@ function NetworkSettings({ data, context, preview, busy, schema, onData, onConte
         {(data.mode === "temporal" || data.weight) && (
           <fieldset className="choice-field weight-meaning" aria-describedby="weight-meaning-description">
             <legend>What do higher weights mean?</legend>
-            <p id="weight-meaning-description">Choose one to set the default for shortest-path methods.</p>
+            <p id="weight-meaning-description">Every method reads the weights this way. Methods that only work with strengths are unavailable for distances.</p>
             <div className="choice-grid choice-grid--compact">
               <label className="choice-option">
                 <input type="radio" name="weight-meaning" value="strength" required checked={context.weightSemantics === "strength"} onChange={() => onContext({ weightSemantics: "strength" })} />
@@ -876,7 +873,7 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
     onFilterControl, onScore, onMaterialize, onCompare, onSweep,
   } = props;
   // Notices only restate what the compatibility check already says, so the page shows real settings only.
-  const methodSpecs = method ? resolvedControls(schema.controls.methods[method.name] || [], data, Boolean(preview?.directed), context).filter((control) => control.control !== "notice") : [];
+  const methodSpecs = method ? resolvedControls(schema.controls.methods[method.name] || [], data, Boolean(preview?.directed)).filter((control) => control.control !== "notice") : [];
   const basicMethodSpecs = methodSpecs.filter((control) => !control.advanced);
   const advancedMethodSpecs = methodSpecs.filter((control) => control.advanced);
   const filterSpecs = method && score
@@ -1305,15 +1302,10 @@ function RetentionCount({ label, count, total, fraction, explanation }: {
   </div>;
 }
 
-function resolvedControls(controls: ControlSpec[], data: DataDraft, directed: boolean, context: NetworkContext): ControlSpec[] {
-  const weighted = data.mode === "temporal" || Boolean(data.weight);
-  return controls.filter((control) => control.name !== "distance_transform" || weighted).map((control) => {
+function resolvedControls(controls: ControlSpec[], data: DataDraft, directed: boolean): ControlSpec[] {
+  return controls.map((control) => {
     let next = control;
     if (control.name === "weight_requirement" && data.mode === "temporal") next = { ...next, label: "Uses aggregated temporal weight" };
-    if (control.name === "distance_transform") {
-      const semantics = context.weightSemantics;
-      next = { ...next, default: semantics === "distance" ? "identity" : semantics === "strength" ? "inverse" : null };
-    }
     if (directed && control.ignored_when_directed) next = { ...next, disabled: true, disabled_reason: control.ignored_when_directed_reason };
     next = withDirectedOnlyOptions(next, directed);
     if (!directed && control.ignored_when_undirected) next = { ...next, disabled: true, disabled_reason: control.ignored_when_undirected_reason };
