@@ -1,5 +1,21 @@
 # Release notes
 
+## Unreleased
+
+### Added
+
+- Two methods from 0.2.3 are back, rewritten for the pipeline API:
+  [Modularity Backbone](methods/modularity_backbone.md)
+  (`modularity_backbone`), which ranks nodes by how much they change the
+  community structure, and the
+  [Enhanced Configuration Model](methods/ecm.md) (`ecm`), which tests edge
+  weights against a random network that keeps degrees and strengths. Both
+  are in the web app too.
+
+### Changed
+
+- NumPy is now a declared dependency. It was already installed with pandas.
+
 ## 0.3.0 (2026-12-03)
 
 Netbone 0.3.0 is a rewrite. It replaces the

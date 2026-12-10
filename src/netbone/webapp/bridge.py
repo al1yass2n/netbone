@@ -67,6 +67,7 @@ METHOD_DESCRIPTIONS: dict[str, str] = {
     "disparity": "Local p-value backbone for weighted directed or undirected networks.",
     "doubly_stochastic": "Connected backbone from doubly stochastic edge weights.",
     "edge_betweenness": "Ranks edges by shortest-path betweenness.",
+    "ecm": "Finds edges heavier than a model that keeps degrees and strengths.",
     "edge_weight": "Uses the edge weight directly as the score.",
     "glanb": "Globally and locally adaptive statistical backbone.",
     "gspar": "Jaccard-style sparsification using open neighborhoods.",
@@ -80,6 +81,7 @@ METHOD_DESCRIPTIONS: dict[str, str] = {
     "marginal_likelihood": "Marginal-likelihood statistical backbone.",
     "noise_corrected": "Find edges that carry more interactions than expected.",
     "maximum_spanning_forest": "Keeps a maximum spanning forest per component.",
+    "modularity_backbone": "Scores nodes by how much they change modularity.",
     "multiple_linkage": "Selects globally strongest linkage levels by COD.",
     "node_betweenness": "Scores nodes by shortest-path betweenness.",
     "node_degree": "Scores nodes by incident edge count.",
@@ -106,6 +108,11 @@ METHOD_SCORE_MEANING_TEMPLATES: dict[str, str] = {
     "edge_betweenness": (
         "Higher scores mean {edges} carry a larger share of shortest routes between "
         "pairs of {nodes}; lower scores mean most shortest routes avoid them."
+    ),
+    "ecm": (
+        "Lower p-values mean the {edges} carry more {weight} than a random network "
+        "that keeps every node's number of {edges} and total {weight}; higher values "
+        "mean the observed {weight} is easy to explain by chance."
     ),
     "edge_weight": (
         "Higher scores mean larger original {weight} on the {edges}; lower scores "
@@ -161,6 +168,11 @@ METHOD_SCORE_MEANING_TEMPLATES: dict[str, str] = {
         "available links and without redundant cycles; values of 0 identify those "
         "outside that skeleton. This is a binary indicator, not a ranking."
     ),
+    "modularity_backbone": (
+        "Higher scores mean removing the {nodes} changes the network's community "
+        "structure more, either by weakening its communities or by sharpening them; "
+        "lower scores mean the communities barely change without them."
+    ),
     "multiple_linkage": (
         "Values of 1 identify {edges} included in the locally strongest set of one or "
         "both connected {nodes}; values of 0 mean neither includes them. This is a "
@@ -196,6 +208,7 @@ METHOD_APPROACHES: dict[str, tuple[str, ...]] = {
     "disparity": ("statistical",),
     "doubly_stochastic": ("structural",),
     "edge_betweenness": ("structural", "shortest_paths"),
+    "ecm": ("statistical",),
     "edge_weight": ("direct_measure",),
     "glanb": ("statistical", "shortest_paths"),
     "gspar": ("structural",),
@@ -207,6 +220,7 @@ METHOD_APPROACHES: dict[str, tuple[str, ...]] = {
     "marginal_likelihood": ("statistical",),
     "noise_corrected": ("statistical",),
     "maximum_spanning_forest": ("structural",),
+    "modularity_backbone": ("structural",),
     "multiple_linkage": ("structural",),
     "node_betweenness": ("structural", "shortest_paths"),
     "node_degree": ("direct_measure",),
@@ -244,6 +258,7 @@ BINARY_SELECTION_METHODS = {
 WEIGHT_PARAMETER_METHODS = {
     "disparity",
     "doubly_stochastic",
+    "ecm",
     "edge_betweenness",
     "edge_weight",
     "glanb",
@@ -255,6 +270,7 @@ WEIGHT_PARAMETER_METHODS = {
     "marginal_likelihood",
     "noise_corrected",
     "maximum_spanning_forest",
+    "modularity_backbone",
     "multiple_linkage",
     "node_betweenness",
     "node_strength",
@@ -609,6 +625,17 @@ METHOD_PARAMETER_GUIDANCE: dict[tuple[str, str], dict[str, object]] = {
             "left": "seed 7",
             "center": "run again",
             "right": "same scores",
+        },
+    },
+    ("modularity_backbone", "random_state"): {
+        "description": (
+            "Use the same seed to find the same communities, and so the same scores."
+        ),
+        "illustration": {
+            "kind": "repeat",
+            "left": "seed 7",
+            "center": "run again",
+            "right": "same communities",
         },
     },
     ("link_prediction_iforest", "bootstrap"): {
@@ -2168,6 +2195,17 @@ def _method_controls(
                 ),
             ]
         )
+    if name == "modularity_backbone":
+        controls.append(
+            _number_control(
+                "random_state",
+                "Random seed",
+                0,
+                minimum=0.0,
+                step=1.0,
+                advanced=True,
+            )
+        )
     if name in DISTANCE_TRANSFORM_METHODS:
         controls.append(
             _select_control(
@@ -2475,6 +2513,12 @@ def _guided_method_parameters(
                 default=1.0,
                 field="epsilon",
             )
+    if method_name == "modularity_backbone":
+        parameters["random_state"] = _integer_number(
+            controls.get("random_state"),
+            default=0,
+            field="random_state",
+        )
     if method_name in DISTANCE_TRANSFORM_METHODS and weight_column is not None:
         parameters["distance_transform"] = _option(
             controls.get("distance_transform"),
@@ -3492,6 +3536,7 @@ def _filter_reason(filter_name: str, output_type: str, method_name: str) -> str:
 
 def _friendly_label(name: str) -> str:
     overrides = {
+        "ecm": "ECM",
         "glanb": "GLANB",
         "gspar": "GSPAR",
         "h_backbone": "h-Backbone",

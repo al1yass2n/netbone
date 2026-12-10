@@ -1,7 +1,7 @@
 # Install Netbone
 
 Use Python 3.11 or later. The distribution and import are both named
-`netbone`. The core dependencies are NetworkX and pandas.
+`netbone`. The core dependencies are NetworkX, NumPy, and pandas.
 
 ## Install from PyPI
 

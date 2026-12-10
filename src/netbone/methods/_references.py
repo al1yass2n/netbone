@@ -333,6 +333,91 @@ METHOD_PAPERS: Mapping[str, tuple[Paper, ...]] = MappingProxyType(
                 doi="10.1080/0022250X.2001.9990249",
             ),
         ),
+        "modularity_backbone": (
+            Paper(
+                authors=(
+                    ("Rajeh", "S."),
+                    ("Savonnet", "M."),
+                    ("Leclercq", "E."),
+                    ("Cherifi", "H."),
+                ),
+                year=2022,
+                title=(
+                    "Modularity-based backbone extraction in weighted complex networks"
+                ),
+                booktitle="Network Science (NetSci-X 2022)",
+                series="Lecture Notes in Computer Science",
+                volume="13197",
+                publisher="Springer",
+                doi="10.1007/978-3-030-97240-0_6",
+            ),
+            Paper(
+                authors=(
+                    ("Magelinski", "T."),
+                    ("Bartulovic", "M."),
+                    ("Carley", "K. M."),
+                ),
+                year=2021,
+                title=(
+                    "Measuring node contribution to community structure with "
+                    "modularity vitality"
+                ),
+                journal="IEEE Transactions on Network Science and Engineering",
+                volume="8",
+                number="1",
+                pages="707–723",
+                doi="10.1109/TNSE.2020.3049068",
+            ),
+            Paper(
+                authors=(
+                    ("Blondel", "V. D."),
+                    ("Guillaume", "J.-L."),
+                    ("Lambiotte", "R."),
+                    ("Lefebvre", "E."),
+                ),
+                year=2008,
+                title="Fast unfolding of communities in large networks",
+                journal="Journal of Statistical Mechanics: Theory and Experiment",
+                volume="2008",
+                number="10",
+                pages="P10008",
+                doi="10.1088/1742-5468/2008/10/P10008",
+            ),
+        ),
+        "ecm": (
+            Paper(
+                authors=(
+                    ("Gemmetto", "V."),
+                    ("Cardillo", "A."),
+                    ("Garlaschelli", "D."),
+                ),
+                year=2017,
+                title=(
+                    "Irreducible network backbones: Unbiased graph filtering via "
+                    "maximum entropy"
+                ),
+                journal="arXiv preprint arXiv:1706.00230",
+                doi="10.48550/arXiv.1706.00230",
+            ),
+            Paper(
+                authors=(
+                    ("Mastrandrea", "R."),
+                    ("Squartini", "T."),
+                    ("Fagiolo", "G."),
+                    ("Garlaschelli", "D."),
+                ),
+                year=2014,
+                title=(
+                    "Enhanced reconstruction of weighted networks from strengths "
+                    "and degrees"
+                ),
+                journal="New Journal of Physics",
+                volume="16",
+                number="4",
+                pages="043022",
+                doi="10.1088/1367-2630/16/4/043022",
+            ),
+        ),
     }
 )
 
