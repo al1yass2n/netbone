@@ -16,6 +16,40 @@ from netbone._references import reference_metadata as _reference_metadata
 
 PNAS = "Proceedings of the National Academy of Sciences"
 
+_DISTANCE_BACKBONE_PAPERS: tuple[Paper, ...] = (
+    Paper(
+        authors=(("Simas", "T."), ("Correia", "R. B."), ("Rocha", "L. M.")),
+        year=2021,
+        title="The distance backbone of complex networks",
+        journal="Journal of Complex Networks",
+        volume="9",
+        number="6",
+        pages="cnab021",
+        doi="10.1093/comnet/cnab021",
+    ),
+    Paper(
+        authors=(("Simas", "T."), ("Rocha", "L. M.")),
+        year=2015,
+        title="Distance closures on complex networks",
+        journal="Network Science",
+        volume="3",
+        number="2",
+        pages="227–268",
+        doi="10.1017/nws.2015.11",
+    ),
+    Paper(
+        authors=(("Costa", "F. X."), ("Correia", "R. B."), ("Rocha", "L. M.")),
+        year=2023,
+        title="The distance backbone of directed networks",
+        booktitle="Complex Networks and Their Applications XI",
+        series="Studies in Computational Intelligence",
+        volume="1078",
+        pages="135–147",
+        publisher="Springer",
+        doi="10.1007/978-3-031-21131-7_11",
+    ),
+)
+
 METHOD_PAPERS: Mapping[str, tuple[Paper, ...]] = MappingProxyType(
     {
         "edge_weight": (),
@@ -418,6 +452,8 @@ METHOD_PAPERS: Mapping[str, tuple[Paper, ...]] = MappingProxyType(
                 doi="10.1088/1367-2630/16/4/043022",
             ),
         ),
+        "metric_distance_backbone": _DISTANCE_BACKBONE_PAPERS,
+        "ultrametric_distance_backbone": _DISTANCE_BACKBONE_PAPERS,
     }
 )
 

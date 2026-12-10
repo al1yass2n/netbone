@@ -175,7 +175,7 @@ networks*. Scientific Reports, 13, Article 17000.
 ## Credits
 
 Netbone implements each method from its published papers, which every method
-page cites. Three methods also have well-known original implementations that
+page cites. Five methods also have well-known original implementations that
 earlier Netbone versions built on, and we thank their authors:
 
 - Marginal Likelihood: Navid Dianati's
@@ -183,6 +183,8 @@ earlier Netbone versions built on, and we thank their authors:
 - Doubly Stochastic: Michele Coscia's
   [backboning code](https://www.michelecoscia.com/?page_id=287).
 - ECM: deklanw's [maxent_graph](https://github.com/deklanw/maxent_graph).
+- Metric and Ultrametric Distance Backbones: Rion Brattig Correia and Felipe
+  Xavier Costa's [distanceclosure](https://github.com/CASCI-lab/distanceclosure).
 
 The web app bundles React, React DOM, Scheduler, and Lucide icons. Their
 license texts ship with the package in

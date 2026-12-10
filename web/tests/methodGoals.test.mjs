@@ -10,7 +10,7 @@ test("every documented method has a distinct goal and explains both retained ite
       const name = file.slice(0, -3);
       return { name, label: name.replaceAll("_", " "), target: name.startsWith("node_") || name === "modularity_backbone" ? "node" : "edge" };
     });
-  assert.ok(catalog.length >= 22);
+  assert.ok(catalog.length >= 24);
   const goals = new Set();
   for (const method of catalog) {
     const details = methodGoalDetails(method);
