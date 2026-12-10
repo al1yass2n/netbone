@@ -1,0 +1,44 @@
+name: Mirror to GitLab
+
+# On each release, copy the released code and all tags to GitLab.
+# GitLab is a read-only copy: changes made only on GitLab are overwritten.
+
+on:
+  release:
+    types: [published]   # a new release goes out
+  workflow_dispatch:     # run by hand from the Actions tab
+
+concurrency:
+  group: mirror-gitlab
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone the repository from GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --bare \
+            "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" repo.git
+
+      - name: Push the release and tags to GitLab
+        working-directory: repo.git
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+          GITLAB_REPO: gitlab.liris.cnrs.fr/coregraphie/netbone.git
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          # Run by hand: use the newest release tag on main.
+          TAG="${RELEASE_TAG:-$(git describe --tags --abbrev=0 main)}"
+          echo "Mirroring $TAG"
+          # "+" forces main to match GitHub. Tags are never forced, so an
+          # existing GitLab tag (for example legacy-final) is never overwritten.
+          git push \
+            "https://oauth2:${GITLAB_TOKEN}@${GITLAB_REPO}" \
+            "+${TAG}^{commit}:refs/heads/main" \
+            'refs/tags/*:refs/tags/*'
