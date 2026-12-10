@@ -47,9 +47,11 @@ nav:
       - Marginal Likelihood: methods/marginal_likelihood.md
       - Noise Corrected: methods/noise_corrected.md
       - GLANB: methods/glanb.md
+      - ECM: methods/ecm.md
       - Node Degree: methods/node_degree.md
       - Node Strength: methods/node_strength.md
       - Node Betweenness: methods/node_betweenness.md
+      - Modularity Backbone: methods/modularity_backbone.md
   - Filters:
       - Threshold: filters/threshold.md
       - Fraction: filters/fraction.md

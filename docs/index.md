@@ -175,13 +175,14 @@ networks*. Scientific Reports, 13, Article 17000.
 ## Credits
 
 Netbone implements each method from its published papers, which every method
-page cites. Two methods also have well-known original implementations that
+page cites. Three methods also have well-known original implementations that
 earlier Netbone versions built on, and we thank their authors:
 
 - Marginal Likelihood: Navid Dianati's
   [GraphPruning](https://github.com/naviddianati/GraphPruning).
 - Doubly Stochastic: Michele Coscia's
   [backboning code](https://www.michelecoscia.com/?page_id=287).
+- ECM: deklanw's [maxent_graph](https://github.com/deklanw/maxent_graph).
 
 The web app bundles React, React DOM, Scheduler, and Lucide icons. Their
 license texts ship with the package in

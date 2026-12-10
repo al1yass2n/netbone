@@ -1,5 +1,24 @@
 # Release notes
 
+## Unreleased
+
+### Added
+
+- [Modularity Backbone](methods/modularity_backbone.md)
+  (`modularity_backbone`) ranks nodes by how much modularity changes when
+  they are removed. The default `vitality="absolute"` ranks every node that
+  shapes the communities. `vitality="signed"` keeps the sign, so nodes inside
+  communities rank high and nodes that link communities rank low.
+- [Enhanced Configuration Model](methods/ecm.md) (`ecm`) tests each edge
+  weight against a random network that keeps every node's degree and
+  strength. It needs whole-number weights and reports p-values.
+- Both methods were in 0.2.3 and are now rewritten for the pipeline API. Both
+  are in the web app, with method pages in the docs.
+
+### Changed
+
+- NumPy is now a declared dependency. It was already installed with pandas.
+
 ## 0.3.0 (2026-12-03)
 
 Netbone 0.3.0 is a rewrite. It replaces the

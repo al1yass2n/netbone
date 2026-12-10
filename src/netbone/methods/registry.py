@@ -13,6 +13,7 @@ from netbone.methods.doubly_stochastic import (
     DOUBLY_STOCHASTIC_METADATA,
     compute_doubly_stochastic,
 )
+from netbone.methods.ecm import ECM_METADATA, compute_ecm
 from netbone.methods.edge_betweenness import (
     EDGE_BETWEENNESS_METADATA,
     compute_edge_betweenness,
@@ -41,6 +42,10 @@ from netbone.methods.marginal_likelihood import (
 from netbone.methods.maximum_spanning_forest import (
     MAXIMUM_SPANNING_FOREST_METADATA,
     compute_maximum_spanning_forest,
+)
+from netbone.methods.modularity_backbone import (
+    MODULARITY_BACKBONE_METADATA,
+    compute_modularity_backbone,
 )
 from netbone.methods.multiple_linkage import (
     MULTIPLE_LINKAGE_METADATA,
@@ -682,6 +687,57 @@ def _compute_marginal_likelihood(
     return compute_marginal_likelihood(network, weight=weight)
 
 
+def _compute_ecm(
+    network: Network,
+    parameters: Mapping[str, object],
+) -> MethodResult:
+    _reject_unknown_parameters(
+        "ecm", parameters, {"max_iterations", "tolerance", "weight"}
+    )
+    weight = parameters.get("weight")
+    tolerance = parameters.get("tolerance", 1e-8)
+    max_iterations = parameters.get("max_iterations", 200)
+    if not isinstance(weight, str):
+        raise ConfigurationError("ecm parameter 'weight' must be a string.")
+    if not isinstance(tolerance, float | int) or isinstance(tolerance, bool):
+        raise ConfigurationError("ecm parameter 'tolerance' must be numeric.")
+    if not isinstance(max_iterations, int) or isinstance(max_iterations, bool):
+        raise ConfigurationError("ecm parameter 'max_iterations' must be an integer.")
+    return compute_ecm(
+        network,
+        weight=weight,
+        tolerance=float(tolerance),
+        max_iterations=max_iterations,
+    )
+
+
+def _compute_modularity_backbone(
+    network: Network,
+    parameters: Mapping[str, object],
+) -> MethodResult:
+    _reject_unknown_parameters(
+        "modularity_backbone", parameters, {"random_state", "vitality", "weight"}
+    )
+    weight = parameters.get("weight")
+    random_state = parameters.get("random_state", 0)
+    vitality = parameters.get("vitality", "absolute")
+    if weight is not None and not isinstance(weight, str):
+        raise ConfigurationError(
+            "modularity_backbone parameter 'weight' must be a string or None."
+        )
+    if not isinstance(random_state, int) or isinstance(random_state, bool):
+        raise ConfigurationError(
+            "modularity_backbone parameter 'random_state' must be an integer."
+        )
+    if not isinstance(vitality, str):
+        raise ConfigurationError(
+            "modularity_backbone parameter 'vitality' must be a string."
+        )
+    return compute_modularity_backbone(
+        network, weight=weight, random_state=random_state, vitality=vitality
+    )
+
+
 def _compute_maximum_spanning_forest(
     network: Network,
     parameters: Mapping[str, object],
@@ -800,6 +856,11 @@ def _compute_primary_linkage(
 
 
 _METHODS: dict[str, MethodDefinition] = {
+    "ecm": MethodDefinition(
+        name="ecm",
+        metadata=ECM_METADATA,
+        compute=_compute_ecm,
+    ),
     "edge_weight": MethodDefinition(
         name="edge_weight",
         metadata=EDGE_WEIGHT_METADATA,
@@ -869,6 +930,11 @@ _METHODS: dict[str, MethodDefinition] = {
         name="noise_corrected",
         metadata=NOISE_CORRECTED_METADATA,
         compute=_compute_noise_corrected,
+    ),
+    "modularity_backbone": MethodDefinition(
+        name="modularity_backbone",
+        metadata=MODULARITY_BACKBONE_METADATA,
+        compute=_compute_modularity_backbone,
     ),
     "multiple_linkage": MethodDefinition(
         name="multiple_linkage",
