@@ -27,8 +27,8 @@ interface Props extends SweepEnvironment {
   onBack: () => void;
 }
 
-export function SweepWorkspace({ schema, method, filterName, directed, weighted, positiveIntegerWeights, weightSign, basePayload, initialConfiguration, onBack }: Props) {
-  const environment = { directed, weighted, positiveIntegerWeights, weightSign };
+export function SweepWorkspace({ schema, method, filterName, directed, weighted, positiveIntegerWeights, weightSign, weightMeaning, basePayload, initialConfiguration, onBack }: Props) {
+  const environment = { directed, weighted, positiveIntegerWeights, weightSign, weightMeaning };
   const baseMethod = schema.methods.find((item) => item.name === method.name && methodIsCompatible(item, environment))
     ?? schema.methods.find((item) => methodIsCompatible(item, environment)) ?? method;
   const baseFilter = baseMethod.name === method.name ? filterName : baseMethod.recommended_filter;

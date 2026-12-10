@@ -12,9 +12,9 @@ import pandas as pd
 
 from netbone.exceptions import ConfigurationError, ValidationError
 from netbone.methods._references import reference_metadata
+from netbone.methods._utils import WEIGHT_MEANING_AWARE
 from netbone.methods.link_prediction import (
     DIRECTED_SEMANTICS_WARNING,
-    DISTANCE_TRANSFORMS,
     LINK_PREDICTION_METADATA,
     SIMILARITIES,
     compute_link_prediction,
@@ -44,8 +44,7 @@ LINK_PREDICTION_IFOREST_METADATA: dict[str, object] = {
     "similarity_options": tuple(sorted(SIMILARITIES)),
     "default_weight": "auto",
     "default_weight_alpha": 1.0,
-    "default_distance_transform": "inverse",
-    "distance_transform_options": tuple(sorted(DISTANCE_TRANSFORMS)),
+    "weight_meanings": WEIGHT_MEANING_AWARE,
     "default_epsilon": 1.0,
     "default_n_estimators": 100,
     "default_max_samples": "auto",
@@ -66,7 +65,6 @@ def compute_link_prediction_iforest(
     epsilon: float = 1.0,
     weight: str | None = None,
     weight_alpha: float = 1.0,
-    distance_transform: str = "inverse",
     n_estimators: int = 100,
     max_samples: str | int | float = "auto",
     max_features: int | float = 1.0,
@@ -102,7 +100,6 @@ def compute_link_prediction_iforest(
                 epsilon=epsilon,
                 weight=weight,
                 weight_alpha=weight_alpha,
-                distance_transform=distance_transform,
             )
         except ValidationError as exc:
             message = str(exc).replace(
@@ -159,7 +156,6 @@ def compute_link_prediction_iforest(
     if weight is not None:
         parameters["weight"] = weight
         parameters["weight_alpha"] = float(weight_alpha)
-        parameters["distance_transform"] = distance_transform
     if "local_path" in similarity_names:
         parameters["epsilon"] = float(epsilon)
 

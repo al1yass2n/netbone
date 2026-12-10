@@ -45,6 +45,7 @@ def test_public_exports_are_intentional() -> None:
         "score",
         "save_experiment",
         "sweep",
+        "to_distance",
         "to_undirected",
     }
 
@@ -119,13 +120,12 @@ def test_public_discovery_api_lists_methods_and_filters() -> None:
     assert nb.describe_method("link_prediction")["default_filter"] == "fraction"
     assert nb.describe_method("link_prediction")["default_weight"] == "auto"
     assert nb.describe_method("link_prediction")["default_weight_alpha"] == 1.0
-    assert nb.describe_method("link_prediction")["default_distance_transform"] == (
-        "inverse"
+    assert nb.describe_method("link_prediction")["weight_meanings"] == (
+        "distance",
+        "strength",
     )
-    assert nb.describe_method("link_prediction")["distance_transform_options"] == (
-        "identity",
-        "inverse",
-    )
+    assert nb.describe_method("disparity")["weight_meanings"] == ("strength",)
+    assert nb.describe_method("gspar")["weight_meanings"] == ()
     assert nb.describe_method("link_prediction")["requires_positive_weights"] is True
     assert nb.describe_method("link_prediction")["requires_fraction_direction"] is True
     assert nb.describe_method("link_prediction")["supports_directed"] is True

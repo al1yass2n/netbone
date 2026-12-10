@@ -45,10 +45,7 @@ def build_demo(destination: Path) -> None:
         scores[method] = score_payload(
             {
                 **dataset,
-                "guided": {
-                    "method": method,
-                    "controls": {"distance_transform": "inverse"},
-                },
+                "guided": {"method": method},
             }
         )
         for fraction in FRACTIONS:

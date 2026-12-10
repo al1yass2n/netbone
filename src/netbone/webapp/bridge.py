@@ -29,6 +29,8 @@ from netbone.io import (
     duplicate_edge_message,
     split_whitespace_fields,
 )
+from netbone.network import WEIGHT_MEANINGS, with_weight_meaning
+from netbone.pipeline import recorded_config
 
 MAX_STATISTICS_ROWS = 250
 MAX_GRAPH_EDGES = 1000
@@ -303,17 +305,6 @@ WEIGHT_PARAMETER_METHODS = {
     "ultrametric_distance_backbone",
 }
 
-DISTANCE_TRANSFORM_METHODS = {
-    "edge_betweenness",
-    "h_backbone",
-    "link_prediction",
-    "link_prediction_iforest",
-    "link_salience",
-    "metric_distance_backbone",
-    "node_betweenness",
-    "ultrametric_distance_backbone",
-}
-
 P_VALUE_AGGREGATION_METHODS = {"disparity", "lans"}
 FILTER_NAMES = {"default", "fraction", "significance", "threshold"}
 
@@ -512,43 +503,6 @@ METHOD_CONTROL_GUIDANCE: dict[str, dict[str, object]] = {
                     "active": "low",
                     "left": "low retained",
                     "right": "high",
-                },
-            },
-        },
-    },
-    "distance_transform": {
-        "description": (
-            "Tell shortest-path calculations whether larger weights mean stronger "
-            "connections or longer distances."
-        ),
-        "options": {
-            "inverse": {
-                "description": (
-                    "Treat weight as connection strength and use its reciprocal as "
-                    "path distance."
-                ),
-                "illustration": {
-                    "kind": "endpoint",
-                    "left": "u",
-                    "left_value": "source",
-                    "rule": "w=5 -> 1/w",
-                    "right": "v",
-                    "right_value": "target",
-                    "result": "distance = 0.20",
-                },
-            },
-            "identity": {
-                "description": (
-                    "Treat the selected weight attribute as an existing path distance."
-                ),
-                "illustration": {
-                    "kind": "endpoint",
-                    "left": "u",
-                    "left_value": "source",
-                    "rule": "w=5 -> as-is",
-                    "right": "v",
-                    "right_value": "target",
-                    "result": "distance = 5",
                 },
             },
         },
@@ -955,7 +909,7 @@ def score_payload(payload: object) -> dict[str, JsonValue]:
     score_id = _cache_scores(
         network, scores, configured_pipeline, weight=_input_weight(payload)
     )
-    pipeline_config = configured_pipeline.to_dict()
+    pipeline_config = recorded_config(configured_pipeline, scores)
     temporal_aggregation = _temporal_aggregation_metadata(network.metadata)
     direction_conversion = _direction_conversion_metadata(network.metadata)
     return {
@@ -1529,7 +1483,9 @@ def _filtered_result(
         strategy=filter_name,
         **filter_parameters,
     )
-    config = entry.pipeline.filter(filter_name, **filter_parameters).to_dict()
+    config = recorded_config(
+        entry.pipeline.filter(filter_name, **filter_parameters), entry.scores
+    )
     return replace(result, pipeline_config=config), score_id, entry
 
 
@@ -1863,6 +1819,8 @@ def _method_card(name: str, metadata: Mapping[str, object]) -> dict[str, object]
             metadata.get("requires_nonnegative_weights", False)
         ),
         "supports_weighted": bool(metadata.get("supports_weighted", False)),
+        "reads_weights": metadata.get("weight_mode", "ignored") != "ignored",
+        "weight_meanings": list(_metadata_tuple(metadata, "weight_meanings")),
         "supports_directed": bool(metadata.get("supports_directed", False)),
         "directed_semantics": metadata.get("directed_semantics"),
         "recommended_filter": default_filter,
@@ -2276,19 +2234,6 @@ def _method_controls(
                 advanced=True,
             )
         )
-    if name in DISTANCE_TRANSFORM_METHODS:
-        controls.append(
-            _select_control(
-                "distance_transform",
-                "Weight means",
-                "inverse",
-                (
-                    ("inverse", "larger weight is closer"),
-                    ("identity", "weight is already distance"),
-                ),
-                advanced=True,
-            )
-        )
     if name in {"edge_betweenness", "node_betweenness"}:
         controls.append(
             _checkbox_control(
@@ -2448,6 +2393,22 @@ def _guided_score_config(
     return method_name, method_parameters
 
 
+def _weight_meaning(payload: Mapping[object, object]) -> str:
+    return _option(
+        payload.get("weight_meaning"),
+        allowed=set(WEIGHT_MEANINGS),
+        default="strength",
+        field="weight_meaning",
+    )
+
+
+def _metadata_tuple(metadata: Mapping[str, object], key: str) -> tuple[str, ...]:
+    value = metadata.get(key, ())
+    if not isinstance(value, list | tuple):
+        return ()
+    return tuple(str(item) for item in value)
+
+
 def _input_weight(payload: Mapping[object, object]) -> str | None:
     if _data_mode(payload) == "temporal":
         return "weight"
@@ -2594,13 +2555,6 @@ def _guided_method_parameters(
             controls.get("random_state"),
             default=0,
             field="random_state",
-        )
-    if method_name in DISTANCE_TRANSFORM_METHODS and weight_column is not None:
-        parameters["distance_transform"] = _option(
-            controls.get("distance_transform"),
-            allowed={"inverse", "identity"},
-            default="inverse",
-            field="distance_transform",
         )
     if method_name in {"edge_betweenness", "node_betweenness"}:
         parameters["normalized"] = _boolean(
@@ -2750,6 +2704,7 @@ def _graphml_data_from_payload(payload: Mapping[object, object]) -> dict[str, An
         network = nb.from_graphml(graphml_path, context=context)
 
     source_directed = network.directed
+    network = with_weight_meaning(network, _weight_meaning(payload))
     network, direction_handling = _apply_direction_handling(network, payload)
     graph = network.to_original_graph()
     if graph.number_of_edges() == 0:
@@ -2870,6 +2825,11 @@ def _temporal_data_from_payload(payload: Mapping[object, object]) -> dict[str, A
             )
             network = nb.aggregate_temporal(temporal_network, config=config)
 
+    if _weight_meaning(payload) != "strength":
+        raise ValidationError(
+            "Temporal weights add up activity over time, so they are strengths. "
+            "Use weight_meaning 'strength' for temporal input."
+        )
     source_directed = temporal_network.directed
     network, direction_handling = _apply_direction_handling(network, payload)
     temporal_aggregation = _temporal_aggregation_metadata(network.metadata)
@@ -3102,6 +3062,7 @@ def _csv_graph_from_payload(payload: Mapping[object, object]) -> dict[str, Any]:
     if graph.number_of_edges() == 0:
         raise ValidationError("CSV input must contain at least one edge.")
     network = nb.from_graph(graph, context=context)
+    network = with_weight_meaning(network, _weight_meaning(payload))
     network, direction_handling = _apply_direction_handling(network, payload)
     graph = network.to_original_graph()
     return {

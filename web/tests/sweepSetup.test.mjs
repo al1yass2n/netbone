@@ -12,8 +12,6 @@ const schema = {
     methods: {
       [method]: [
         { name: "n_estimators", label: "Isolation trees", control: "number", default: 100, min: 1, step: 1 },
-        { name: "distance_transform", label: "Weight means", control: "select", default: "inverse",
-          options: [{ value: "inverse", label: "Strength" }, { value: "identity", label: "Distance" }] },
       ],
     },
     filters: {
@@ -99,7 +97,7 @@ test("invalid fractions, integer settings, and identical fractions are rejected"
   assert.match(compileSweep([draft], schema, environment).error, /valid values for isolation trees/);
 });
 
-test("cutoffs follow score units and weight-only settings are omitted for unweighted data", () => {
+test("cutoffs follow score units on unweighted data", () => {
   const unweighted = { ...environment, weighted: false };
   const draft = newSweepDraft(1, method, "threshold", schema, unweighted);
   assert.deepEqual(sweepSettings(draft, schema, unweighted).map((setting) => setting.key), ["filter.value", "method.n_estimators"]);

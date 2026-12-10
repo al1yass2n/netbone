@@ -21,3 +21,15 @@ test("the context describes the selected meaning and omits it for unweighted inp
     if (example.data.mode === "temporal" || example.data.weight) assert.ok(example.context.weightSemantics);
   }
 });
+
+test("temporal weights are always strengths, whatever the saved choice", async () => {
+  const { buildPayload, effectiveWeightMeaning } = await import("../src/utils.ts");
+  const distance = { ...defaultContext, weightSemantics: "distance" };
+  const temporal = { ...emptyDataDraft, mode: "temporal", weight: "" };
+  const csv = { ...emptyDataDraft, weight: "weight" };
+  assert.equal(effectiveWeightMeaning(temporal, distance), "strength");
+  assert.equal(effectiveWeightMeaning(csv, distance), "distance");
+  assert.equal(buildPayload(temporal, distance, null, "fraction", {}).weight_meaning, "strength");
+  assert.equal(buildPayload(csv, distance, null, "fraction", {}).weight_meaning, "distance");
+  assert.match(contextSummary(temporal, distance, false), /stronger or more frequent/);
+});

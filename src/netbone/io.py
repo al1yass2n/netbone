@@ -15,7 +15,13 @@ import networkx as nx
 import pandas as pd
 
 from netbone.exceptions import CompatibilityError, ValidationError
-from netbone.network import Network, normalize_edgelist_graph, normalize_loaded_graph
+from netbone.network import (
+    Network,
+    WeightMeaning,
+    normalize_edgelist_graph,
+    normalize_loaded_graph,
+    weight_meaning_metadata,
+)
 from netbone.temporal.model import EVENT_COLUMNS, TemporalNetwork
 
 TemporalTime: TypeAlias = int | float | pd.Timestamp
@@ -203,6 +209,7 @@ def from_edgelist(
     delimiter: str = ",",
     context: str | None = None,
     directed: bool = False,
+    weight_meaning: WeightMeaning | None = None,
 ) -> Network:
     """Load a CSV or delimiter-separated edge list into a `Network`.
 
@@ -218,12 +225,24 @@ def from_edgelist(
         context: Optional user-supplied context retained in result metadata.
         directed: Whether source-to-target order defines directed arcs. When
             false, reversed rows are duplicate undirected edges.
+        weight_meaning: What the weights mean. ``"strength"`` (the default)
+            when larger weights mean stronger links, such as trade volume or
+            contact counts. ``"distance"`` when larger weights mean longer or
+            costlier links, such as travel time. Methods that follow shortest
+            paths read it from the network; see `netbone.to_distance` to
+            convert strengths into distances.
 
     Raises:
         ValidationError: If required columns are missing, ids are missing, edge
-            weights are invalid, an edge is repeated, or the file has no rows.
+            weights are invalid, an edge is repeated, the file has no rows, or
+            `weight_meaning` is unknown.
     """
 
+    meaning_metadata: dict[str, object] = (
+        {"weight_meaning": "strength"}
+        if weight_meaning is None
+        else weight_meaning_metadata(weight_meaning, function="from_edgelist")
+    )
     edge_path = Path(path)
     try:
         table = _read_table(
@@ -318,7 +337,7 @@ def from_edgelist(
         seen_edges[edge_key] = (row_number, source_value, target_value)
         graph.add_edge(source_value, target_value, **edge_attributes)
 
-    metadata = (
+    metadata: dict[str, object] = (
         {
             "edge_weight_original_column": weight,
             "canonical_weight_attribute": "weight",
@@ -326,6 +345,7 @@ def from_edgelist(
         if weight is not None
         else {}
     )
+    metadata.update(meaning_metadata)
     return normalize_edgelist_graph(
         graph,
         context=context,
@@ -338,19 +358,31 @@ def from_graphml(
     path: str | Path,
     *,
     context: str | None = None,
+    weight_meaning: WeightMeaning | None = None,
 ) -> Network:
     """Load a GraphML file into a validated `Network`.
 
     Args:
         path: GraphML file path to read.
         context: Optional user-supplied context retained in result metadata.
+        weight_meaning: What the edge weights mean: ``"strength"`` or
+            ``"distance"``. See `from_edgelist`. When omitted, the meaning a
+            Netbone export stored in the file is used, and strength otherwise.
 
     Raises:
-        ValidationError: If the file does not exist or cannot be parsed.
+        ValidationError: If the file does not exist, cannot be parsed, or
+            `weight_meaning` is unknown.
         CompatibilityError: If the loaded graph type is unsupported by this
             release.
     """
 
+    meaning_metadata: dict[str, object] = (
+        {"format": "graphml"}
+        if weight_meaning is None
+        else weight_meaning_metadata(
+            weight_meaning, function="from_graphml", metadata={"format": "graphml"}
+        )
+    )
     graphml_path = Path(path)
     try:
         graph = nx.read_graphml(graphml_path)
@@ -365,7 +397,7 @@ def from_graphml(
         graph,
         context=context,
         source_path=graphml_path,
-        metadata={"format": "graphml"},
+        metadata=meaning_metadata,
     )
 
 

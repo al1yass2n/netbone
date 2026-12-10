@@ -43,6 +43,7 @@ export interface SweepEnvironment {
   weighted: boolean;
   positiveIntegerWeights?: boolean;
   weightSign?: WeightSign | null;
+  weightMeaning?: "" | "strength" | "distance";
 }
 
 export function record(value: JsonValue | undefined): JsonRecord | undefined {
@@ -61,13 +62,12 @@ export function isControlShown(control: ControlSpec, valueOf: (name: string) => 
     || Object.entries(control.shown_when).every(([name, expected]) => String(valueOf(name) ?? "") === String(expected));
 }
 
-export function sweepSettings(draft: SweepDraft, schema: UiSchema, { directed, weighted }: SweepEnvironment): SweepSetting[] {
+export function sweepSettings(draft: SweepDraft, schema: UiSchema, { directed }: SweepEnvironment): SweepSetting[] {
   const method = schema.methods.find((item) => item.name === draft.method);
   const methodControls = (schema.controls.methods[draft.method] || []).filter(
     (control) => !control.disabled && control.control !== "notice"
       && !(directed && control.ignored_when_directed)
       && !(!directed && control.ignored_when_undirected)
-      && !(control.name === "distance_transform" && !weighted)
       && control.name !== "link_prediction_mode" && !control.name.startsWith("iforest_similarity_"),
   ).map((control) => withDirectedOnlyOptions(control, directed));
   const filterControls = (schema.controls.filters[draft.filter] || []).filter(

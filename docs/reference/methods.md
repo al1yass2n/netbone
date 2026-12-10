@@ -67,9 +67,13 @@ Every method that can read weights defaults to `weight="auto"`:
 Pass `weight=None` to ignore weights, or `weight="duration"` to use another
 attribute. The resolved value is recorded in `result.parameters["weight"]`, so
 saved results show what was used. When auto picks weights for a shortest-path
-method, a warning reminds you that `distance_transform="inverse"` reads larger
-weights as stronger, closer ties. Pass `distance_transform="identity"` if
-larger weights mean longer or costlier links. `nb.describe_method(name)` reports
+method on a strength network, a warning reminds you that larger weights are
+read as stronger, closer ties. The warning is left out when you chose
+`weight_meaning="strength"` when loading the network. If larger weights mean longer or costlier links,
+load the network with `weight_meaning="distance"`; see
+[what the weights mean](../python/inputs.md#say-what-the-weights-mean).
+Methods that read weights only as strengths refuse a distance network unless
+you pass `allow_distance=True`. `nb.describe_method(name)` reports
 `weight_mode` as `"required"`, `"optional"`, or `"ignored"`. Methods that
 ignore weights, such as GSPAR and Node Degree, still accept `weight=None` and
 `weight="auto"`, so one loop can pass the same weight to every method. Naming

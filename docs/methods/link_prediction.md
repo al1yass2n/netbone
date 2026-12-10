@@ -36,9 +36,8 @@ well-supported links or `"lower"` to keep links with weak structural support.
 | --- | --- | --- |
 | `similarity` | required | `"preferential_attachment"`, `"shortest_path"`, or `"local_path"`. |
 | `epsilon` | `1.0` | Weight of three-step paths in `"local_path"`. |
-| `weight` | `"auto"` | Edge attribute to read. `"auto"` uses `weight` when every edge has it and runs unweighted otherwise; `None` always runs unweighted. See [how weights are chosen](../reference/methods.md#how-weights-are-chosen). |
+| `weight` | `"auto"` | Edge attribute to read. `"auto"` uses `weight` when every edge has it and runs unweighted otherwise; `None` always runs unweighted. See [how weights are chosen](../reference/methods.md#how-weights-are-chosen). Path lengths follow the network's [weight meaning](../python/inputs.md#say-what-the-weights-mean): `1 / weight` for strengths, the weight itself for distances. |
 | `weight_alpha` | `1.0` | Exponent applied to each weight before scoring. |
-| `distance_transform` | `"inverse"` | `"inverse"` reads larger weights as stronger, closer ties and uses `1 / weight` as path length. `"identity"` reads the weight as a length. |
 
 ## Output columns
 

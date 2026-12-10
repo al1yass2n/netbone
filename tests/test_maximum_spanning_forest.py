@@ -38,7 +38,11 @@ def test_maximum_spanning_forest_scores_membership() -> None:
     assert result.output_type == "score"
     assert result.primary_statistic == "maximum_spanning_forest_selected"
     assert result.preferred_direction == "higher"
-    assert result.parameters == {"weight": "weight", "tie_policy": "stable_edge_id"}
+    assert result.parameters == {
+        "weight": "weight",
+        "tie_policy": "stable_edge_id",
+        "weight_meaning": "strength",
+    }
     assert _selected_by_edge(result) == {
         frozenset(("a", "b")): 1.0,
         frozenset(("b", "c")): 1.0,

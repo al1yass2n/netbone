@@ -45,7 +45,7 @@ def test_link_salience_computes_shortest_path_tree_frequency() -> None:
     assert result.output_type == "score"
     assert result.primary_statistic == "link_salience"
     assert result.preferred_direction == "higher"
-    assert result.parameters["distance_transform"] == "inverse"
+    assert "distance_transform" not in result.parameters
     assert _salience_by_edge(result) == {
         frozenset(("a", "b")): 1.0,
         frozenset(("b", "c")): 1.0,
@@ -104,17 +104,16 @@ def test_directed_graph_rejects_method_without_directed_support() -> None:
         nb.score(graph, method="node_degree")
 
 
-def test_link_salience_identity_transform_uses_weights_as_distances() -> None:
+def test_link_salience_distance_network_uses_weights_as_distances() -> None:
     graph = nx.Graph()
     graph.add_edge("a", "b", weight=1.0)
     graph.add_edge("b", "c", weight=1.0)
     graph.add_edge("a", "c", weight=3.0)
 
     result = nb.score(
-        graph,
+        nb.from_graph(graph, weight_meaning="distance"),
         method="link_salience",
         weight="weight",
-        distance_transform="identity",
     )
 
     assert _salience_by_edge(result) == {

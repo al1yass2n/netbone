@@ -37,6 +37,10 @@ def _review_graph() -> nx.Graph:
     return graph
 
 
+def _distances(graph: nx.Graph) -> nb.Network:
+    return from_graph(graph, weight_meaning="distance")
+
+
 def _rows(result: nb.MethodResult) -> dict[tuple[object, object], dict[str, object]]:
     prefix = f"{result.method_name}_"
     rows = {}
@@ -110,9 +114,8 @@ def _check_against_brute_force(graph: nx.Graph, method: str) -> None:
 
 def test_metric_distance_backbone_review_example() -> None:
     result = nb.score(
-        _review_graph(),
+        _distances(_review_graph()),
         method="metric_distance_backbone",
-        distance_transform="identity",
     )
 
     assert list(result.statistics.columns) == [
@@ -140,9 +143,8 @@ def test_metric_distance_backbone_review_example() -> None:
 
 def test_ultrametric_distance_backbone_review_example_keeps_ties() -> None:
     result = nb.score(
-        _review_graph(),
+        _distances(_review_graph()),
         method="ultrametric_distance_backbone",
-        distance_transform="identity",
     )
 
     rows = {_undirected_key(edge): row for edge, row in _rows(result).items()}
@@ -158,10 +160,7 @@ def test_ultrametric_distance_backbone_review_example_keeps_ties() -> None:
 @pytest.mark.parametrize("method", METHODS)
 def test_default_filter_extracts_the_backbone(method: str) -> None:
     result = (
-        nb.pipeline()
-        .score(method, distance_transform="identity")
-        .filter("default")
-        .run(_review_graph())
+        nb.pipeline().score(method).filter("default").run(_distances(_review_graph()))
     )
 
     kept = {frozenset(edge) for edge in result.graph.edges()}
@@ -176,14 +175,14 @@ def test_distortion_threshold_grows_the_backbone(method: str) -> None:
     for value in (1.0, 1.5, 3.0):
         result = (
             nb.pipeline()
-            .score(method, distance_transform="identity")
+            .score(method)
             .filter(
                 "threshold",
                 statistic=f"{method}_distortion",
                 value=value,
                 operator="less_equal",
             )
-            .run(graph)
+            .run(_distances(graph))
         )
         sizes.append(result.graph.number_of_edges())
     assert sizes == sorted(sizes)
@@ -224,7 +223,6 @@ def test_union_find_matches_dijkstra_for_undirected_ultrametric(seed: int) -> No
             method_name="ultrametric_distance_backbone",
             metadata=ULTRAMETRIC_DISTANCE_BACKBONE_METADATA,
             weight="weight",
-            distance_transform="inverse",
             algorithm=algorithm,
         ).statistics
         for algorithm in ("union_find", "stlp")
@@ -253,11 +251,7 @@ def test_metric_keeps_ties_lost_to_float_rounding() -> None:
     graph.add_edge("a", "c", weight=0.8)
     assert 0.1 + 0.7 < 0.8
 
-    rows = _rows(
-        nb.score(
-            graph, method="metric_distance_backbone", distance_transform="identity"
-        )
-    )
+    rows = _rows(nb.score(_distances(graph), method="metric_distance_backbone"))
 
     assert all(row["selected"] == 1.0 for row in rows.values())
     assert all(row["distortion"] == 1.0 for row in rows.values())
@@ -272,7 +266,7 @@ def test_directed_edges_are_scored_per_direction(method: str) -> None:
     graph.add_edge("a", "c", weight=1.0)
     graph.add_edge("c", "b", weight=1.0)
 
-    rows = _rows(nb.score(graph, method=method, distance_transform="identity"))
+    rows = _rows(nb.score(_distances(graph), method=method))
 
     assert rows[("a", "b")]["selected"] == 0.0
     assert rows[("b", "a")]["selected"] == 1.0
@@ -305,12 +299,12 @@ def test_rejects_non_positive_weights(method: str) -> None:
 
 
 @pytest.mark.parametrize("method", METHODS)
-def test_rejects_unknown_distance_transform(method: str) -> None:
+def test_rejects_removed_distance_transform(method: str) -> None:
     graph = nx.Graph()
     graph.add_edge("a", "b", weight=1.0)
 
-    with pytest.raises(nb.ConfigurationError, match="distance_transform"):
-        nb.score(graph, method=method, distance_transform="log")
+    with pytest.raises(nb.ConfigurationError, match="removed in netbone 0.4.0"):
+        nb.score(graph, method=method, distance_transform="identity")
 
 
 @pytest.mark.parametrize("method", METHODS)
@@ -327,7 +321,7 @@ def test_handles_disconnected_graphs_and_isolated_nodes(method: str) -> None:
     graph.add_edge("x", "y", weight=2.0)
     graph.add_node("lonely")
 
-    rows = _rows(nb.score(graph, method=method, distance_transform="identity"))
+    rows = _rows(nb.score(_distances(graph), method=method))
 
     assert rows[("x", "y")]["selected"] == 1.0
     assert len(rows) == graph.number_of_edges()

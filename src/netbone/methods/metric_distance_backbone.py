@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from netbone.methods._distance_backbone import compute_distance_backbone
 from netbone.methods._references import reference_metadata
-from netbone.methods._utils import DISTANCE_TRANSFORMS
+from netbone.methods._utils import WEIGHT_MEANING_AWARE
 from netbone.network import Network
 from netbone.results import MethodResult
 
@@ -29,8 +29,7 @@ METRIC_DISTANCE_BACKBONE_METADATA: dict[str, object] = {
         "operator": "equal",
     },
     "default_weight": "auto",
-    "default_distance_transform": "inverse",
-    "distance_transform_options": tuple(sorted(DISTANCE_TRANSFORMS)),
+    "weight_meanings": WEIGHT_MEANING_AWARE,
     **reference_metadata("metric_distance_backbone"),
 }
 
@@ -39,7 +38,6 @@ def compute_metric_distance_backbone(
     network: Network,
     *,
     weight: str = "weight",
-    distance_transform: str = "inverse",
 ) -> MethodResult:
     """Mark edges on the metric distance backbone and report their distortion.
 
@@ -55,5 +53,4 @@ def compute_metric_distance_backbone(
         method_name="metric_distance_backbone",
         metadata=METRIC_DISTANCE_BACKBONE_METADATA,
         weight=weight,
-        distance_transform=distance_transform,
     )

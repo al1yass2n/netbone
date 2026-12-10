@@ -280,7 +280,7 @@ def test_link_prediction_weighted_preferential_attachment_uses_strengths() -> No
         "similarity": "preferential_attachment",
         "weight": "weight",
         "weight_alpha": 2.0,
-        "distance_transform": "inverse",
+        "weight_meaning": "strength",
     }
     assert edge["link_prediction_edge_weight"] == 10.0
     assert edge["link_prediction_edge_effective_weight"] == 100.0
@@ -293,18 +293,17 @@ def test_link_prediction_weighted_preferential_attachment_uses_strengths() -> No
     assert edge["link_prediction_similarity"] == 36.0
 
 
-def test_link_prediction_weighted_pa_identity_uses_inverse_strengths() -> None:
+def test_link_prediction_weighted_pa_on_distances_inverts_strengths() -> None:
     graph = nx.Graph()
     graph.add_edge("a", "b", weight=1.0)
     graph.add_edge("a", "c", weight=2.0)
     graph.add_edge("b", "c", weight=4.0)
 
     result = nb.score(
-        graph,
+        nb.from_graph(graph, weight_meaning="distance"),
         method="link_prediction",
         similarity="preferential_attachment",
         weight="weight",
-        distance_transform="identity",
     )
     by_edge = _rows_by_edge(result.statistics.to_dict(orient="records"))
 
@@ -334,18 +333,17 @@ def test_link_prediction_weighted_shortest_path_uses_inverse_distance() -> None:
     assert edge["link_prediction_disconnected"] is False
 
 
-def test_link_prediction_weighted_shortest_path_identity_uses_distances() -> None:
+def test_link_prediction_weighted_shortest_path_on_distances_uses_weights() -> None:
     graph = nx.Graph()
     graph.add_edge("a", "b", weight=1.0)
     graph.add_edge("a", "c", weight=4.0)
     graph.add_edge("c", "b", weight=2.0)
 
     result = nb.score(
-        graph,
+        nb.from_graph(graph, weight_meaning="distance"),
         method="link_prediction",
         similarity="shortest_path",
         weight="weight",
-        distance_transform="identity",
     )
     by_edge = _rows_by_edge(result.statistics.to_dict(orient="records"))
 
@@ -354,7 +352,7 @@ def test_link_prediction_weighted_shortest_path_identity_uses_distances() -> Non
         "similarity": "shortest_path",
         "weight": "weight",
         "weight_alpha": 1.0,
-        "distance_transform": "identity",
+        "weight_meaning": "distance",
     }
     assert edge["link_prediction_shortest_path_length"] == 6.0
     assert edge["link_prediction_similarity"] == pytest.approx(1.0 / 6.0)
@@ -388,18 +386,17 @@ def test_link_prediction_weighted_local_path_uses_path_weight_products() -> None
     assert edge["link_prediction_similarity"] == pytest.approx(44.5)
 
 
-def test_link_prediction_weighted_local_path_identity_uses_inverse_strengths() -> None:
+def test_link_prediction_weighted_local_path_on_distances_inverts_strengths() -> None:
     graph = nx.Graph()
     graph.add_edge("a", "b", weight=1.0)
     graph.add_edge("a", "c", weight=2.0)
     graph.add_edge("c", "b", weight=4.0)
 
     result = nb.score(
-        graph,
+        nb.from_graph(graph, weight_meaning="distance"),
         method="link_prediction",
         similarity="local_path",
         weight="weight",
-        distance_transform="identity",
     )
     by_edge = _rows_by_edge(result.statistics.to_dict(orient="records"))
 
@@ -438,7 +435,7 @@ def test_link_prediction_validates_parameters() -> None:
             similarity="shortest_path",
             weight_alpha=0.5,
         )
-    with pytest.raises(nb.ConfigurationError, match="only applies"):
+    with pytest.raises(nb.ConfigurationError, match="removed in netbone 0.4.0"):
         nb.score(
             graph,
             method="link_prediction",
@@ -452,24 +449,6 @@ def test_link_prediction_validates_parameters() -> None:
             similarity="shortest_path",
             weight=1,
         )
-    with pytest.raises(nb.ConfigurationError, match="must be a string"):
-        nb.score(
-            graph,
-            method="link_prediction",
-            similarity="shortest_path",
-            weight="weight",
-            distance_transform=1,
-        )
-    graph["a"]["b"]["weight"] = 1.0
-    with pytest.raises(nb.ConfigurationError, match="must be one of"):
-        nb.score(
-            graph,
-            method="link_prediction",
-            similarity="shortest_path",
-            weight="weight",
-            distance_transform="log",
-        )
-    del graph["a"]["b"]["weight"]
     with pytest.raises(nb.ConfigurationError, match="must be numeric"):
         nb.score(
             graph,

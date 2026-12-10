@@ -72,7 +72,10 @@ def test_pipeline_from_dict_round_trips_registered_configuration() -> None:
     assert restored == original
     assert restored.to_dict() == original.to_dict()
     assert sorted(result.graph.edges()) == [("a", "b")]
-    assert result.pipeline_config == original.to_dict()
+    # The run also records how it read the weights, so a replay can check it.
+    recorded = original.to_dict()
+    recorded["method"]["parameters"]["weight_meaning"] = "strength"
+    assert result.pipeline_config == recorded
 
 
 def test_pipeline_from_dict_accepts_legacy_configuration_without_metadata() -> None:

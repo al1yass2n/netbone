@@ -2,7 +2,49 @@
 
 ## Unreleased
 
+### Breaking changes
+
+- The `distance_transform` parameter is gone. What the weights mean is now set
+  once, when the network is loaded, with `weight_meaning="strength"` (the
+  default) or `weight_meaning="distance"`. Every method reads it from the
+  network, so the methods can no longer disagree about the same weights.
+  Passing `distance_transform` raises an error that says what to use instead.
+  Results pinned to 0.3.0 stay reproducible with
+  `python -m pip install "netbone==0.3.0"`.
+
+  | 0.3.0 | Now |
+  | --- | --- |
+  | `nb.score(net, "link_salience")` | Unchanged: strengths are the default. |
+  | `nb.score(net, "link_salience", distance_transform="inverse")` | `nb.score(net, "link_salience")` |
+  | `nb.score(net, "link_salience", distance_transform="identity")` | Load with `nb.from_edgelist(path, weight_meaning="distance")`, then `nb.score(net, "link_salience")` |
+
+  See [what the weights mean](python/inputs.md#say-what-the-weights-mean).
+- Results record the meaning instead: `result.parameters` has
+  `weight_meaning` for every method that read a weight, and no longer has
+  `distance_transform`. A backbone's `pipeline_config`, and the web app's
+  Settings (JSON), record it too, and replaying them on a network that reads
+  the weights differently raises an error.
+- Graphs exported from a network, such as `backbone.graph`, carry the meaning
+  in the graph attribute `netbone_weight_meaning`, and `from_graph` and
+  `from_graphml` read it back.
+- [H-Backbone](methods/h_backbone.md) on distance weights now takes its
+  strength cutoff over `1 / weight`, reported in a new `h_backbone_strength`
+  column. With `distance_transform="identity"` it used the distances as
+  strengths, so the longest links counted as the strongest.
+- [GLANB](methods/glanb.md) follows the weight meaning too. It used to read
+  weights as strengths only.
+- Methods that read weights only as strengths, such as the
+  [Disparity Filter](methods/disparity.md), refuse weights marked as
+  distances. Pass `allow_distance=True` to run them anyway. Passed where it
+  changes nothing, it adds a warning that says so. In the web app
+  these methods are unavailable when the weights are distances, and temporal
+  input is always read as strengths.
+
 ### Added
+
+- `nb.to_distance(network)` turns strengths into distances, with `1 / weight`
+  or a function of your own. Only the converted attribute, `weight` unless
+  you name another, is marked as distances.
 
 - [Modularity Backbone](methods/modularity_backbone.md)
   (`modularity_backbone`) ranks nodes by how much modularity changes when

@@ -11,12 +11,11 @@ import pandas as pd
 
 from netbone.exceptions import ConfigurationError, ValidationError
 from netbone.methods._references import reference_metadata
-from netbone.methods._utils import edge_weights
+from netbone.methods._utils import WEIGHT_MEANING_AWARE, edge_weights
 from netbone.network import EDGE_ID_ATTR, Network
 from netbone.results import MethodResult
 
 SIMILARITIES = frozenset({"local_path", "preferential_attachment", "shortest_path"})
-DISTANCE_TRANSFORMS = frozenset({"identity", "inverse"})
 EDGE_WEIGHT_ATTR = "_netbone_link_prediction_weight"
 EDGE_DISTANCE_ATTR = "_netbone_link_prediction_distance"
 DIRECTED_SEMANTICS_WARNING = (
@@ -49,8 +48,7 @@ LINK_PREDICTION_METADATA: dict[str, object] = {
     "similarity_options": tuple(sorted(SIMILARITIES)),
     "default_weight": "auto",
     "default_weight_alpha": 1.0,
-    "default_distance_transform": "inverse",
-    "distance_transform_options": tuple(sorted(DISTANCE_TRANSFORMS)),
+    "weight_meanings": WEIGHT_MEANING_AWARE,
     "default_epsilon": 1.0,
     "directed_semantics": {
         "preferential_attachment": "source out-degree/strength times target "
@@ -70,9 +68,14 @@ def compute_link_prediction(
     epsilon: float = 1.0,
     weight: str | None = None,
     weight_alpha: float = 1.0,
-    distance_transform: str = "inverse",
 ) -> MethodResult:
-    """Compute edge similarity scores using an edge-removed graph."""
+    """Compute edge similarity scores using an edge-removed graph.
+
+    Weighted similarities follow the network's `weight_meaning`. On a strength
+    network the connection strength is the weight and shortest paths use
+    ``1 / weight``; on a distance network shortest paths use the weight and
+    the connection strength is ``1 / weight``.
+    """
 
     if similarity not in SIMILARITIES:
         allowed = ", ".join(sorted(SIMILARITIES))
@@ -81,16 +84,6 @@ def compute_link_prediction(
         )
     epsilon_value = _validate_epsilon(epsilon)
     weight_alpha_value = _validate_weight_alpha(weight_alpha)
-    if distance_transform not in DISTANCE_TRANSFORMS:
-        allowed = ", ".join(sorted(DISTANCE_TRANSFORMS))
-        raise ConfigurationError(
-            f"link_prediction parameter 'distance_transform' must be one of: {allowed}."
-        )
-    if weight is None and distance_transform != "inverse":
-        raise ConfigurationError(
-            "link_prediction parameter 'distance_transform' only applies when "
-            "parameter 'weight' is provided."
-        )
     original_weights = edge_weights(
         network,
         weight=weight,
@@ -105,7 +98,7 @@ def compute_link_prediction(
     connection_strengths, path_distances = _connection_strengths_and_distances(
         network,
         effective_weights=effective_weights,
-        distance_transform=distance_transform,
+        weight_meaning=network.meaning_of(weight),
     )
     graph = _working_graph(network, connection_strengths, path_distances)
     weighted = weight is not None
@@ -155,7 +148,6 @@ def compute_link_prediction(
     if weight is not None:
         parameters["weight"] = weight
         parameters["weight_alpha"] = weight_alpha_value
-        parameters["distance_transform"] = distance_transform
     if similarity == "local_path":
         parameters["epsilon"] = epsilon_value
     return MethodResult(
@@ -250,13 +242,13 @@ def _connection_strengths_and_distances(
     network: Network,
     *,
     effective_weights: dict[int, float],
-    distance_transform: str,
+    weight_meaning: str,
 ) -> tuple[dict[int, float], dict[int, float]]:
     connection_strengths: dict[int, float] = {}
     path_distances: dict[int, float] = {}
     for edge_id, effective_weight in effective_weights.items():
         source_id, target_id = network.edge_id_to_endpoints[edge_id]
-        if distance_transform == "inverse":
+        if weight_meaning == "strength":
             connection_strength = effective_weight
             path_distance = 1.0 / effective_weight
         else:

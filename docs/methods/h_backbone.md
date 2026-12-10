@@ -20,18 +20,23 @@ the unnormalized edge betweenness divided by the number of nodes, counting every
 tied shortest path as [Edge Betweenness](edge_betweenness.md) does. An edge is
 kept if it meets at least one positive cutoff.
 
+On a distance network, \(h_s\) is taken over `1 / weight`. Like any h-index it
+depends on the unit: the same distances in metres and in kilometres give
+different cutoffs, so pick a unit in which the strongest links have
+`1 / weight` well above 1.
+
 ## Parameters
 
 | Parameter | Default | Meaning |
 | --- | --- | --- |
-| `weight` | `"auto"` | Edge attribute to read. `"auto"` uses `weight` when every edge has it; see [how weights are chosen](../reference/methods.md#how-weights-are-chosen). |
-| `distance_transform` | `"inverse"` | `"inverse"` reads larger weights as stronger, closer ties and uses `1 / weight` as path length. `"identity"` reads the weight as a length. |
+| `weight` | `"auto"` | Edge attribute to read. `"auto"` uses `weight` when every edge has it; see [how weights are chosen](../reference/methods.md#how-weights-are-chosen). Path lengths follow the network's [weight meaning](../python/inputs.md#say-what-the-weights-mean): `1 / weight` for strengths, the weight itself for distances. |
 
 ## Output columns
 
 | Column | Meaning |
 | --- | --- |
 | `h_backbone_weight` | The weight read from the graph. |
+| `h_backbone_strength` | The strength used for \(h_s\): the weight on a strength network, `1 / weight` on a distance network. |
 | `h_backbone_bridge` | The bridging score. |
 | `h_backbone_h_strength` | The weight cutoff \(h_s\). |
 | `h_backbone_h_bridge` | The bridging cutoff \(h_b\). |
