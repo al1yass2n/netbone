@@ -67,7 +67,7 @@ netbone-web = "netbone.webapp.server:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-"netbone.webapp" = ["static/*.html", "static/*.css", "static/*.js"]
+"netbone.webapp" = ["static/*.html", "static/*.css", "static/*.js", "static/*.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -75,7 +75,6 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 88
 target-version = "py311"
-extend-exclude = ["PLAN.md", ".agents"]
 
 [tool.ruff.lint]
 select = ["B", "E", "F", "I", "N", "UP"]

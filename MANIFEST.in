@@ -9,7 +9,8 @@ recursive-include docs/assets/fonts *.woff2 *.txt
 recursive-include docs/assets/screens *.png
 prune docs/demo
 recursive-include examples *.csv *.py
-recursive-include src/netbone/webapp/static *.css *.html *.js
+recursive-include src/netbone/webapp/static *.css *.html *.js *.txt
+recursive-include web/public *.txt
 include web/index.html web/package.json web/package-lock.json web/tsconfig.json web/vite.config.ts
 include web/playwright.config.mjs
 include web/playwright.demo.config.mjs

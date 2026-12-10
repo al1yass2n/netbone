@@ -314,7 +314,7 @@ def _isolation_forest_class() -> Any:
     except ImportError as exc:
         raise ConfigurationError(
             "link_prediction_iforest requires scikit-learn. Install the ml extra "
-            'from your Netbone checkout with `python -m pip install ".[ml]"`, '
+            'with `python -m pip install "netbone[ml]"`, '
             "or install scikit-learn directly."
         ) from exc
     return module.IsolationForest

@@ -79,6 +79,11 @@ differ from a fresh build.
 
 ## Publish the static site
 
+Every push to `main` publishes the site to GitHub Pages automatically. The
+Documentation workflow builds the demo and the site, and once that build
+passes, it runs `mkdocs gh-deploy` to update the `gh-pages` branch. Use the
+manual steps below to publish from a fork or to another host.
+
 From a clean checkout of the revision to publish, follow the demo and site
 build steps above and review the generated site.
 Deploy the contents of `site/` to a static host or use GitHub Pages. Set
@@ -103,6 +108,22 @@ run the same MkDocs command.
 The command builds the site and pushes the generated files to `gh-pages`.
 For the first deployment, open **Settings → Pages** in the GitHub repository
 after the branch has been pushed. Select **Deploy from a branch** and set
-the source to `gh-pages` and `/(root)`. The CI documentation job verifies
-a build on pushes and pull requests.
+the source to `gh-pages` and `/(root)`. The Documentation workflow builds
+the site on every push and pull request.
 [GitHub Pages deployment in MkDocs](https://www.mkdocs.org/user-guide/deploying-your-docs/#project-pages)
+
+## Release to PyPI
+
+Releases publish to PyPI from GitHub with
+[trusted publishing](https://docs.pypi.org/trusted-publishers/), so no API
+token is stored anywhere.
+
+1. Set the new version in `pyproject.toml` and `src/netbone/_version.py`,
+   and date its entry in the [release notes](changelog.md). Merge to `main`.
+2. On GitHub, create a release with a tag named after the version, such as
+   `v0.3.0`, and publish it.
+
+The **Publish to PyPI** workflow checks that the tag matches the version in
+`pyproject.toml`, runs the tests, builds the sdist and wheel, checks them
+with `twine check --strict`, and uploads them from the `pypi` environment.
+A version can be uploaded to PyPI only once.
