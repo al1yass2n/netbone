@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { figureColor, niceTicks, seriesClass } from "../chart";
+import { figureColor, figureFrame, niceTicks, seriesClass } from "../chart";
 import { formatMetric, isRatioMetric } from "../labels";
 import type { MetricRecord } from "../types";
 
@@ -37,7 +37,7 @@ const BarFigure = forwardRef<SVGSVGElement, Omit<ComparisonFigureProps, "scope" 
     const descriptionId = `comparison-${safeId(metric)}-description`;
 
     return (
-      <svg ref={ref} className="comparison-figure" viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={`${titleId} ${descriptionId}`}>
+      <svg ref={ref} className="comparison-figure" {...figureFrame(width, height)} role="img" aria-labelledby={`${titleId} ${descriptionId}`}>
         <title id={titleId}>{title}</title>
         <desc id={descriptionId}>{description}</desc>
         <rect className="figure-paper" width={width} height={height} fill="#ffffff" />
@@ -98,7 +98,7 @@ const MatrixFigure = forwardRef<SVGSVGElement, Omit<ComparisonFigureProps, "scop
     const maximum = isRatioMetric(metric) || metric === "score_spearman" ? 1 : Math.max(1, ...validValues);
 
     return (
-      <svg ref={ref} className="comparison-figure" viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={`${titleId} ${descriptionId}`}>
+      <svg ref={ref} className="comparison-figure" {...figureFrame(width, height)} role="img" aria-labelledby={`${titleId} ${descriptionId}`}>
         <title id={titleId}>{title}</title>
         <desc id={descriptionId}>{description}</desc>
         <defs>

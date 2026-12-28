@@ -25,6 +25,17 @@ export function seriesClass(index: number): string {
   return `figure-series-${seriesIndex(index)}`;
 }
 
+/** Height of the title and description drawn at the top of a figure. */
+const FIGURE_HEADER = 70;
+
+/**
+ * The page already names a figure in the menu above it, so on screen the frame starts below the
+ * drawn title. A download goes back to the full frame, where the figure has to explain itself.
+ */
+export function figureFrame(width: number, height: number): { viewBox: string; "data-full-frame": string } {
+  return { viewBox: `0 ${FIGURE_HEADER} ${width} ${height - FIGURE_HEADER}`, "data-full-frame": `0 0 ${width} ${height}` };
+}
+
 /** Round axis ticks (steps of 1, 2, 2.5 or 5 × 10^k) that cover [min, max]. Counts step by whole numbers. */
 export function niceTicks(min: number, max: number, target = 5, integer = false): number[] {
   if (!Number.isFinite(min) || !Number.isFinite(max)) return [0, 1];

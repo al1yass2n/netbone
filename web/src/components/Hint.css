@@ -47,7 +47,7 @@
   padding: 10px 12px;
   overflow: auto;
   border: 1px solid #d4e4dc;
-  border-radius: 9px;
+  border-radius: var(--radius-control);
   background: #16362b;
   box-shadow: 0 5px 18px #16362b33;
   color: #fff;

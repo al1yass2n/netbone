@@ -84,6 +84,12 @@
   around a trillion, every edge used to look salient.
 - The [Fraction filter](filters/fraction.md) treats scores that differ only by
   rounding as tied at the cutoff.
+- In the web app, nodes that a filter leaves out are drawn as small gray rings
+  under the backbone. Before, they were white: nearly invisible in light mode,
+  brighter than the kept nodes in dark mode, and able to cover backbone edges.
+- The web app's pages use fewer boxes, the sweep chart fits the window, and
+  charts no longer repeat the title that the menu above them already shows.
+  Downloaded figures keep their title.
 
 ## 0.3.0 (2026-12-03)
 

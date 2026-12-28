@@ -3,14 +3,20 @@ function figureFilename(filename: string, extension: "png" | "svg"): string {
   return `${stem || "netbone-figure"}.${extension}`;
 }
 
-function serializedSvg(svg: SVGSVGElement): string {
+/** The figure as a file: the whole frame, title included, at its natural size. */
+function serializedSvg(svg: SVGSVGElement): { source: string; width: number; height: number } {
   const clone = svg.cloneNode(true) as SVGSVGElement;
   clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-  const viewBox = clone.viewBox.baseVal;
-  clone.setAttribute("width", String(viewBox.width));
-  clone.setAttribute("height", String(viewBox.height));
+  const fullFrame = clone.getAttribute("data-full-frame");
+  if (fullFrame) {
+    clone.setAttribute("viewBox", fullFrame);
+    clone.removeAttribute("data-full-frame");
+  }
+  const { width, height } = clone.viewBox.baseVal;
+  clone.setAttribute("width", String(width));
+  clone.setAttribute("height", String(height));
   clone.insertAdjacentHTML("afterbegin", "<style>text{font-family:Inter,Arial,sans-serif;letter-spacing:0}</style>");
-  return new XMLSerializer().serializeToString(clone);
+  return { source: new XMLSerializer().serializeToString(clone), width, height };
 }
 
 function downloadBlob(blob: Blob, filename: string): void {
@@ -23,12 +29,12 @@ function downloadBlob(blob: Blob, filename: string): void {
 }
 
 export function downloadSvgFigure(svg: SVGSVGElement, filename: string): void {
-  const source = serializedSvg(svg);
+  const { source } = serializedSvg(svg);
   downloadBlob(new Blob([source], { type: "image/svg+xml;charset=utf-8" }), figureFilename(filename, "svg"));
 }
 
 export async function downloadPngFigure(svg: SVGSVGElement, filename: string): Promise<void> {
-  const source = serializedSvg(svg);
+  const { source, width, height } = serializedSvg(svg);
   const blob = new Blob([source], { type: "image/svg+xml;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   try {
@@ -36,11 +42,10 @@ export async function downloadPngFigure(svg: SVGSVGElement, filename: string): P
     image.decoding = "async";
     image.src = url;
     await image.decode();
-    const viewBox = svg.viewBox.baseVal;
     const scale = 2;
     const canvas = document.createElement("canvas");
-    canvas.width = Math.ceil(viewBox.width * scale);
-    canvas.height = Math.ceil(viewBox.height * scale);
+    canvas.width = Math.ceil(width * scale);
+    canvas.height = Math.ceil(height * scale);
     const context = canvas.getContext("2d");
     if (!context) throw new Error("This browser cannot create a PNG figure.");
     context.fillStyle = "#ffffff";

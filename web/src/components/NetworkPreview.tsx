@@ -42,6 +42,47 @@ export function NetworkPreview({ graph }: NetworkPreviewProps) {
   const componentOrder = [...new Set(nodes.filter((node) => !node.isolated && node.component != null).map((node) => Number(node.component)))].sort((a, b) => a - b);
   const arcs = graph.directed ? new Set(edges.map((edge) => arcKey(edge.source, edge.target))) : null;
 
+  const drawEdge = (edge: (typeof edges)[number], index: number) => {
+    const source = positions.get(String(edge.source));
+    const target = positions.get(String(edge.target));
+    if (!source || !target) return null;
+    const key = `${arcKey(edge.source, edge.target)}-${index}`;
+    const className = edge.retained ? "graph-edge is-retained" : "graph-edge";
+    if (graph.directed) {
+      const reciprocal = arcs?.has(arcKey(edge.target, edge.source));
+      const dx = target.x - source.x;
+      const dy = target.y - source.y;
+      const length = Math.hypot(dx, dy) || 1;
+      const bend = reciprocal ? Math.min(42, length * 0.24) : 0;
+      const control = { x: (source.x + target.x) / 2 - (dy / length) * bend, y: (source.y + target.y) / 2 + (dx / length) * bend };
+      const endDistance = Math.hypot(control.x - target.x, control.y - target.y) || 1;
+      const end = { x: target.x + ((control.x - target.x) / endDistance) * 12, y: target.y + ((control.y - target.y) / endDistance) * 12 };
+      return <path key={key} className={className} d={`M ${source.x} ${source.y} Q ${control.x} ${control.y} ${end.x} ${end.y}`} fill="none" markerEnd={`url(#${markerId}-${edge.retained ? "retained" : "context"})`} />;
+    }
+    return (
+      <line
+        key={key}
+        x1={source.x}
+        y1={source.y}
+        x2={target.x}
+        y2={target.y}
+        className={className}
+      />
+    );
+  };
+  const drawNode = (node: (typeof nodes)[number]) => {
+    const position = positions.get(String(node.id));
+    if (!position) return null;
+    return (
+      <g key={String(node.id)} transform={`translate(${position.x} ${position.y})`}>
+        <circle r={isExcluded(node) ? 6 : 9} className={node.isolated ? "graph-node is-isolated" : node.retained ? "graph-node is-retained" : "graph-node is-excluded"} style={node.isolated || node.component == null ? undefined : { fill: componentColor(componentOrder.indexOf(Number(node.component))) }}>
+          <title>{shortLabel(node.id)}{node.isolated ? " · Isolated in backbone" : isExcluded(node) ? " · Excluded" : node.component != null ? ` · Component ${node.component}` : ""}</title>
+        </circle>
+        {labelled && <text x="10" y="-10">{shortLabel(node.id)}</text>}
+      </g>
+    );
+  };
+
   return (
     <div className="graph-preview">
       <svg ref={svg} viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Backbone graph preview">
@@ -55,46 +96,11 @@ export function NetworkPreview({ graph }: NetworkPreviewProps) {
             </marker>
           </defs>
         )}
-        {edges.map((edge, index) => {
-          const source = positions.get(String(edge.source));
-          const target = positions.get(String(edge.target));
-          if (!source || !target) return null;
-          const key = `${arcKey(edge.source, edge.target)}-${index}`;
-          const className = edge.retained ? "graph-edge is-retained" : "graph-edge";
-          if (graph.directed) {
-            const reciprocal = arcs?.has(arcKey(edge.target, edge.source));
-            const dx = target.x - source.x;
-            const dy = target.y - source.y;
-            const length = Math.hypot(dx, dy) || 1;
-            const bend = reciprocal ? Math.min(42, length * 0.24) : 0;
-            const control = { x: (source.x + target.x) / 2 - (dy / length) * bend, y: (source.y + target.y) / 2 + (dx / length) * bend };
-            const endDistance = Math.hypot(control.x - target.x, control.y - target.y) || 1;
-            const end = { x: target.x + ((control.x - target.x) / endDistance) * 12, y: target.y + ((control.y - target.y) / endDistance) * 12 };
-            return <path key={key} className={className} d={`M ${source.x} ${source.y} Q ${control.x} ${control.y} ${end.x} ${end.y}`} fill="none" markerEnd={`url(#${markerId}-${edge.retained ? "retained" : "context"})`} />;
-          }
-          return (
-            <line
-              key={key}
-              x1={source.x}
-              y1={source.y}
-              x2={target.x}
-              y2={target.y}
-              className={className}
-            />
-          );
-        })}
-        {nodes.map((node) => {
-          const position = positions.get(String(node.id));
-          if (!position) return null;
-          return (
-            <g key={String(node.id)} transform={`translate(${position.x} ${position.y})`}>
-              <circle r="9" className={node.isolated ? "graph-node is-isolated" : node.retained ? "graph-node is-retained" : "graph-node"} style={node.isolated || node.component == null ? undefined : { fill: componentColor(componentOrder.indexOf(Number(node.component))) }}>
-                <title>{shortLabel(node.id)}{node.isolated ? " · Isolated in backbone" : node.component != null ? ` · Component ${node.component}` : ""}</title>
-              </circle>
-              {labelled && <text x="10" y="-10">{shortLabel(node.id)}</text>}
-            </g>
-          );
-        })}
+        {/* Painted in this order, so what was left out never covers the backbone. */}
+        {edges.filter((edge) => !edge.retained).map(drawEdge)}
+        {nodes.filter(isExcluded).map(drawNode)}
+        {edges.filter((edge) => edge.retained).map(drawEdge)}
+        {nodes.filter((node) => !isExcluded(node)).map(drawNode)}
       </svg>
       <div className="graph-legend" role="group" aria-label="Graph legend">
         <span><i className="legend-line is-retained" aria-hidden="true" /> Backbone edges</span>
@@ -104,10 +110,16 @@ export function NetworkPreview({ graph }: NetworkPreviewProps) {
             <i className="legend-components" aria-hidden="true" /> Component colors
           </span>
         )}
+        {nodes.some(isExcluded) && <span><i className="legend-excluded" aria-hidden="true" /> Excluded nodes</span>}
         {nodes.some((node) => node.isolated) && <span><i className="legend-isolate" aria-hidden="true" /> Isolated nodes</span>}
       </div>
     </div>
   );
+}
+
+/** A node the filter removed. An isolated node stays in the backbone without any of its edges. */
+function isExcluded(node: NetworkPreviewProps["graph"]["nodes"][number]): boolean {
+  return !node.retained && !node.isolated;
 }
 
 /** Deterministic Fruchterman-Reingold layout. fitLayout turns and scales it into the drawing. */
