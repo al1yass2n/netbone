@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { figureColor, figureFrame, niceTicks, seriesClass } from "../chart";
+import { figureColor, figureFrame, matrixInk, niceTicks, seriesClass } from "../chart";
 import { formatMetric, isRatioMetric } from "../labels";
 import type { MetricRecord } from "../types";
 
@@ -84,11 +84,11 @@ const BarFigure = forwardRef<SVGSVGElement, Omit<ComparisonFigureProps, "scope" 
 const MatrixFigure = forwardRef<SVGSVGElement, Omit<ComparisonFigureProps, "scope">>(
   function MatrixFigure({ records, metric, labels, title, description }, ref) {
     const cell = Math.max(64, Math.min(96, 560 / Math.max(1, labels.length)));
-    const left = 190;
-    const top = 150;
+    const left = 205;
+    const top = 184;
     const legendWidth = 180;
-    const width = Math.max(720, left + labels.length * cell + 64);
-    const height = Math.max(430, top + labels.length * cell + 92);
+    const width = Math.max(720, left + labels.length * cell + 24);
+    const height = top + labels.length * cell + 24;
     const titleId = `comparison-${safeId(metric)}-title`;
     const descriptionId = `comparison-${safeId(metric)}-description`;
     const pairs = new Map(records.map((record) => [pairKey(record.result_a, record.result_b), record]));
@@ -109,8 +109,8 @@ const MatrixFigure = forwardRef<SVGSVGElement, Omit<ComparisonFigureProps, "scop
         <rect className="figure-paper" width={width} height={height} fill="#ffffff" />
         <text className="figure-ink" x={24} y={34} fill="#1a1f25" fontSize={22} fontWeight={750}>{title}</text>
         <text className="figure-muted" x={24} y={58} fill="#5d6670" fontSize={13}>{truncate(description, 100)}</text>
-        <g transform={`translate(${width - legendWidth - 28} 88)`}>
-          <text className="figure-soft" x={legendWidth} y={-8} fill="#3f4750" fontSize={11} fontWeight={650} textAnchor="end">{title}</text>
+        <g transform={`translate(${left} 94)`}>
+          <text className="figure-soft" y={-8} fill="#3f4750" fontSize={11} fontWeight={650}>{title}</text>
           <rect width={legendWidth} height={10} rx={2} fill={`url(#legend-${safeId(metric)})`} />
           <text className="figure-muted" y={26} fill="#5d6670" fontSize={10}>{metric === "score_spearman" ? "-1 disagreement" : "0"}</text>
           <text className="figure-muted" x={legendWidth} y={26} fill="#5d6670" fontSize={10} textAnchor="end">{metric === "score_spearman" ? "+1 agreement" : axisValue(metric, maximum)}</text>
@@ -119,7 +119,7 @@ const MatrixFigure = forwardRef<SVGSVGElement, Omit<ComparisonFigureProps, "scop
           const x = left + index * cell + (cell - 4) / 2;
           const lines = matrixLabelLines(label, Math.floor((cell - 8) / 8));
           return <g key={`heading-${label}`}>
-            <text className="figure-soft" x={left - 10} y={top + index * cell + cell / 2 + 4} fill="#3f4750" fontSize={11} fontWeight={650} textAnchor="end"><title>{label}</title>{truncate(label, 24)}</text>
+            <text className="figure-soft" x={left - 10} y={top + index * cell + cell / 2 + 4} fill="#3f4750" fontSize={11} fontWeight={650} textAnchor="end"><title>{label}</title>{truncate(label, 30)}</text>
             <text className="figure-soft" x={x} y={top - 8 - (lines.length - 1) * 13} fill="#3f4750" fontSize={11} fontWeight={650} textAnchor="middle">
               <title>{label}</title>
               {lines.map((line, lineIndex) => <tspan x={x} dy={lineIndex ? 13 : 0} key={lineIndex}>{line}</tspan>)}
@@ -135,10 +135,12 @@ const MatrixFigure = forwardRef<SVGSVGElement, Omit<ComparisonFigureProps, "scop
           const record = pairs.get(pairKey(row, column));
           const valid = record?.status === "ok" && Number.isFinite(record.value);
           const value = valid ? Number(record?.value) : 0;
+          const shade = matrixShade(metric, value, maximum);
+          const ink = matrixInk(shade.color, shade.alpha);
           return (
             <g key={`${row}-${column}`}>
-              <rect className={valid ? undefined : "figure-invalid"} x={x} y={y} width={cell - 4} height={cell - 4} rx={4} fill={valid ? matrixColor(metric, value, maximum) : "#fdf0e8"} />
-              <text className={valid && colorStrength(metric, value, maximum) > 0.56 ? undefined : valid ? "figure-ink" : "figure-warning"} x={x + (cell - 4) / 2} y={y + cell / 2} fill={valid && colorStrength(metric, value, maximum) > 0.56 ? "#ffffff" : valid ? "#1a1f25" : "#c2410c"} fontSize={11} fontWeight={700} textAnchor="middle">{valid ? displayValue(metric, value) : "N/A"}</text>
+              <rect className={valid ? undefined : "figure-invalid"} x={x} y={y} width={cell - 4} height={cell - 4} rx={4} fill={valid ? `rgb(${shade.color.join(" ")} / ${shade.alpha})` : "#fdf0e8"} />
+              <text className={!valid ? "figure-warning" : ink === "#ffffff" ? undefined : "figure-ink"} x={x + (cell - 4) / 2} y={y + cell / 2} fill={valid ? ink : "#c2410c"} fontSize={11} fontWeight={700} textAnchor="middle">{valid ? displayValue(metric, value) : "N/A"}</text>
             </g>
           );
         }))}
@@ -147,11 +149,17 @@ const MatrixFigure = forwardRef<SVGSVGElement, Omit<ComparisonFigureProps, "scop
   },
 );
 
+/** Wraps a column name on up to three lines, and shortens only what still does not fit. */
 function matrixLabelLines(label: string, limit: number): string[] {
-  if (label.length <= limit) return [label];
-  const breakAt = label.lastIndexOf(" ", limit);
-  if (breakAt > 0) return [label.slice(0, breakAt), truncate(label.slice(breakAt + 1), limit)];
-  return [truncate(label, limit)];
+  const lines: string[] = [];
+  let rest = label;
+  while (rest.length > limit && lines.length < 2) {
+    const breakAt = rest.lastIndexOf(" ", limit);
+    if (breakAt <= 0) break;
+    lines.push(rest.slice(0, breakAt));
+    rest = rest.slice(breakAt + 1);
+  }
+  return [...lines, truncate(rest, limit)];
 }
 
 function pairKey(left: unknown, right: unknown): string {
@@ -171,12 +179,10 @@ function colorStrength(metric: string, value: number, maximum: number): number {
   return Math.min(1, Math.max(0, value / maximum));
 }
 
-function matrixColor(metric: string, value: number, maximum: number): string {
-  if (metric === "score_spearman") {
-    const alpha = 0.12 + Math.abs(value) * 0.88;
-    return value < 0 ? `rgb(194 65 12 / ${alpha})` : `rgb(15 118 110 / ${alpha})`;
-  }
-  return `rgb(15 118 110 / ${0.08 + colorStrength(metric, value, maximum) * 0.92})`;
+function matrixShade(metric: string, value: number, maximum: number): { color: [number, number, number]; alpha: number } {
+  const strength = colorStrength(metric, value, maximum);
+  if (metric === "score_spearman") return { color: value < 0 ? [194, 65, 12] : [15, 118, 110], alpha: 0.12 + strength * 0.88 };
+  return { color: [15, 118, 110], alpha: 0.08 + strength * 0.92 };
 }
 
 function truncate(value: string, length: number): string {

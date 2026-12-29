@@ -3560,10 +3560,7 @@ def _filter_reason(filter_name: str, output_type: str, method_name: str) -> str:
     if method_name == "edge_weight":
         return "a direct weight cutoff is the clearest baseline."
     if method_name == "noise_corrected":
-        return (
-            "retain edges exceeding their expected strength by the chosen number "
-            "of standard deviations."
-        )
+        return "this method measures each edge in standard deviations."
     if method_name == "link_prediction":
         return "choose the retained fraction of high- or low-similarity links."
     if output_type == "score":

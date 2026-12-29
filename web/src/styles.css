@@ -1946,10 +1946,6 @@ pre {
   border-bottom: 1px solid var(--line);
 }
 
-.segmented--icons {
-  grid-template-columns: repeat(2, 38px);
-}
-
 .property-layout {
   display: grid;
   grid-template-columns: 230px minmax(0, 1fr);
@@ -2023,16 +2019,7 @@ pre {
   background: #ffffff;
 }
 
-.score-alignment-figure { position: relative; }
-
-.plot-controls {
-  position: absolute;
-  top: 26px;
-  right: 14px;
-  z-index: 2;
-  display: flex;
-  gap: 5px;
-}
+.plot-controls { display: flex; justify-content: flex-end; gap: 5px; }
 
 .plot-controls .icon-button {
   border-color: var(--line);
@@ -2341,7 +2328,6 @@ pre {
 .sweep-figure-panel { min-width: 0; padding: 20px; }
 .sweep-figure-controls { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 20px; }
 .sweep-figure-toolbar { align-items: center; display: flex; justify-content: space-between; margin-top: 16px; }
-.sweep-figure-toolbar .segmented { grid-template-columns: repeat(2, 36px); }
 .sweep-chart-scroll { max-width: 100%; overflow-x: auto; }
 .sweep-chart-scroll .sweep-figure { max-height: none; min-height: 0; }
 .sweep-figure-table { margin-top: 14px; max-height: 490px; overflow: auto; }
@@ -2844,9 +2830,14 @@ html:has(.analysis-dock) { scroll-padding-block-end: 128px; }
 .network-settings-dialog .data-sample small { color: var(--muted); font-size: var(--text-small); }
 .data-sample-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; }
 .data-sample-heading .button { min-height: 34px; padding: 5px 10px; font-size: var(--text-small); }
-.network-settings-dialog .data-sample .table-wrap { border: 1px solid var(--line); border-radius: var(--radius-control); }
+/* The fold-out is the frame, so the table runs to its edges. */
+.network-source-content:has(.data-sample) { padding: 0; }
+.data-sample-heading:has(.button), .network-settings-dialog .data-sample > small { padding-inline: clamp(12px, 2.6vw, 18px); }
+.data-sample-heading:has(.button) { padding-top: 8px; }
+.network-settings-dialog .data-sample .table-wrap { border: 0; border-radius: 0; }
+.network-settings-dialog .data-sample :is(th, td):first-child { padding-left: clamp(12px, 2.6vw, 18px); }
 .network-settings-dialog .data-sample th,
-.network-settings-dialog .data-sample td { min-width: 88px; padding: 8px 10px; }
+.network-settings-dialog .data-sample td { min-width: 88px; padding-block: 8px; padding-right: 10px; }
 .network-settings-dialog .data-sample :is(th, td) > span { display: block; max-width: 12rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .network-settings-dialog .data-sample th { color: var(--ink); background: #edf4ef; text-transform: none; }
 .network-settings-dialog .data-sample tr:nth-child(even) td { background: #f8faf9; }

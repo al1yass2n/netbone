@@ -240,6 +240,17 @@ def test_webapp_ui_schema_guides_pvalue_methods_to_significance() -> None:
     assert "alpha" in _control_names(schema["controls"]["filters"]["significance"])
 
 
+def test_webapp_noise_corrected_recommendation_does_not_repeat_its_filter() -> None:
+    method = next(
+        item
+        for item in ui_schema_payload()["methods"]
+        if item["name"] == "noise_corrected"
+    )
+
+    assert "exceed" not in method["filter_reason"]
+    assert "standard deviations" in method["filter_reason"]
+
+
 def test_webapp_ui_schema_uses_range_controls_for_observed_cutoffs() -> None:
     controls = ui_schema_payload()["controls"]["filters"]
     threshold = _controls_by_name(controls["threshold"])["threshold_value"]

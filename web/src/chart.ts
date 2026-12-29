@@ -26,7 +26,7 @@ export function seriesClass(index: number): string {
 }
 
 /** Height of the title and description drawn at the top of a figure. */
-const FIGURE_HEADER = 70;
+export const FIGURE_HEADER = 70;
 
 /**
  * The page already names a figure in the menu above it, so on screen the frame starts below the
@@ -34,6 +34,20 @@ const FIGURE_HEADER = 70;
  */
 export function figureFrame(width: number, height: number): { viewBox: string; "data-full-frame": string } {
   return { viewBox: `0 ${FIGURE_HEADER} ${width} ${height - FIGURE_HEADER}`, "data-full-frame": `0 0 ${width} ${height}` };
+}
+
+/**
+ * The number color with the most contrast on a heatmap cell that tints white paper. Pure black is
+ * deliberate: the middle shades are too dark for soft black and too light for white. Dark mode
+ * recolors it through the "figure-ink" class.
+ */
+export function matrixInk(color: readonly number[], alpha: number): "#ffffff" | "#000000" {
+  const [r = 0, g = 0, b = 0] = color.map((part) => {
+    const value = (part * alpha + 255 * (1 - alpha)) / 255;
+    return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  const paper = 0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05;
+  return 1.05 / paper > paper / 0.05 ? "#ffffff" : "#000000";
 }
 
 /** Round axis ticks (steps of 1, 2, 2.5 or 5 × 10^k) that cover [min, max]. Counts step by whole numbers. */

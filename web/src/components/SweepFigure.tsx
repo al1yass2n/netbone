@@ -112,9 +112,9 @@ export function SweepVisualizations({ figure }: { figure: SweepFigureState }) {
         <button role="tab" aria-selected={mode === "trajectory"} onClick={() => setMode("trajectory")}>Trajectory</button>
         <button role="tab" aria-selected={mode === "tradeoff"} onClick={() => setMode("tradeoff")}>Trade-off</button>
       </div>
-      <div className="segmented segmented--icons" role="group" aria-label="Sweep chart view">
-        <button aria-pressed={view === "chart"} aria-label="Chart" title="Chart" onClick={() => setView("chart")}><BarChart3 size={17} aria-hidden="true" /></button>
-        <button aria-pressed={view === "table"} aria-label="Table" title="Table" onClick={() => setView("table")}><Table2 size={17} aria-hidden="true" /></button>
+      <div className="segmented compare-view-toggle" role="group" aria-label="Sweep chart view">
+        <button aria-pressed={view === "chart"} onClick={() => setView("chart")}><BarChart3 size={15} aria-hidden="true" />Chart</button>
+        <button aria-pressed={view === "table"} onClick={() => setView("table")}><Table2 size={15} aria-hidden="true" />Table</button>
       </div>
     </div>
     {controls.length > 0 && <div className="sweep-figure-controls">{controls}</div>}

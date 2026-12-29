@@ -92,6 +92,9 @@
   Downloaded figures keep their title.
 - Network settings show which file column fills each role, such as Source and
   Weight, in one clear strip.
+- In the web app, all three examples are on screen when their menu opens, the
+  numbers on every heatmap shade are readable, and the score alignment chart
+  keeps its size on phones, where a swipe over it now scrolls the page.
 - A chosen method shows its paper by author and year, such as Serrano et al.
   2009, right under its name.
 

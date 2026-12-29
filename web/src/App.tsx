@@ -68,6 +68,7 @@ import {
   methodCompatibilityReason,
   effectiveWeightMeaning,
   parseHeaders,
+  shortCitation,
 } from "./utils";
 
 import { demoMode, loadDemo } from "./demo-api";
@@ -763,12 +764,12 @@ function NetworkSettings({ data, context, preview, busy, schema, onData, onConte
           )}
           {data.mode === "temporal" && (
             <div className="temporal-panel">
-              <div className="section-divider"><span>TEMPORAL WEIGHTING</span></div>
+              <div className="section-divider"><span>Temporal weighting</span></div>
               <label className="field"><span>Weighting</span><select value={data.temporalWeighting} onChange={(event) => {
                 const weighting = schema.temporal.weightings.find((item) => item.name === event.target.value);
                 onData({ temporalWeighting: event.target.value, temporalParameters: { ...(weighting?.default_parameters || {}) } });
               }}>{schema.temporal.weightings.map((item) => <option key={item.name} value={item.name}>{item.label}</option>)}</select><small>{temporalSpec?.description}</small></label>
-              {temporalSpec?.references?.[0] && <p className="temporal-paper">Source <a className="method-paper-link" href={temporalSpec.references[0].url} target="_blank" rel="noreferrer" title={temporalSpec.references[0].citation}>Paper<span className="visually-hidden"> for {temporalSpec.label} (opens in a new tab)</span></a></p>}
+              {temporalSpec?.references?.[0] && <p className="temporal-paper"><a className="method-paper-link" href={temporalSpec.references[0].url} target="_blank" rel="noreferrer" title={temporalSpec.references[0].citation}>{shortCitation(temporalSpec.references[0].citation)}<span className="visually-hidden"> (paper for {temporalSpec.label}, opens in a new tab)</span><ExternalLink size={13} aria-hidden="true" /></a></p>}
               <div className="field-grid">{temporalControls.map((control) => <ControlField key={control.name} control={control} value={data.temporalParameters[control.name]} onChange={(name, value) => onData({ temporalParameters: { ...data.temporalParameters, [name]: value } })} />)}</div>
             </div>
           )}
@@ -803,7 +804,7 @@ function NetworkSettings({ data, context, preview, busy, schema, onData, onConte
           {data.mode === "graphml" && (
             <div className="graphml-summary">
               <Network size={28} />
-              <div><strong>GraphML structure</strong><small>{formatValue(preview?.node_count)} nodes · {formatValue(preview?.edge_count)} {preview?.directed ? "arcs" : "edges"} · {numericAttributes.length} numeric edge attributes</small></div>
+              <div><strong>GraphML structure</strong><small>{formatValue(preview?.node_count)} nodes, {formatValue(preview?.edge_count)} {preview?.directed ? "arcs" : "edges"}, {numericAttributes.length} numeric edge attributes</small></div>
             </div>
           )}
           {data.mode !== "graphml" && !preview?.records?.length && <p>{busy || !preview ? "Checking file…" : "Sample rows are available after the mapping is valid."}</p>}
@@ -965,7 +966,7 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
   );
   const dockStatus = busy === "score" ? message : score
     ? filterPreviewError ? "Preview unavailable" : !draftReady ? "Updating preview…"
-      : savedCount === 1 ? "1 saved · save one more to compare" : graph?.truncated ? "Backbone counts ready" : "Preview ready"
+      : savedCount === 1 ? "1 saved. Save one more to compare." : graph?.truncated ? "Backbone counts ready" : "Preview ready"
     : networkReady ? selectedBlocked ? "Choose a compatible method" : "Compute scores to see the backbone"
       : waitingForData ? "Checking network…" : "Review Network settings to continue";
 
@@ -993,7 +994,7 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
         <header>
           <div>
             <h2 id="network-settings-title">{mappingReviewPending ? "Review network settings" : "Network settings"}</h2>
-            <p className="network-settings-file">{data.filename || "Imported data"}{typeof preview?.row_count === "number" ? ` · ${formatValue(preview.row_count)} rows` : ""}</p>
+            <p className="network-settings-file">{data.filename || "Imported data"}{typeof preview?.row_count === "number" ? `, ${formatValue(preview.row_count)} rows` : ""}</p>
           </div>
           <button className="button button--quiet" onClick={props.onImport}>Replace file</button>
         </header>
@@ -1080,10 +1081,10 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
             <div className="choice-card-head">
               <div className="choice-card-name"><div className="label-with-hint"><strong>{method.label}</strong><Hint label={`How ${method.label} scores the network`}>{contextualMeaning(method, context)}</Hint></div>
                 {method.references?.[0] && <a className="method-paper-link" href={method.references[0].url} target="_blank" rel="noreferrer" title={method.references[0].citation}>{methodSource(method) || "Paper"}<span className="visually-hidden"> (paper for {method.label}, opens in a new tab)</span><ExternalLink size={13} aria-hidden="true" /></a>}
+                {methodGoal && <p>{methodGoal}.</p>}
               </div>
               {methodChoiceButton}
             </div>
-            {methodGoal && <p>{methodGoal}.</p>}
           </div>
           {!demoMode && methodSpecs.length > 0 && (
             <details className="advanced-options analysis-score-settings" open={!score && busy !== "score" ? true : undefined}>
@@ -1235,7 +1236,7 @@ function DataSample({ records, headers, mappedColumns }: { records: JsonRecord[]
   return (
     <div className="data-sample">
       <div className="data-sample-heading">
-        <strong id="sample-rows-title">Sample rows</strong>
+        <strong id="sample-rows-title" className={hasExtra ? undefined : "visually-hidden"}>Sample rows</strong>
         {hasExtra && <button type="button" className="button button--quiet" aria-controls="source-sample-table" onClick={toggleColumns}>
           {showAll ? "Show mapped columns" : `Show all ${allColumns.length} columns`}
         </button>}

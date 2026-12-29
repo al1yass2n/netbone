@@ -262,7 +262,7 @@
   margin-top: 12px;
   padding: 8px 13px max(8px, env(safe-area-inset-bottom));
   border: 1px solid var(--line);
-  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  border-radius: var(--radius-card);
   background: var(--panel);
   box-shadow: 0 -5px 18px rgb(23 48 43 / 9%);
 }

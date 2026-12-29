@@ -668,7 +668,8 @@
 
 .choice-card-name { display: grid; flex: 1 1 auto; justify-items: start; gap: 2px; min-width: 0; }
 .choice-card-head strong { font-size: var(--text-control); font-weight: 600; }
-.choice-card > p { margin: 0; color: var(--muted); font-size: var(--text-small); line-height: 1.45; }
+.choice-card-name > p { margin-top: 4px; }
+.choice-card p { margin: 0; color: var(--muted); font-size: var(--text-small); line-height: 1.45; }
 
 .app-shell[data-theme] .button.button--small {
   flex: none;
@@ -994,7 +995,7 @@
 .saved-result__dot { flex: none; width: 10px; height: 10px; border-radius: var(--radius-pill); background: var(--line-strong); }
 .saved-result__text { display: grid; gap: 2px; min-width: 0; }
 .saved-result__text > :is(strong, small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.saved-result__text > strong { color: var(--ink); font-size: var(--text-control); font-weight: 600; }
+.saved-result__text > strong { display: -webkit-box; overflow-wrap: anywhere; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: var(--ink); font-size: var(--text-control); font-weight: 600; }
 .saved-result__text > small { color: var(--muted); font-size: var(--text-tiny); }
 .saved-result__menu { flex: none; }
 .saved-result__menu > summary.icon-button { display: inline-grid; }
@@ -1014,6 +1015,7 @@
 .figure-scroll { max-width: 100%; overflow-x: auto; }
 @media (max-width: 640px) {
   .figure-scroll > .comparison-figure { min-width: 640px; }
+  .app-shell[data-theme] :is(.comparison-toolbar, .sweep-figure-toolbar) { flex-direction: row; justify-content: flex-start; }
 }
 @media (max-width: 520px) {
   /* The three comparison views stay on one row; long names wrap inside their button. */
@@ -1051,7 +1053,12 @@
 .sweep-range-fields .field { min-width: 0; }
 .sweep-values-line { margin: 0; color: var(--ink-soft); font-size: var(--text-small); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .sweep-values-line.is-error { color: var(--danger); }
-.app-shell[data-theme] .sweep-variation { border-color: var(--line); border-radius: var(--radius-control); background: var(--subtle); }
+/* The setup panel is the frame: settings, fixed settings and more setups are split by lines. */
+.app-shell[data-theme] .sweep-variation { padding: 0; border: 0; border-radius: 0; background: none; }
+.app-shell[data-theme] .sweep-variation + .sweep-variation { padding-top: 14px; border-top: 1px solid var(--line); }
+.app-shell[data-theme] .sweep-fixed-settings { border: 0; border-block: 1px solid var(--line); border-radius: 0; background: none; }
+.app-shell[data-theme] .sweep-fixed-settings > summary { padding-inline: 0; }
+.app-shell[data-theme] .sweep-fixed-fields { padding: 4px 0 14px; }
 .sweep-planned-runs ol { display: grid; gap: 4px; margin: 0; padding: 0 0 12px 22px; font-size: var(--text-small); font-variant-numeric: tabular-nums; }
 .sweep-planned-runs li { overflow-wrap: anywhere; }
 
@@ -1060,7 +1067,6 @@
 .app-shell[data-theme] .sweep-results-workspace > :is(.back-link, .workspace-header) { justify-self: stretch; margin-bottom: 0; }
 .app-shell[data-theme] .sweep-results-workspace > .back-link { justify-self: start; margin-bottom: -6px; }
 .app-shell[data-theme] .sweep-figure-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 -20px; padding: 0 20px 16px; border-bottom: 1px solid var(--line); }
-.app-shell[data-theme] .sweep-figure-toolbar .segmented--icons { grid-template-columns: none; }
 .app-shell[data-theme] .sweep-figure-controls { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 -20px; padding: 12px 20px 16px; border-bottom: 1px solid var(--line); }
 .app-shell[data-theme] .sweep-figure-controls .field { flex: 1 1 200px; max-width: 320px; }
 .app-shell[data-theme] .sweep-chart-scroll { margin-top: 14px; }
@@ -1116,4 +1122,12 @@
   .app-shell[data-theme] :is(.inspection-dialog, .rename-dialog) > header { padding: 12px 14px; }
   .app-shell[data-theme] .inspection-content { padding: 14px; }
   .app-shell[data-theme] .rename-dialog > :not(header) { margin-inline: 14px; }
+}
+
+/* A borderless button that starts a line sits back by its padding, so its icon lines up with the text above. */
+.app-shell[data-theme] :is(.sweep-editor-fields, .sweep-add-setup, .sweep-base-actions) > .button--quiet:first-child,
+.app-shell[data-theme] .sweep-add-setting { margin-inline-start: -17px; }
+@media (max-width: 520px) {
+  .app-shell[data-theme] .network-settings-dialog > header .button,
+  .app-shell[data-theme] .sweep-results-workspace .workspace-header .button--quiet:first-child { margin-inline-start: -17px; }
 }
