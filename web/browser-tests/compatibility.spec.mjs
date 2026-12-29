@@ -56,7 +56,7 @@ test("an unweighted CSV blocks weight-only methods and extracts with Node Degree
     buffer: Buffer.from("source,target\na,b\nb,c\nb,d\nc,d\n"),
   });
   const mapping = page.getByRole("dialog", { name: "Review network settings" });
-  await expect(mapping.getByText("Unweighted", { exact: true })).toBeVisible();
+  await expect(mapping.getByText("Undirected, unweighted edge list")).toBeVisible();
   await mapping.getByRole("button", { name: "Use this mapping" }).click();
 
   const methods = page.getByRole("dialog", { name: "Choose a scoring method" });
@@ -81,7 +81,7 @@ test("a directed temporal example aggregates events and enables Disparity", asyn
   await page.getByRole("button", { name: /^Temporal interactions / }).click();
   await page.getByRole("button", { name: "Network settings" }).click();
   const settings = page.getByRole("dialog", { name: "Network settings" });
-  await expect(settings.getByText("Temporal event list", { exact: true })).toBeVisible();
+  await expect(settings.getByText(/^Undirected temporal event list/)).toBeVisible();
   await settings.getByRole("button", { name: "Change mapping" }).click();
   await settings.getByRole("checkbox", { name: /^Directed network/ }).check();
   await settings.getByRole("button", { name: "Done" }).click();

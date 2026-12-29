@@ -915,8 +915,21 @@
 .app-shell[data-theme] .range-inputs { grid-template-columns: minmax(0, 1fr) 88px; }
 
 /* Preview counts */
-.app-shell[data-theme] .analysis-workbench .preview-counts { gap: 8px 24px; }
-.app-shell[data-theme] .analysis-workbench .preview-counts > div { padding: 0; border: 0; background: none; }
+/* The counts, the graph and its legend share one frame, split by single lines. */
+.app-shell[data-theme] .analysis-workbench .preview-frame { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-card); }
+.app-shell[data-theme] .analysis-workbench .preview-frame > :is(.graph-preview, .graph-preview-locked, .analysis-preview-empty) { border: 0; border-radius: calc(var(--radius-card) - 1px); }
+.app-shell[data-theme] .analysis-workbench .preview-counts { gap: 1px; border-bottom: 1px solid var(--line); border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0; background: var(--line); }
+.app-shell[data-theme] .analysis-workbench .preview-counts > div { padding: 12px 14px; border: 0; border-radius: 0; background: var(--panel); }
+.app-shell[data-theme] .analysis-workbench .preview-counts > div:first-child { border-top-left-radius: calc(var(--radius-card) - 1px); }
+.app-shell[data-theme] .analysis-workbench .preview-counts > div:last-child { border-top-right-radius: calc(var(--radius-card) - 1px); }
+.app-shell[data-theme] .analysis-workbench .preview-frame > .preview-counts + :is(.graph-preview, .graph-preview-locked, .analysis-preview-empty) { border-start-start-radius: 0; border-start-end-radius: 0; }
+@media (max-width: 480px) {
+  .app-shell[data-theme] .analysis-workbench .preview-counts { grid-template-columns: 1fr 1fr; }
+  .app-shell[data-theme] .analysis-workbench .preview-counts > div { padding-inline: 10px; }
+  .app-shell[data-theme] .analysis-workbench .preview-counts .metric-label { white-space: nowrap; }
+  .app-shell[data-theme] .analysis-workbench .preview-counts > div:nth-child(2) { border-top-right-radius: calc(var(--radius-card) - 1px); }
+  .app-shell[data-theme] .analysis-workbench .preview-counts > div:last-child { grid-column: 1 / -1; border-radius: 0; }
+}
 .app-shell[data-theme] .component-count-note { color: var(--muted); font-size: var(--text-tiny); font-weight: 500; }
 
 /* Bottom action bar: on a phone it keeps to one row. */

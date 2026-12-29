@@ -90,6 +90,9 @@
 - The web app's pages use fewer boxes, the sweep chart fits the window, and
   charts no longer repeat the title that the menu above them already shows.
   Downloaded figures keep their title.
+- Network settings show the first rows of the file under Source, Target and
+  Weight, so you can check the mapping before you accept it. They replace the
+  "Source preview" fold-out.
 
 ## 0.3.0 (2026-12-03)
 
