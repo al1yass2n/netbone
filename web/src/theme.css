@@ -649,31 +649,26 @@
 
 .app-shell[data-theme] .analysis-preview h2 { font-size: var(--text-heading); font-weight: 600; letter-spacing: 0; }
 
+/* Each step's settings share one frame, split by single lines. */
+.step-frame { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-card); }
+.step-frame > * + * { border-top: 1px solid var(--line); }
+.step-frame > :is(.choice-card, .filter-main) { padding: 14px; }
+.filter-main { display: grid; gap: 14px; }
+
 .choice-card {
   display: grid;
-  gap: 6px;
+  gap: 8px;
 }
 
 .choice-card-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
 }
 
-.choice-card-head .label-with-hint { flex: 1 1 auto; min-width: 0; }
+.choice-card-name { display: grid; flex: 1 1 auto; justify-items: start; gap: 2px; min-width: 0; }
 .choice-card-head strong { font-size: var(--text-control); font-weight: 600; }
 .choice-card > p { margin: 0; color: var(--muted); font-size: var(--text-small); line-height: 1.45; }
-.choice-card > .method-paper-link {
-  justify-self: start;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 
 .app-shell[data-theme] .button.button--small {
   flex: none;
@@ -683,17 +678,17 @@
   font-size: var(--text-small);
 }
 
-/* The panel is the only box here. What sits inside it is separated by lines and space. */
-.app-shell[data-theme] .analysis-workbench .analysis-controls .advanced-options {
-  border: 0;
-  border-top: 1px solid var(--line);
-  border-radius: 0;
-  background: none;
-}
-.app-shell[data-theme] .analysis-workbench .analysis-controls .advanced-options > summary { padding-inline: 0 4px; }
-.app-shell[data-theme] .analysis-workbench .analysis-controls .advanced-options > :is(.scoring-settings, .control-stack) { padding: 0 0 12px; border-top: 0; }
-.app-shell[data-theme] .analysis-workbench .analysis-controls .advanced-options + .advanced-options { margin-top: -14px; }
-.app-shell[data-theme] .analysis-workbench .analysis-controls .advanced-options:last-child { margin-bottom: -14px; }
+.app-shell[data-theme] .analysis-workbench .step-frame .advanced-options { border: 0; border-radius: 0; background: none; }
+.app-shell[data-theme] .analysis-workbench .step-frame > .advanced-options { border-top: 1px solid var(--line); }
+.app-shell[data-theme] .analysis-workbench .step-frame .advanced-options > summary { padding-inline: 14px; }
+.app-shell[data-theme] .analysis-workbench .step-frame .advanced-options > :is(.scoring-settings, .control-stack) { padding: 14px; border-top: 1px solid var(--line); }
+/* Groups of choices under a fold-out are split by a line that reaches both edges. */
+.app-shell[data-theme] .step-frame .method-controls { gap: 14px; }
+.app-shell[data-theme] .step-frame .method-controls > * + .choice-field { margin-inline: -14px; padding: 14px 14px 0; border-top: 1px solid var(--line); }
+/* Floated, so a group's name sits under the line and not on it. */
+.app-shell[data-theme] .step-frame .choice-field legend { float: left; width: 100%; padding-inline: 0; }
+.app-shell[data-theme] .step-frame .choice-field legend + * { clear: both; }
+.app-shell[data-theme] .analysis-workbench .step-frame .advanced-method-settings { margin: 0 -14px -14px; border-top: 1px solid var(--line); }
 
 .app-shell[data-theme] .analysis-workbench .analysis-controls .advanced-options > summary {
   min-height: 44px;
@@ -1010,8 +1005,11 @@
 .saved-result-list > :first-child .saved-result__menu > .menu-list { top: calc(100% + 6px); bottom: auto; }
 
 /* Compare page */
-.app-shell[data-theme] .comparison-toolbar { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
-.app-shell[data-theme] .property-view { margin-top: 14px; }
+/* The panel is the frame: the views, the menu and the chart are split by lines that reach its edges. */
+.app-shell[data-theme] .comparison-toolbar { margin: 0 -18px; padding: 0 18px 18px; border-bottom: 1px solid var(--line); }
+.app-shell[data-theme] .property-view { margin-top: 0; }
+.app-shell[data-theme] .compare-metric-field { width: auto; margin: 0 -18px 18px; padding: 14px 18px 18px; border-bottom: 1px solid var(--line); }
+.app-shell[data-theme] .compare-metric-field > select { max-width: 360px; }
 .comparison-canvas { grid-template-columns: minmax(0, 1fr); }
 .figure-scroll { max-width: 100%; overflow-x: auto; }
 @media (max-width: 640px) {
@@ -1061,15 +1059,17 @@
 .app-shell[data-theme] .sweep-results-workspace { gap: 16px; }
 .app-shell[data-theme] .sweep-results-workspace > :is(.back-link, .workspace-header) { justify-self: stretch; margin-bottom: 0; }
 .app-shell[data-theme] .sweep-results-workspace > .back-link { justify-self: start; margin-bottom: -6px; }
-.app-shell[data-theme] .sweep-figure-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0; }
+.app-shell[data-theme] .sweep-figure-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 -20px; padding: 0 20px 16px; border-bottom: 1px solid var(--line); }
 .app-shell[data-theme] .sweep-figure-toolbar .segmented--icons { grid-template-columns: none; }
-.app-shell[data-theme] .sweep-figure-controls { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0 0; }
+.app-shell[data-theme] .sweep-figure-controls { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 -20px; padding: 12px 20px 16px; border-bottom: 1px solid var(--line); }
 .app-shell[data-theme] .sweep-figure-controls .field { flex: 1 1 200px; max-width: 320px; }
 .app-shell[data-theme] .sweep-chart-scroll { margin-top: 14px; }
-/* The whole chart shows at once: the bars, menus and note around it take about 440px. */
-.app-shell[data-theme] .sweep-chart-scroll .sweep-figure { max-height: max(300px, calc(100dvh - 440px)); margin-top: 0; }
+/* The whole chart shows at once: the bars, menus and note around it take about 460px. */
+.app-shell[data-theme] .sweep-chart-scroll .sweep-figure { max-height: max(300px, calc(100dvh - 460px)); margin-top: 0; }
 .app-shell[data-theme] :is(.compare-workspace, .sweep-workspace) { padding-top: 20px; }
-.app-shell[data-theme] .sweep-point-details { min-height: 1.5rem; }
+.app-shell[data-theme] .sweep-point-details { min-height: 1.5rem; margin: 14px -20px 0; padding: 12px 20px 0; border-top: 1px solid var(--line); }
+.app-shell[data-theme] .sweep-point-details .sweep-figure-note { margin: 0; }
+.app-shell[data-theme] .sweep-figure-panel { padding-bottom: 14px; }
 .app-shell[data-theme] .sweep-point-details ul { margin: 0; padding: 0 0 0 18px; border: 0; font-size: var(--text-small); }
 .app-shell[data-theme] .sweep-table-panel > header { margin-bottom: 12px; }
 .app-shell[data-theme] .sweep-table-panel h2 { font-size: var(--text-heading); font-weight: 600; }

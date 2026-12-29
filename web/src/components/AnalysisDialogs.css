@@ -91,24 +91,11 @@
   color: var(--ink);
 }
 
-.app-shell--analysis .network-settings-dialog .weight-meaning {
-  min-width: 0;
-  margin-inline: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-}
-
-.app-shell--analysis .network-settings-dialog .weight-meaning legend { padding: 0 0 4px; color: var(--ink); font-weight: 700; }
-
 .app-shell--analysis .network-settings-dialog .weight-meaning input { accent-color: var(--accent); }
 
 .app-shell--analysis .network-settings-dialog .weight-meaning .choice-option > span { background: var(--panel); }
 
-.app-shell--analysis .network-settings-dialog .weight-meaning .choice-option input:checked + span {
-  border-color: var(--dialog-selected-line);
-  background: var(--accent-soft);
-}
+.app-shell--analysis .network-settings-dialog .weight-meaning .choice-option input:checked + span { background: var(--accent-soft); }
 
 .app-shell--analysis .network-settings-dialog .readiness {
   border-color: var(--dialog-error-line);

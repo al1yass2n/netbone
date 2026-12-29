@@ -31,7 +31,7 @@ test("a chosen method links to the paper that defines it", async ({ page }) => {
   await page.getByRole("button", { name: /^Temporal interactions / }).click();
   await page.getByRole("button", { name: "Choose method", exact: true }).click();
   await page.getByRole("dialog", { name: "Choose a scoring method" }).getByRole("button", { name: /^Node Betweenness / }).click();
-  const paper = page.getByRole("link", { name: "Paper for Node Betweenness (opens in a new tab)" });
+  const paper = page.getByRole("link", { name: "Freeman 1977 (paper for Node Betweenness, opens in a new tab)" });
   await expect(paper).toHaveAttribute("href", "https://doi.org/10.2307/3033543");
   await expect(paper).toHaveAttribute("target", "_blank");
   await expect(paper).toHaveAttribute("title", /^Freeman, L\. C\. \(1977\)/);

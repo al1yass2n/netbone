@@ -2866,13 +2866,24 @@ html:has(.analysis-dock) { scroll-padding-block-end: 128px; }
   .mapping-list > div { grid-template: auto / minmax(7rem, 2fr) 3fr; }
   .mapping-list > div + div { border-inline-start: 0; border-top: 1px solid var(--line); }
   .mapping-list dt { padding-inline-start: var(--panel-inset); border-bottom: 0; }
+  .mapping-list > div:last-child dt { border-end-start-radius: calc(var(--radius-card) - 1px); }
   .mapping-list :is(dt, dd) { padding-block: 9px; }
 }
-.weight-meaning { padding: 8px 12px 12px; border: 1px solid var(--button-green-border); border-radius: var(--radius-card); background: #f4f8f5; }
-.weight-meaning legend { padding-inline: 4px; color: var(--ink); font-size: var(--text-control); }
-.weight-meaning > p { margin-top: 0; }
-.weight-meaning .choice-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
-.weight-meaning .choice-option > span { height: 100%; }
+/* One frame: the question, then its two answers side by side. */
+.weight-meaning.choice-field { --panel-inset: clamp(12px, 2.6vw, 18px); overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--panel); }
+/* Floated, so the question sits inside the frame and not on its border. */
+.weight-meaning legend { float: left; width: 100%; padding: 14px var(--panel-inset) 0; color: var(--ink); font-size: var(--text-heading); font-weight: 700; }
+.weight-meaning.choice-field > p { clear: both; margin: 0; padding: 4px var(--panel-inset) 14px; }
+.weight-meaning .choice-grid { grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--line); }
+.weight-meaning .choice-option + .choice-option { border-inline-start: 1px solid var(--line); }
+.weight-meaning .choice-option > span { height: 100%; padding: 12px var(--panel-inset) 14px calc(var(--panel-inset) + 26px); border: 0; border-radius: 0; }
+.weight-meaning .choice-option input { top: 15px; left: var(--panel-inset); margin: 0; }
+.network-settings-stack > details { border-radius: var(--radius-card); }
+.network-settings-stack > details > summary { padding-inline: clamp(12px, 2.6vw, 18px); }
+@media (max-width: 560px) {
+  .weight-meaning .choice-grid { grid-template-columns: minmax(0, 1fr); }
+  .weight-meaning .choice-option + .choice-option { border-inline-start: 0; border-top: 1px solid var(--line); }
+}
 .method-library-results h3 { margin: 0; font-size: var(--text-control); }
 .method-library-results { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .method-library-results + .method-list { margin-top: -8px; }
@@ -2916,17 +2927,7 @@ html:has(.analysis-dock) { scroll-padding-block-end: 128px; }
 .graph-preview-locked p { margin: 0; font-size: var(--text-small); }
 .method-list .method-family > button, .example-list > button { border-radius: var(--button-radius); }
 
-.method-paper-link {
-  margin-left: 6px;
-  padding: 1px 8px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-pill);
-  color: var(--accent);
-  font-size: var(--text-small);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.method-paper-link:hover { border-color: var(--accent); background: var(--accent-soft); }
+.method-paper-link { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-size: var(--text-small); font-weight: 500; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; }
+.method-paper-link:hover { text-decoration-color: currentColor; }
 .method-paper-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .temporal-paper { margin: -4px 0 0; color: var(--muted); font-size: var(--text-small); }

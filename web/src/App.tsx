@@ -8,6 +8,7 @@ import {
   CircleAlert,
   Clock3,
   Download,
+  ExternalLink,
   GitCompareArrows,
   LoaderCircle,
   Moon,
@@ -1075,16 +1076,16 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
             <h2 className="analysis-step-title"><span aria-hidden="true">1</span> Method</h2>
           </div>
           {!method && <p className="analysis-step-intro">Choose how Netbone scores the nodes or edges in this network.</p>}
-          {method && <div className="choice-card">
+          {method && <div className="step-frame"><div className="choice-card">
             <div className="choice-card-head">
-              <div className="label-with-hint"><strong>{method.label}</strong><Hint label={`How ${method.label} scores the network`}>{contextualMeaning(method, context)}</Hint></div>
+              <div className="choice-card-name"><div className="label-with-hint"><strong>{method.label}</strong><Hint label={`How ${method.label} scores the network`}>{contextualMeaning(method, context)}</Hint></div>
+                {method.references?.[0] && <a className="method-paper-link" href={method.references[0].url} target="_blank" rel="noreferrer" title={method.references[0].citation}>{methodSource(method) || "Paper"}<span className="visually-hidden"> (paper for {method.label}, opens in a new tab)</span><ExternalLink size={13} aria-hidden="true" /></a>}
+              </div>
               {methodChoiceButton}
             </div>
             {methodGoal && <p>{methodGoal}.</p>}
-            {method.references?.[0] && <a className="method-paper-link" href={method.references[0].url} target="_blank" rel="noreferrer" title={method.references[0].citation}>Paper<span className="visually-hidden"> for {method.label} (opens in a new tab)</span></a>}
-          </div>}
-          {selectedBlocked && <div className="compatibility-warning"><CircleAlert size={17} /><span>{selectedBlocked}. Browse methods to choose one for this network.</span></div>}
-          {method && !demoMode && methodSpecs.length > 0 && (
+          </div>
+          {!demoMode && methodSpecs.length > 0 && (
             <details className="advanced-options analysis-score-settings" open={!score && busy !== "score" ? true : undefined}>
               <summary>Method settings</summary>
               <div className="scoring-settings">
@@ -1098,6 +1099,8 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
               </div>
             </details>
           )}
+          </div>}
+          {selectedBlocked && <div className="compatibility-warning"><CircleAlert size={17} /><span>{selectedBlocked}. Browse methods to choose one for this network.</span></div>}
           {!score && <div className="step-actions">
             {method ? <button className="button button--primary" disabled={busy !== "" || !networkReady || Boolean(selectedBlocked)} onClick={onScore}>
               {busy === "score" ? <LoaderCircle className="spin" size={17} /> : <Play size={17} fill="currentColor" />}
@@ -1120,6 +1123,8 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
               ))}
             </div>
           )}
+          <div className="step-frame">
+          <div className="filter-main">
           <p className="filter-description">
             {demoMode && <strong>{filterLabel(filterName)}. </strong>}
             {filterDescription(filterName, context, method)}
@@ -1127,6 +1132,7 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
           </p>
           <Warnings warnings={score.warnings} />
           {basicFilterSpecs.length > 0 && <div className="control-stack filter-controls">{basicFilterSpecs.map((control) => <ControlField key={control.name} control={control} value={filterControls[control.name]} onChange={onFilterControl} />)}</div>}
+          </div>
           <details className="advanced-options"><summary>Score distribution</summary><div className="scoring-settings">
             {score.statistics.length < score.score_summary.score_row_count && <p>Showing {formatValue(score.statistics.length)} of {formatValue(score.score_summary.score_row_count)} scores.</p>}
             <ScoreDistribution
@@ -1138,6 +1144,7 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
             />
           </div></details>
           {advancedFilterSpecs.length > 0 && <details className="advanced-options"><summary>Advanced filter options <span>{advancedFilterSpecs.length}</span></summary><div className="control-stack">{advancedFilterSpecs.map((control) => <ControlField key={control.name} control={control} value={filterControls[control.name]} onChange={onFilterControl} />)}</div></details>}
+          </div>
         </section>}
         </fieldset>
 

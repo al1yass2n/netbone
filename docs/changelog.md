@@ -92,6 +92,8 @@
   Downloaded figures keep their title.
 - Network settings show which file column fills each role, such as Source and
   Weight, in one clear strip.
+- A chosen method shows its paper by author and year, such as Serrano et al.
+  2009, right under its name.
 
 ## 0.3.0 (2026-12-03)
 

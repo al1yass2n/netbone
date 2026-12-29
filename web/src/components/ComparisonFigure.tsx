@@ -85,7 +85,7 @@ const MatrixFigure = forwardRef<SVGSVGElement, Omit<ComparisonFigureProps, "scop
   function MatrixFigure({ records, metric, labels, title, description }, ref) {
     const cell = Math.max(64, Math.min(96, 560 / Math.max(1, labels.length)));
     const left = 190;
-    const top = 142;
+    const top = 150;
     const legendWidth = 180;
     const width = Math.max(720, left + labels.length * cell + 64);
     const height = Math.max(430, top + labels.length * cell + 92);
@@ -109,7 +109,8 @@ const MatrixFigure = forwardRef<SVGSVGElement, Omit<ComparisonFigureProps, "scop
         <rect className="figure-paper" width={width} height={height} fill="#ffffff" />
         <text className="figure-ink" x={24} y={34} fill="#1a1f25" fontSize={22} fontWeight={750}>{title}</text>
         <text className="figure-muted" x={24} y={58} fill="#5d6670" fontSize={13}>{truncate(description, 100)}</text>
-        <g transform={`translate(${width - legendWidth - 28} 78)`}>
+        <g transform={`translate(${width - legendWidth - 28} 88)`}>
+          <text className="figure-soft" x={legendWidth} y={-8} fill="#3f4750" fontSize={11} fontWeight={650} textAnchor="end">{title}</text>
           <rect width={legendWidth} height={10} rx={2} fill={`url(#legend-${safeId(metric)})`} />
           <text className="figure-muted" y={26} fill="#5d6670" fontSize={10}>{metric === "score_spearman" ? "-1 disagreement" : "0"}</text>
           <text className="figure-muted" x={legendWidth} y={26} fill="#5d6670" fontSize={10} textAnchor="end">{metric === "score_spearman" ? "+1 agreement" : axisValue(metric, maximum)}</text>
