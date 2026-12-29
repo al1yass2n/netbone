@@ -222,3 +222,14 @@ export function labelize(value: string): string {
     .replace(/\b\w/g, (character) => character.toUpperCase());
 }
 
+
+/** A paper's authors and year, such as "Coscia & Neffke 2017", from its full citation. */
+export function shortCitation(citation: string): string {
+  const [authors = "", year] = citation.split(/\s*\((\d{4})\)/);
+  if (!year) return "Paper";
+  // Every author is written "Surname, X. Y.", so the surnames are the parts before initials.
+  const surnames = [...authors.matchAll(/(?:^|,\s*(?:&\s*)?|&\s*)([^,&]+),\s*[^\s,.]\./g)].map((match) => (match[1] ?? "").trim());
+  const [first, second] = surnames;
+  if (!first) return "Paper";
+  return `${first}${surnames.length > 2 ? " et al." : second ? ` & ${second}` : ""} ${year}`;
+}

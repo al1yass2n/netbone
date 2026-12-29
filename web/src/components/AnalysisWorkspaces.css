@@ -23,7 +23,7 @@
 
 .compare-workspace .selection-pane,
 .compare-workspace .comparison-canvas {
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   padding: 18px;
 }
 
@@ -106,7 +106,7 @@
 .sweep-configure-panel {
   min-width: 0;
   padding: clamp(14px, 3vw, 24px);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
 }
 
 .sweep-editor-fields {
@@ -120,7 +120,7 @@
 
 .sweep-editor-fields > h2 {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: var(--text-heading);
 }
 
 .sweep-setup-picker {
@@ -132,7 +132,7 @@
   flex-wrap: wrap;
   gap: 5px 12px;
   align-items: baseline;
-  font-size: 0.88rem;
+  font-size: var(--text-small);
   overflow-wrap: anywhere;
 }
 
@@ -150,7 +150,7 @@
   gap: 9px;
   padding: 13px;
   border: 1px solid #cbded3;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: #f6faf7;
 }
 
@@ -192,7 +192,7 @@
 
 .sweep-fixed-message {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--text-small);
 }
 
 .sweep-fixed-settings > summary,
@@ -262,7 +262,7 @@
   margin-top: 12px;
   padding: 8px 13px max(8px, env(safe-area-inset-bottom));
   border: 1px solid var(--line);
-  border-radius: 13px 13px 0 0;
+  border-radius: var(--radius-card);
   background: var(--panel);
   box-shadow: 0 -5px 18px rgb(23 48 43 / 9%);
 }

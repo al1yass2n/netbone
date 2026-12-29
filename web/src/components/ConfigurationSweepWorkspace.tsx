@@ -488,10 +488,11 @@ function SweepResults({ result, schema, heading, onBack, onEdit }: {
       </div>
     </header>
     <SweepVisualizations figure={figure} />
-    <section className="panel sweep-table-panel" aria-labelledby="sweep-table-title">
+    {/* The table view above already lists the runs, so this one only follows a chart or an empty state. */}
+    {!(figure.view === "table" && figure.ready) && <section className="panel sweep-table-panel" aria-labelledby="sweep-table-title">
       <header><div><h2 id="sweep-table-title">Measurements</h2><p>One row for each run.</p></div></header>
       <SweepTable result={result} labels={figure.runLabels} />
-    </section>
+    </section>}
     {drawerOpen && <RunSettingsDrawer result={result} schema={schema} onClose={closeDrawer} />}
   </main>;
 }

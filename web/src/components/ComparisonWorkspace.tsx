@@ -355,9 +355,9 @@ function AlignmentTable({ alignment }: { alignment: ComparisonResponse["alignmen
   return (
     <div className="table-wrap">
       <table>
-        <thead><tr>{columns.map((column) => <th key={column}>{headings[column]}</th>)}</tr></thead>
+        <thead><tr>{columns.map((column) => <th key={column} className={/^(value|importance)/.test(column) ? "is-numeric" : undefined}>{headings[column]}</th>)}</tr></thead>
         <tbody>{alignment.points.map((point, index) => (
-          <tr key={index}>{columns.map((column) => <td key={column}>{formatValue(point[column as keyof typeof point])}</td>)}</tr>
+          <tr key={index}>{columns.map((column) => <td key={column} className={/^(value|importance)/.test(column) ? "is-numeric" : undefined}>{formatValue(point[column as keyof typeof point])}</td>)}</tr>
         ))}</tbody>
       </table>
     </div>

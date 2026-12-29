@@ -8,6 +8,7 @@ import {
   CircleAlert,
   Clock3,
   Download,
+  ExternalLink,
   GitCompareArrows,
   LoaderCircle,
   Moon,
@@ -67,6 +68,7 @@ import {
   methodCompatibilityReason,
   effectiveWeightMeaning,
   parseHeaders,
+  shortCitation,
 } from "./utils";
 
 import { demoMode, loadDemo } from "./demo-api";
@@ -725,14 +727,14 @@ function NetworkSettings({ data, context, preview, busy, schema, onData, onConte
           {!showMapping && (
             <dl className="mapping-list" id="network-column-mapping">
               {data.mode !== "graphml" && <>
-                <div><dt>Source</dt><dd>{data.source || "Choose a column"}</dd></div>
-                <div><dt>Target</dt><dd>{data.target || "Choose a column"}</dd></div>
+                <MappingKey role="Source" column={data.source} />
+                <MappingKey role="Target" column={data.target} />
               </>}
               {data.mode === "temporal" ? <>
-                <div><dt>Time</dt><dd>{data.time || "Choose a column"}</dd></div>
-                <div><dt>Event magnitude</dt><dd>{data.eventWeight || "Unit magnitude"}</dd></div>
-              </> : <div><dt>{data.mode === "graphml" ? "Weight attribute" : "Weight"}</dt><dd>{data.weight || "Unweighted"}</dd></div>}
-              <div><dt>Input direction</dt><dd>{data.directed ? "Directed" : "Undirected"}</dd></div>
+                <MappingKey role="Time" column={data.time} />
+                <MappingKey role="Event magnitude" column={data.eventWeight} empty="Unit magnitude" />
+              </> : <MappingKey role="Weight" column={data.weight} empty="Unweighted" />}
+              <div><dt>Direction</dt><dd>{data.directed ? "Directed" : "Undirected"}</dd></div>
             </dl>
           )}
           {showMapping && (
@@ -762,12 +764,12 @@ function NetworkSettings({ data, context, preview, busy, schema, onData, onConte
           )}
           {data.mode === "temporal" && (
             <div className="temporal-panel">
-              <div className="section-divider"><span>TEMPORAL WEIGHTING</span></div>
+              <div className="section-divider"><span>Temporal weighting</span></div>
               <label className="field"><span>Weighting</span><select value={data.temporalWeighting} onChange={(event) => {
                 const weighting = schema.temporal.weightings.find((item) => item.name === event.target.value);
                 onData({ temporalWeighting: event.target.value, temporalParameters: { ...(weighting?.default_parameters || {}) } });
               }}>{schema.temporal.weightings.map((item) => <option key={item.name} value={item.name}>{item.label}</option>)}</select><small>{temporalSpec?.description}</small></label>
-              {temporalSpec?.references?.[0] && <p className="temporal-paper">Source <a className="method-paper-link" href={temporalSpec.references[0].url} target="_blank" rel="noreferrer" title={temporalSpec.references[0].citation}>Paper<span className="visually-hidden"> for {temporalSpec.label} (opens in a new tab)</span></a></p>}
+              {temporalSpec?.references?.[0] && <p className="temporal-paper"><a className="method-paper-link" href={temporalSpec.references[0].url} target="_blank" rel="noreferrer" title={temporalSpec.references[0].citation}>{shortCitation(temporalSpec.references[0].citation)}<span className="visually-hidden"> (paper for {temporalSpec.label}, opens in a new tab)</span><ExternalLink size={13} aria-hidden="true" /></a></p>}
               <div className="field-grid">{temporalControls.map((control) => <ControlField key={control.name} control={control} value={data.temporalParameters[control.name]} onChange={(name, value) => onData({ temporalParameters: { ...data.temporalParameters, [name]: value } })} />)}</div>
             </div>
           )}
@@ -802,7 +804,7 @@ function NetworkSettings({ data, context, preview, busy, schema, onData, onConte
           {data.mode === "graphml" && (
             <div className="graphml-summary">
               <Network size={28} />
-              <div><strong>GraphML structure</strong><small>{formatValue(preview?.node_count)} nodes · {formatValue(preview?.edge_count)} {preview?.directed ? "arcs" : "edges"} · {numericAttributes.length} numeric edge attributes</small></div>
+              <div><strong>GraphML structure</strong><small>{formatValue(preview?.node_count)} nodes, {formatValue(preview?.edge_count)} {preview?.directed ? "arcs" : "edges"}, {numericAttributes.length} numeric edge attributes</small></div>
             </div>
           )}
           {data.mode !== "graphml" && !preview?.records?.length && <p>{busy || !preview ? "Checking file…" : "Sample rows are available after the mapping is valid."}</p>}
@@ -824,6 +826,11 @@ function NetworkSettings({ data, context, preview, busy, schema, onData, onConte
           </details>
       </div>
   );
+}
+
+/** One role in the network and the file column that fills it. */
+function MappingKey({ role, column, empty = "Choose a column" }: { role: string; column: string; empty?: string }) {
+  return <div><dt>{role}</dt><dd>{column ? <code>{column}</code> : empty}</dd></div>;
 }
 
 interface AnalysisWorkspaceProps extends Omit<NetworkSettingsProps, "busy"> {
@@ -959,7 +966,7 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
   );
   const dockStatus = busy === "score" ? message : score
     ? filterPreviewError ? "Preview unavailable" : !draftReady ? "Updating preview…"
-      : savedCount === 1 ? "1 saved · save one more to compare" : graph?.truncated ? "Backbone counts ready" : "Preview ready"
+      : savedCount === 1 ? "1 saved. Save one more to compare." : graph?.truncated ? "Backbone counts ready" : "Preview ready"
     : networkReady ? selectedBlocked ? "Choose a compatible method" : "Compute scores to see the backbone"
       : waitingForData ? "Checking network…" : "Review Network settings to continue";
 
@@ -987,7 +994,7 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
         <header>
           <div>
             <h2 id="network-settings-title">{mappingReviewPending ? "Review network settings" : "Network settings"}</h2>
-            <p className="network-settings-file">{data.filename || "Imported data"}{typeof preview?.row_count === "number" ? ` · ${formatValue(preview.row_count)} rows` : ""}</p>
+            <p className="network-settings-file">{data.filename || "Imported data"}{typeof preview?.row_count === "number" ? `, ${formatValue(preview.row_count)} rows` : ""}</p>
           </div>
           <button className="button button--quiet" onClick={props.onImport}>Replace file</button>
         </header>
@@ -1070,16 +1077,16 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
             <h2 className="analysis-step-title"><span aria-hidden="true">1</span> Method</h2>
           </div>
           {!method && <p className="analysis-step-intro">Choose how Netbone scores the nodes or edges in this network.</p>}
-          {method && <div className="choice-card">
+          {method && <div className="step-frame"><div className="choice-card">
             <div className="choice-card-head">
-              <div className="label-with-hint"><strong>{method.label}</strong><Hint label={`How ${method.label} scores the network`}>{contextualMeaning(method, context)}</Hint></div>
+              <div className="choice-card-name"><div className="label-with-hint"><strong>{method.label}</strong><Hint label={`How ${method.label} scores the network`}>{contextualMeaning(method, context)}</Hint></div>
+                {method.references?.[0] && <a className="method-paper-link" href={method.references[0].url} target="_blank" rel="noreferrer" title={method.references[0].citation}>{methodSource(method) || "Paper"}<span className="visually-hidden"> (paper for {method.label}, opens in a new tab)</span><ExternalLink size={13} aria-hidden="true" /></a>}
+                {methodGoal && <p>{methodGoal}.</p>}
+              </div>
               {methodChoiceButton}
             </div>
-            {methodGoal && <p>{methodGoal}.</p>}
-            {method.references?.[0] && <a className="method-paper-link" href={method.references[0].url} target="_blank" rel="noreferrer" title={method.references[0].citation}>Paper<span className="visually-hidden"> for {method.label} (opens in a new tab)</span></a>}
-          </div>}
-          {selectedBlocked && <div className="compatibility-warning"><CircleAlert size={17} /><span>{selectedBlocked}. Browse methods to choose one for this network.</span></div>}
-          {method && !demoMode && methodSpecs.length > 0 && (
+          </div>
+          {!demoMode && methodSpecs.length > 0 && (
             <details className="advanced-options analysis-score-settings" open={!score && busy !== "score" ? true : undefined}>
               <summary>Method settings</summary>
               <div className="scoring-settings">
@@ -1093,6 +1100,8 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
               </div>
             </details>
           )}
+          </div>}
+          {selectedBlocked && <div className="compatibility-warning"><CircleAlert size={17} /><span>{selectedBlocked}. Browse methods to choose one for this network.</span></div>}
           {!score && <div className="step-actions">
             {method ? <button className="button button--primary" disabled={busy !== "" || !networkReady || Boolean(selectedBlocked)} onClick={onScore}>
               {busy === "score" ? <LoaderCircle className="spin" size={17} /> : <Play size={17} fill="currentColor" />}
@@ -1115,6 +1124,8 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
               ))}
             </div>
           )}
+          <div className="step-frame">
+          <div className="filter-main">
           <p className="filter-description">
             {demoMode && <strong>{filterLabel(filterName)}. </strong>}
             {filterDescription(filterName, context, method)}
@@ -1122,6 +1133,7 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
           </p>
           <Warnings warnings={score.warnings} />
           {basicFilterSpecs.length > 0 && <div className="control-stack filter-controls">{basicFilterSpecs.map((control) => <ControlField key={control.name} control={control} value={filterControls[control.name]} onChange={onFilterControl} />)}</div>}
+          </div>
           <details className="advanced-options"><summary>Score distribution</summary><div className="scoring-settings">
             {score.statistics.length < score.score_summary.score_row_count && <p>Showing {formatValue(score.statistics.length)} of {formatValue(score.score_summary.score_row_count)} scores.</p>}
             <ScoreDistribution
@@ -1133,6 +1145,7 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
             />
           </div></details>
           {advancedFilterSpecs.length > 0 && <details className="advanced-options"><summary>Advanced filter options <span>{advancedFilterSpecs.length}</span></summary><div className="control-stack">{advancedFilterSpecs.map((control) => <ControlField key={control.name} control={control} value={filterControls[control.name]} onChange={onFilterControl} />)}</div></details>}
+          </div>
         </section>}
         </fieldset>
 
@@ -1140,13 +1153,15 @@ function AnalysisWorkspace(props: AnalysisWorkspaceProps) {
           <header>
             <div className="label-with-hint"><h2 id="live-preview-title" tabIndex={-1} ref={previewHeading}>Network preview</h2><Hint label="How to read the network preview">Thicker teal edges belong to the backbone. Gray edges were left out. The drawing is available for networks with up to 80 nodes and 1,000 edges.</Hint></div>
           </header>
-          {filterPreview && <RetentionPreview preview={filterPreview} directed={Boolean(graph?.directed)} />}
-          {graph ? <NetworkPreview graph={graph} /> : (
-            <div className="analysis-preview-empty">
-              <div aria-hidden="true"><BackboneIllustration /></div>
-              <p role="status">{filterPreviewError || (score ? "Updating the preview…" : "The backbone preview appears once the scores are ready.")}</p>
-            </div>
-          )}
+          <div className="preview-frame">
+            {filterPreview && <RetentionPreview preview={filterPreview} directed={Boolean(graph?.directed)} />}
+            {graph ? <NetworkPreview graph={graph} /> : (
+              <div className="analysis-preview-empty">
+                <div aria-hidden="true"><BackboneIllustration /></div>
+                <p role="status">{filterPreviewError || (score ? "Updating the preview…" : "The backbone preview appears once the scores are ready.")}</p>
+              </div>
+            )}
+          </div>
           <Warnings warnings={[...new Set([...(filterPreview?.warnings || []), ...(result?.warnings || [])])].filter((warning) => !score?.warnings.includes(warning))} />
           {score && <a className="analysis-return-link" href="#retention-title" onClick={jumpToHeading}>Back to filter</a>}
         </section>
@@ -1221,7 +1236,7 @@ function DataSample({ records, headers, mappedColumns }: { records: JsonRecord[]
   return (
     <div className="data-sample">
       <div className="data-sample-heading">
-        <strong id="sample-rows-title">Sample rows</strong>
+        <strong id="sample-rows-title" className={hasExtra ? undefined : "visually-hidden"}>Sample rows</strong>
         {hasExtra && <button type="button" className="button button--quiet" aria-controls="source-sample-table" onClick={toggleColumns}>
           {showAll ? "Show mapped columns" : `Show all ${allColumns.length} columns`}
         </button>}

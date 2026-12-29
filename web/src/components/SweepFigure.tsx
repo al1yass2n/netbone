@@ -1,6 +1,6 @@
 import { BarChart3, Table2 } from "lucide-react";
 import { forwardRef, useMemo, useRef, useState } from "react";
-import { figureColor, niceTicks, seriesClass } from "../chart";
+import { figureColor, figureFrame, niceTicks, seriesClass } from "../chart";
 import { downloadPngFigure, downloadSvgFigure } from "../figureExport";
 import { formatMetric, isRatioMetric, metricLabel, sentenceCase } from "../labels";
 import { numericSweepParameters, sweepRunLabels, tradeoffRows, trajectoryRows } from "../sweepFigureData";
@@ -112,9 +112,9 @@ export function SweepVisualizations({ figure }: { figure: SweepFigureState }) {
         <button role="tab" aria-selected={mode === "trajectory"} onClick={() => setMode("trajectory")}>Trajectory</button>
         <button role="tab" aria-selected={mode === "tradeoff"} onClick={() => setMode("tradeoff")}>Trade-off</button>
       </div>
-      <div className="segmented segmented--icons" role="group" aria-label="Sweep chart view">
-        <button aria-pressed={view === "chart"} aria-label="Chart" title="Chart" onClick={() => setView("chart")}><BarChart3 size={17} aria-hidden="true" /></button>
-        <button aria-pressed={view === "table"} aria-label="Table" title="Table" onClick={() => setView("table")}><Table2 size={17} aria-hidden="true" /></button>
+      <div className="segmented compare-view-toggle" role="group" aria-label="Sweep chart view">
+        <button aria-pressed={view === "chart"} onClick={() => setView("chart")}><BarChart3 size={15} aria-hidden="true" />Chart</button>
+        <button aria-pressed={view === "table"} onClick={() => setView("table")}><Table2 size={15} aria-hidden="true" />Table</button>
       </div>
     </div>
     {controls.length > 0 && <div className="sweep-figure-controls">{controls}</div>}
@@ -125,7 +125,7 @@ export function SweepVisualizations({ figure }: { figure: SweepFigureState }) {
           <div className="sweep-point-details" aria-live="polite">
             {pointRuns.length > 0
               ? <ul>{pointRuns.map((row) => <li key={row.runId}><strong>{row.runLabel}</strong> <span>· {yLabel} {axisValue(row.y ?? 0, yIsPercent)}</span></li>)}</ul>
-              : <p className="sweep-figure-note">Point to a dot to see its run.{unavailableCount ? ` ${unavailableCount} of ${rows.length} runs have no value and are listed in the table.` : ""}</p>}
+              : <p className="sweep-figure-note">{severalLines || mode === "tradeoff" ? `${description} ` : ""}Point to a dot to see its run.{unavailableCount ? ` ${unavailableCount} of ${rows.length} runs have no value and are listed in the table.` : ""}</p>}
           </div>
         </>
           : <div className="empty-state empty-state--quiet"><h3>No values to plot</h3><p>Open the table to read why these values are unavailable.</p></div>}
@@ -168,7 +168,7 @@ const SweepFigure = forwardRef<SVGSVGElement, {
     else points.set(key, [row]);
   }
 
-  return <svg ref={ref} className="comparison-figure sweep-figure" viewBox={`0 0 ${width} ${height}`} role="group" aria-labelledby={`${id}-title ${id}-description`}>
+  return <svg ref={ref} className="comparison-figure sweep-figure" {...figureFrame(width, height)} role="group" aria-labelledby={`${id}-title ${id}-description`}>
     <title id={`${id}-title`}>{title}</title><desc id={`${id}-description`}>{description}</desc>
     <rect className="figure-paper" width={width} height={height} fill="#ffffff" />
     <text className="figure-ink" x={24} y={35} fill="#1a1f25" fontSize={22} fontWeight={750}>{truncate(title, 68)}</text>

@@ -1,6 +1,6 @@
 import { RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 import { forwardRef, useEffect, useRef, useState } from "react";
-import { rankTicks } from "../chart";
+import { FIGURE_HEADER, figureFrame, rankTicks } from "../chart";
 import { formatMetric, metricLabel } from "../labels";
 import type { AlignmentRecord, MetricRecord } from "../types";
 import { formatValue } from "../utils";
@@ -25,6 +25,8 @@ export const ScoreAlignmentFigure = forwardRef<SVGSVGElement, ScoreAlignmentFigu
     const [view, setView] = useState({ xMin: 1, xMax: maximum, yMin: 1, yMax: maximum });
     const drag = useRef<{ x: number; y: number; view: typeof view } | null>(null);
     useEffect(() => setView({ xMin: 1, xMax: maximum, yMin: 1, yMax: maximum }), [alignment, maximum]);
+    // At full view there is nothing to pan, so a swipe on the chart keeps scrolling the page.
+    const zoomed = view.xMax - view.xMin < maximum - 1 || view.yMax - view.yMin < maximum - 1;
     const xTicks = rankTicks(view.xMin, view.xMax);
     const yTicks = rankTicks(view.yMin, view.yMax);
     const titleId = "score-alignment-title";
@@ -54,28 +56,29 @@ export const ScoreAlignmentFigure = forwardRef<SVGSVGElement, ScoreAlignmentFigu
 
     return (
       <div className="score-alignment-figure">
-        <div className="plot-controls" aria-label="Score alignment navigation">
+        <div className="plot-controls" role="group" aria-label="Score alignment navigation">
           <button className="icon-button" title="Zoom in" disabled={maximum <= 1} onClick={() => zoom(0.75)}><ZoomIn size={16} /></button>
           <button className="icon-button" title="Zoom out" disabled={maximum <= 1} onClick={() => zoom(1.35)}><ZoomOut size={16} /></button>
           <button className="icon-button" title="Reset view" disabled={maximum <= 1} onClick={reset}><RotateCcw size={16} /></button>
         </div>
-        <svg
+        <div className="figure-scroll"><svg
           ref={ref}
-          className="comparison-figure comparison-figure--interactive"
-          viewBox={`0 0 ${width} ${height}`}
+          className={`comparison-figure${zoomed ? " comparison-figure--interactive" : ""}`}
+          {...figureFrame(width, height)}
           role="img"
           aria-labelledby={`${titleId} ${descriptionId}`}
           onWheel={(event) => {
             event.preventDefault();
             const bounds = event.currentTarget.getBoundingClientRect();
             const x = ((event.clientX - bounds.left) / bounds.width) * width;
-            const y = ((event.clientY - bounds.top) / bounds.height) * height;
+            const y = FIGURE_HEADER + ((event.clientY - bounds.top) / bounds.height) * (height - FIGURE_HEADER);
             if (x < margin.left || x > margin.left + plotWidth || y < margin.top || y > margin.top + plotHeight) return;
             const centerX = view.xMin + ((x - margin.left) / plotWidth) * (view.xMax - view.xMin);
             const centerY = view.yMax - ((y - margin.top) / plotHeight) * (view.yMax - view.yMin);
             zoom(event.deltaY < 0 ? 0.8 : 1.25, centerX, centerY);
           }}
           onPointerDown={(event) => {
+            if (!zoomed) return;
             drag.current = { x: event.clientX, y: event.clientY, view };
             event.currentTarget.setPointerCapture(event.pointerId);
           }}
@@ -83,7 +86,7 @@ export const ScoreAlignmentFigure = forwardRef<SVGSVGElement, ScoreAlignmentFigu
             if (!drag.current || maximum <= 1) return;
             const bounds = event.currentTarget.getBoundingClientRect();
             const dx = ((event.clientX - drag.current.x) / bounds.width) * width;
-            const dy = ((event.clientY - drag.current.y) / bounds.height) * height;
+            const dy = ((event.clientY - drag.current.y) / bounds.height) * (height - FIGURE_HEADER);
             const start = drag.current.view;
             const [xMin, xMax] = panAxis(start.xMin, start.xMax, -(dx / plotWidth) * (start.xMax - start.xMin), maximum);
             const [yMin, yMax] = panAxis(start.yMin, start.yMax, (dy / plotHeight) * (start.yMax - start.yMin), maximum);
@@ -94,7 +97,8 @@ export const ScoreAlignmentFigure = forwardRef<SVGSVGElement, ScoreAlignmentFigu
               yMax,
             });
           }}
-          onPointerUp={(event) => { drag.current = null; event.currentTarget.releasePointerCapture(event.pointerId); }}
+          onPointerUp={() => { drag.current = null; }}
+          onPointerCancel={() => { drag.current = null; }}
         >
         <title id={titleId}>{title}</title>
         <desc id={descriptionId}>{description}</desc>
@@ -103,8 +107,8 @@ export const ScoreAlignmentFigure = forwardRef<SVGSVGElement, ScoreAlignmentFigu
         <text className="figure-muted" x={24} y={59} fill="#5d6670" fontSize={13}>{title}</text>
         <text className="figure-soft" x={24} y={82} fill="#3f4750" fontSize={12}>
           {alignment.points.length} aligned {alignment.target === "node" ? "nodes" : "edges"}
-          {spearman?.status === "ok" && Number.isFinite(spearman.value) ? ` · ${metricLabel("score_spearman")} ${formatMetric("score_spearman", spearman.value)}` : ""}
-          {overlap?.status === "ok" && Number.isFinite(overlap.value) ? ` · ${metricLabel(overlap.metric)} ${formatMetric(overlap.metric, overlap.value)}` : ""}
+          {spearman?.status === "ok" && Number.isFinite(spearman.value) ? `, ${metricLabel("score_spearman")} ${formatMetric("score_spearman", spearman.value)}` : ""}
+          {overlap?.status === "ok" && Number.isFinite(overlap.value) ? `, ${metricLabel(overlap.metric)} ${formatMetric(overlap.metric, overlap.value)}` : ""}
         </text>
         {xTicks.map((tick) => {
           const x = scaleX(tick);
@@ -136,7 +140,7 @@ export const ScoreAlignmentFigure = forwardRef<SVGSVGElement, ScoreAlignmentFigu
         <text className="figure-soft" x={margin.left + plotWidth / 2} y={height - 28} fill="#3f4750" fontSize={13} fontWeight={650} textAnchor="middle">{alignment.result_a} importance rank</text>
         <text className="figure-soft" transform={`translate(27 ${margin.top + plotHeight / 2}) rotate(-90)`} fill="#3f4750" fontSize={13} fontWeight={650} textAnchor="middle">{alignment.result_b} importance rank</text>
         <text className="figure-muted" x={margin.left + plotWidth} y={height - 8} fill="#5d6670" fontSize={11} textAnchor="end">Higher rank means greater importance</text>
-        </svg>
+        </svg></div>
       </div>
     );
   },

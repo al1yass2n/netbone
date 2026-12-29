@@ -84,6 +84,21 @@
   around a trillion, every edge used to look salient.
 - The [Fraction filter](filters/fraction.md) treats scores that differ only by
   rounding as tied at the cutoff.
+- In the web app, nodes that a filter leaves out are drawn as small gray rings
+  under the backbone. Before, they were white: nearly invisible in light mode,
+  brighter than the kept nodes in dark mode, and able to cover backbone edges.
+- The web app's pages use fewer boxes, the sweep chart fits the window, and
+  charts no longer repeat the title that the menu above them already shows.
+  Downloaded figures keep their title.
+- Network settings show which file column fills each role, such as Source and
+  Weight, in one clear strip.
+- In the web app, all three examples are on screen when their menu opens, the
+  numbers on every heatmap shade are readable, and the score alignment chart
+  keeps its size on phones, where a swipe over it now scrolls the page.
+- The sweep results show one table at a time: the Table view hides the
+  Measurements table that repeated it.
+- A chosen method shows its paper by author and year, such as Serrano et al.
+  2009, right under its name.
 
 ## 0.3.0 (2026-12-03)
 

@@ -31,7 +31,7 @@ test("a chosen method links to the paper that defines it", async ({ page }) => {
   await page.getByRole("button", { name: /^Temporal interactions / }).click();
   await page.getByRole("button", { name: "Choose method", exact: true }).click();
   await page.getByRole("dialog", { name: "Choose a scoring method" }).getByRole("button", { name: /^Node Betweenness / }).click();
-  const paper = page.getByRole("link", { name: "Paper for Node Betweenness (opens in a new tab)" });
+  const paper = page.getByRole("link", { name: "Freeman 1977 (paper for Node Betweenness, opens in a new tab)" });
   await expect(paper).toHaveAttribute("href", "https://doi.org/10.2307/3033543");
   await expect(paper).toHaveAttribute("target", "_blank");
   await expect(paper).toHaveAttribute("title", /^Freeman, L\. C\. \(1977\)/);
@@ -47,9 +47,9 @@ test("a temporal weighting links to the paper that defines it", async ({ page })
   if (await change.isVisible()) await change.click();
   const weighting = page.getByRole("combobox", { name: /^Weighting/ });
   await weighting.selectOption("asf");
-  const paper = page.getByRole("link", { name: "Paper for ASF (opens in a new tab)" });
+  const paper = page.getByRole("link", { name: "Yassin et al. 2026 (paper for ASF, opens in a new tab)" });
   await expect(paper).toHaveAttribute("href", "https://doi.org/10.1109/COMPENG69955.2026.11766128");
   await expect(paper).toHaveAttribute("title", /^Yassin, A\., Cherifi, H\., Seba, H\., & Togni, O\. \(2026\)/);
   await weighting.selectOption("baseline");
-  await expect(page.getByRole("link", { name: /^Paper for / })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /paper for / })).toHaveCount(0);
 });
