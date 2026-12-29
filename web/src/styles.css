@@ -763,7 +763,8 @@ p {
   white-space: nowrap;
 }
 
-.imported-source small {
+.imported-source small,
+.graphml-summary small {
   color: var(--muted);
   font-size: var(--text-small);
 }
@@ -790,7 +791,23 @@ p {
   gap: 14px;
 }
 
+.graphml-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 110px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #f8fafc;
+  color: var(--blue-dark);
+}
 
+.graphml-summary > div {
+  display: grid;
+  gap: 4px;
+  color: var(--ink);
+}
 
 .context-details,
 .advanced-options {
@@ -937,7 +954,15 @@ p {
   font-size: var(--text-small);
 }
 
+.data-sample {
+  display: grid;
+  gap: 6px;
+  min-height: 0;
+}
 
+.data-sample > strong {
+  font-size: var(--text-small);
+}
 
 .extract-grid {
   display: grid;
@@ -2810,29 +2835,39 @@ html:has(.analysis-dock) { scroll-padding-block-end: 128px; }
 .network-settings-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 10px clamp(14px, 2.5vw, 22px); border-top: 1px solid var(--line); background: var(--panel); }
 .network-settings-footer > span { flex: 1 1 190px; color: var(--muted); font-size: var(--text-small); }
 .network-settings-footer .button { margin-inline-start: auto; }
+.network-source-content { display: grid; gap: 10px; padding: 10px 12px 12px; border-top: 1px solid var(--line); }
+.network-source-content > p { margin: 0; font-size: var(--text-small); }
 .network-settings-stack .context-details[open] > summary > svg { transform: rotate(90deg); }
-.network-settings-dialog .readiness svg { flex-shrink: 0; }
+.network-settings-dialog .readiness svg, .network-settings-dialog .graphml-summary > svg { flex-shrink: 0; }
 .network-settings-dialog .readiness { margin-top: 0; }
 .network-settings-dialog .toggle-row { min-width: 0; }
-.mapping-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); gap: 8px 16px; margin: 0; }
-.mapping-list > div { min-width: 0; }
-.mapping-list dt { color: var(--muted); font-size: var(--text-small); }
-.mapping-list dd { margin: 0; font-size: var(--text-small); font-weight: 700; overflow-wrap: anywhere; }
-.mapping-sample { --panel-inset: clamp(12px, 2.6vw, 18px); display: grid; gap: 8px; min-width: 0; }
-.mapping-sample .table-wrap { margin-inline: calc(-1 * var(--panel-inset)); border-block: 1px solid var(--line); }
-.mapping-sample :is(th, td) { min-width: 80px; padding: 9px 16px 9px 0; vertical-align: top; }
-.mapping-sample :is(th, td):first-child { padding-inline-start: var(--panel-inset); }
-.mapping-sample :is(th, td):last-child { padding-inline-end: var(--panel-inset); }
-.mapping-sample th { background: var(--canvas); color: var(--ink); font-weight: 400; text-transform: none; }
-.mapping-sample th strong { display: block; font-weight: 700; }
-.mapping-sample th span { color: var(--muted); }
-.mapping-sample :is(th, td) > span { display: block; max-width: 14rem; overflow: hidden; text-overflow: ellipsis; }
-.mapping-sample tr:last-child td { border-bottom: 0; }
-.mapping-sample .is-numeric { text-align: right; font-variant-numeric: tabular-nums; }
-.mapping-sample .is-numeric + :is(th, td) { padding-inline-start: 16px; }
-.mapping-sample .is-numeric > span { margin-inline-start: auto; }
-.mapping-sample-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; color: var(--muted); font-size: var(--text-small); }
-.mapping-sample-footer .button { min-height: 34px; padding: 5px 10px; font-size: var(--text-small); }
+.network-settings-dialog .data-sample small { color: var(--muted); font-size: var(--text-small); }
+.data-sample-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; }
+.data-sample-heading .button { min-height: 34px; padding: 5px 10px; font-size: var(--text-small); }
+.network-settings-dialog .data-sample .table-wrap { border: 1px solid var(--line); border-radius: var(--radius-control); }
+.network-settings-dialog .data-sample th,
+.network-settings-dialog .data-sample td { min-width: 88px; padding: 8px 10px; }
+.network-settings-dialog .data-sample :is(th, td) > span { display: block; max-width: 12rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.network-settings-dialog .data-sample th { color: var(--ink); background: #edf4ef; text-transform: none; }
+.network-settings-dialog .data-sample tr:nth-child(even) td { background: #f8faf9; }
+.network-settings-dialog .data-sample tr:last-child td { border-bottom: 0; }
+/* Runs edge to edge in its panel: a heading strip of roles over the file's column names. */
+.mapping-list { --panel-inset: clamp(12px, 2.6vw, 18px); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0 calc(-1 * var(--panel-inset)); border-block: 1px solid var(--line); }
+.mapping-list:last-child { margin-bottom: calc(-1 * var(--panel-inset)); border-bottom: 0; }
+.mapping-list > div { display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.mapping-list > div + div { border-inline-start: 1px solid var(--line); }
+.mapping-list :is(dt, dd) { margin: 0; padding: 8px 12px; font-size: var(--text-small); }
+.mapping-list > div:first-child > * { padding-inline-start: var(--panel-inset); }
+.mapping-list dt { border-bottom: 1px solid var(--line); background: var(--canvas); color: var(--muted); }
+.mapping-list dd { padding-block: 11px; color: var(--ink); font-size: var(--text-control); font-weight: 600; overflow-wrap: anywhere; }
+.mapping-list code { font-size: .95em; font-weight: 600; }
+@media (max-width: 560px) {
+  .mapping-list { grid-auto-flow: row; grid-auto-columns: auto; }
+  .mapping-list > div { grid-template: auto / minmax(7rem, 2fr) 3fr; }
+  .mapping-list > div + div { border-inline-start: 0; border-top: 1px solid var(--line); }
+  .mapping-list dt { padding-inline-start: var(--panel-inset); border-bottom: 0; }
+  .mapping-list :is(dt, dd) { padding-block: 9px; }
+}
 .weight-meaning { padding: 8px 12px 12px; border: 1px solid var(--button-green-border); border-radius: var(--radius-card); background: #f4f8f5; }
 .weight-meaning legend { padding-inline: 4px; color: var(--ink); font-size: var(--text-control); }
 .weight-meaning > p { margin-top: 0; }

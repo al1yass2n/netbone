@@ -8,7 +8,7 @@ test("a space-separated edge list is detected and loaded", async ({ page }) => {
     buffer: Buffer.from("source   target weight\nalice bob 4\n\"New York\"\tbob 1\nbob carol 2\n"),
   });
   const mapping = page.getByRole("dialog", { name: /Review network settings/ });
-  await expect(mapping.getByText("network.txt · 3 rows")).toBeVisible();
+  await expect(mapping.getByText("3 rows")).toBeVisible();
   await mapping.getByRole("radio", { name: /^Strength/ }).check();
   await mapping.getByRole("button", { name: "Change mapping" }).click();
   await expect(mapping.getByRole("combobox", { name: "Delimiter" })).toHaveValue(" ");

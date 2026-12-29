@@ -697,13 +697,7 @@ function NetworkSettings({ data, context, preview, busy, schema, onData, onConte
   const temporalControls = schema.temporal.controls[data.temporalWeighting] || [];
   const previewOkay = preview?.valid === true && preview.can_run === true;
   const showMapping = mappingExpanded || Boolean(preview && !previewOkay);
-  const direction = data.directed ? "Directed" : "Undirected";
-  const formatLabel = data.mode === "graphml" ? "GraphML"
-    : data.mode === "temporal" ? `${direction} temporal event list${data.eventWeight ? "" : ", unit magnitude"}`
-    : `${direction}${data.weight ? "" : ", unweighted"} edge list`;
-  const columnRoles: ColumnRole[] = data.mode === "temporal"
-    ? [{ role: "Source", column: data.source }, { role: "Target", column: data.target }, { role: "Time", column: data.time }, { role: "Event magnitude", column: data.eventWeight, numeric: true }]
-    : [{ role: "Source", column: data.source }, { role: "Target", column: data.target }, { role: "Weight", column: data.weight, numeric: true }];
+  const formatLabel = data.mode === "graphml" ? "GraphML" : data.mode === "temporal" ? "Temporal event list" : "Edge list";
 
   function changeColumns(patch: Partial<DataDraft>) {
     setMappingExpanded(true);
@@ -726,18 +720,23 @@ function NetworkSettings({ data, context, preview, busy, schema, onData, onConte
         <section className="panel mapping-panel" aria-labelledby="mapping-title">
           <div className="pane-heading">
             <div><h3 id="mapping-title">{data.mode === "graphml" ? "Graph settings" : showMapping ? "Map the network" : "Detected mapping"}</h3>{!showMapping && <p>{formatLabel}</p>}</div>
-            <button className="button button--configure" disabled={showMapping && (!previewOkay || busy)} aria-expanded={showMapping} onClick={() => setMappingExpanded(!showMapping)}>{showMapping ? "Finish editing" : "Change mapping"}</button>
+            <button className="button button--configure" disabled={showMapping && (!previewOkay || busy)} aria-controls="network-column-mapping" onClick={() => setMappingExpanded(!showMapping)}>{showMapping ? "Finish editing" : "Change mapping"}</button>
           </div>
-          {!showMapping && data.mode === "graphml" && (
-            <dl className="mapping-list">
-              <div><dt>Nodes</dt><dd>{formatValue(preview?.node_count)}</dd></div>
-              <div><dt>{preview?.directed ? "Arcs" : "Edges"}</dt><dd>{formatValue(preview?.edge_count)}</dd></div>
-              <div><dt>Weight attribute</dt><dd>{data.weight || "Unweighted"}</dd></div>
-              <div><dt>Input direction</dt><dd>{direction}</dd></div>
+          {!showMapping && (
+            <dl className="mapping-list" id="network-column-mapping">
+              {data.mode !== "graphml" && <>
+                <MappingKey role="Source" column={data.source} />
+                <MappingKey role="Target" column={data.target} />
+              </>}
+              {data.mode === "temporal" ? <>
+                <MappingKey role="Time" column={data.time} />
+                <MappingKey role="Event magnitude" column={data.eventWeight} empty="Unit magnitude" />
+              </> : <MappingKey role="Weight" column={data.weight} empty="Unweighted" />}
+              <div><dt>Direction</dt><dd>{data.directed ? "Directed" : "Undirected"}</dd></div>
             </dl>
           )}
           {showMapping && (
-            <div className="field-grid">
+            <div className="field-grid" id="network-column-mapping">
               <label className="field"><span>Input format</span><select value={data.mode} onChange={(event) => changeMode(event.target.value as DataDraft["mode"])}>
                 <option value="static">Edge list</option><option value="temporal">Temporal event list</option><option value="graphml">GraphML</option>
               </select></label>
@@ -754,9 +753,6 @@ function NetworkSettings({ data, context, preview, busy, schema, onData, onConte
               <label className="toggle-row compact"><span><strong>Directed network</strong><small>Preserve source-to-target arcs.</small></span><input type="checkbox" checked={data.directed} onChange={(event) => changeColumns({ directed: event.target.checked })} /><i /></label>
               </>}
             </div>
-          )}
-          {data.mode !== "graphml" && (!preview || Boolean(preview.records?.length)) && (
-            <MappingTable records={preview?.records || []} headers={headers} roles={columnRoles} />
           )}
           {(data.directed || preview?.source_directed) && (
             <div className="direction-settings">
@@ -793,6 +789,25 @@ function NetworkSettings({ data, context, preview, busy, schema, onData, onConte
             </div>
           </fieldset>
         )}
+        <details className="advanced-options network-source-preview">
+          <summary>Source preview</summary>
+          <div className="network-source-content">
+          {preview?.records && preview.records.length > 0 && data.mode !== "graphml" && (
+            <DataSample
+              records={preview.records}
+              headers={headers}
+              mappedColumns={data.mode === "temporal" ? [data.source, data.target, data.time, data.eventWeight] : [data.source, data.target, data.weight]}
+            />
+          )}
+          {data.mode === "graphml" && (
+            <div className="graphml-summary">
+              <Network size={28} />
+              <div><strong>GraphML structure</strong><small>{formatValue(preview?.node_count)} nodes · {formatValue(preview?.edge_count)} {preview?.directed ? "arcs" : "edges"} · {numericAttributes.length} numeric edge attributes</small></div>
+            </div>
+          )}
+          {data.mode !== "graphml" && !preview?.records?.length && <p>{busy || !preview ? "Checking file…" : "Sample rows are available after the mapping is valid."}</p>}
+          </div>
+        </details>
           <details className="context-details">
             <summary><span><strong>Describe this network</strong><small>Optional context improves method explanations.</small></span><ChevronRight size={16} /></summary>
             <div className="context-fields">
@@ -809,6 +824,11 @@ function NetworkSettings({ data, context, preview, busy, schema, onData, onConte
           </details>
       </div>
   );
+}
+
+/** One role in the network and the file column that fills it. */
+function MappingKey({ role, column, empty = "Choose a column" }: { role: string; column: string; empty?: string }) {
+  return <div><dt>{role}</dt><dd>{column ? <code>{column}</code> : empty}</dd></div>;
 }
 
 interface AnalysisWorkspaceProps extends Omit<NetworkSettingsProps, "busy"> {
@@ -1179,22 +1199,13 @@ function Warnings({ warnings }: { warnings: string[] }) {
   return <div className="warning-list">{warnings.map((warning, index) => <div key={index}><CircleAlert size={16} />{warning}</div>)}</div>;
 }
 
-interface ColumnRole {
-  role: string;
-  column: string;
-  numeric?: boolean;
-}
-
-const sampleSize = 3;
-
-/** The file's first rows, with each mapped column headed by the role it plays in the network. */
-function MappingTable({ records, headers, roles }: { records: JsonRecord[]; headers: string[]; roles: ColumnRole[] }) {
+function DataSample({ records, headers, mappedColumns }: { records: JsonRecord[]; headers: string[]; mappedColumns: string[] }) {
   const [showAll, setShowAll] = useState(false);
-  const allColumns = [...new Set([...headers, ...Object.keys(records[0] || {})])];
-  const mapped = roles.filter((item) => allColumns.includes(item.column));
-  const rest = allColumns.filter((column) => !mapped.some((item) => item.column === column));
-  const columns: Array<Partial<ColumnRole> & { column: string }> = [...mapped, ...(showAll || !mapped.length ? rest.map((column) => ({ column })) : [])];
-  const rows = records.slice(0, sampleSize);
+  const available = Object.keys(records[0] || {});
+  const mapped = [...new Set(mappedColumns)].filter((column) => available.includes(column));
+  const allColumns = [...new Set([...mapped, ...headers, ...available])].filter((column) => available.includes(column));
+  const hasExtra = mapped.length > 0 && mapped.length < allColumns.length;
+  const columns = hasExtra && !showAll ? mapped : allColumns;
   const container = useRef<HTMLDivElement>(null);
   const [overflows, setOverflows] = useState(false);
   useEffect(() => {
@@ -1215,29 +1226,22 @@ function MappingTable({ records, headers, roles }: { records: JsonRecord[]; head
   }
 
   return (
-    <div className="mapping-sample">
-      <div className="table-wrap" id="mapping-sample-table" ref={container} role="region" aria-labelledby="mapping-sample-caption" tabIndex={overflows ? 0 : undefined}>
-        <table aria-labelledby="mapping-sample-caption">
-          <thead><tr>{columns.map(({ role, column, numeric }) => (
-            <th scope="col" key={`${role}-${column}`} className={numeric ? "is-numeric" : undefined}>
-              {role && <strong>{role}</strong>}
-              {role?.toLowerCase() !== column.toLowerCase() && <span title={column}>{column}</span>}
-            </th>
-          ))}</tr></thead>
-          <tbody>{rows.length
-            ? rows.map((record, index) => <tr key={index}>{columns.map(({ role, column, numeric }) => {
-              const value = formatValue(record[column]);
-              return <td key={`${role}-${column}`} className={numeric ? "is-numeric" : undefined}><span title={value}>{value}</span></td>;
-            })}</tr>)
-            // Blank rows hold the space while the file is checked, so nothing below jumps.
-            : Array.from({ length: sampleSize }, (_, index) => <tr key={index} aria-hidden="true">{columns.map(({ role, column }) => <td key={`${role}-${column}`}>&nbsp;</td>)}</tr>)}</tbody>
-        </table>
-      </div>
-      <div className="mapping-sample-footer">
-        <span><span id="mapping-sample-caption">{rows.length ? `First ${rows.length} ${rows.length === 1 ? "row" : "rows"}` : "Checking file…"}</span>{overflows && ". Scroll sideways to see more columns."}</span>
-        {mapped.length > 0 && rest.length > 0 && <button type="button" className="button button--quiet" aria-controls="mapping-sample-table" onClick={toggleColumns}>
+    <div className="data-sample">
+      <div className="data-sample-heading">
+        <strong id="sample-rows-title">Sample rows</strong>
+        {hasExtra && <button type="button" className="button button--quiet" aria-controls="source-sample-table" onClick={toggleColumns}>
           {showAll ? "Show mapped columns" : `Show all ${allColumns.length} columns`}
         </button>}
+      </div>
+      {overflows && <small id="sample-scroll-hint">Scroll sideways to see more columns.</small>}
+      <div className="table-wrap" id="source-sample-table" ref={container} role="region" aria-labelledby="sample-rows-title" aria-describedby={overflows ? "sample-scroll-hint" : undefined} tabIndex={overflows ? 0 : undefined}>
+        <table>
+          <thead><tr>{columns.map((column) => <th scope="col" key={column}><span title={column}>{column}</span></th>)}</tr></thead>
+          <tbody>{records.slice(0, 4).map((record, index) => <tr key={index}>{columns.map((column) => {
+            const value = formatValue(record[column]);
+            return <td key={column}><span title={value}>{value}</span></td>;
+          })}</tr>)}</tbody>
+        </table>
       </div>
     </div>
   );
