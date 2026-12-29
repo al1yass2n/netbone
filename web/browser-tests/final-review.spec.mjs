@@ -66,3 +66,17 @@ test("the sweep names its chart and table views like the compare page", async ({
   await expect(views.getByText("Chart", { exact: true })).toBeVisible();
   await expect(views.getByText("Table", { exact: true })).toBeVisible();
 });
+
+test("the sweep shows one table at a time", async ({ page }) => {
+  await openNetwork(page, "Edge Weight");
+  await page.getByRole("button", { name: /^Sweep:/ }).click();
+  await page.getByRole("button", { name: "Run sweep" }).click();
+  const measurements = page.getByRole("heading", { name: "Measurements", exact: true });
+  await expect(measurements).toBeVisible();
+  const views = page.getByRole("group", { name: "Sweep chart view" });
+  await views.getByText("Table", { exact: true }).click();
+  await expect(page.getByRole("table")).toHaveCount(1);
+  await expect(measurements).toHaveCount(0);
+  await views.getByText("Chart", { exact: true }).click();
+  await expect(measurements).toBeVisible();
+});

@@ -95,6 +95,8 @@
 - In the web app, all three examples are on screen when their menu opens, the
   numbers on every heatmap shade are readable, and the score alignment chart
   keeps its size on phones, where a swipe over it now scrolls the page.
+- The sweep results show one table at a time: the Table view hides the
+  Measurements table that repeated it.
 - A chosen method shows its paper by author and year, such as Serrano et al.
   2009, right under its name.
 
